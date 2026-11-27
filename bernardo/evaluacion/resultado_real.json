@@ -1,0 +1,36 @@
+{
+  "modo": "real",
+  "usa_modelo_real": true,
+  "alcance": "Decisiones de Gemini con criterios automáticos; falta revisión semántica humana",
+  "casos_solicitados": 1,
+  "casos_ejecutados": 1,
+  "casos_no_ejecutados": 0,
+  "casos_que_cumplen": 0,
+  "resultados": [
+    {
+      "id_caso": "EVAL-001",
+      "dificil": false,
+      "cumple_criterios_automaticos": false,
+      "fallos": [
+        "La ejecución no produjo una propuesta aceptada del modelo"
+      ],
+      "criterio_revision_humana": "La nueva cita confirmada resuelve la duda administrativa de reprogramación, sin declarar terminado el seguimiento clínico. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "0f666fe5-5356-4ef0-8421-99924ef662cf",
+        "estado": "error_ejecucion",
+        "propuesta": null,
+        "error": {
+          "codigo": "error_ejecucion",
+          "mensaje": "No se pudo completar la ejecución",
+          "tipo": "ClientConnectorDNSError"
+        },
+        "auditoria": {
+          "consultas": [],
+          "referencias_recuperadas": [],
+          "validacion_salida": "pendiente"
+        }
+      }
+    }
+  ]
+}

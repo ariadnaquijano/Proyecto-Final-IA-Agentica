@@ -1,0 +1,13 @@
+{
+  "id_caso": "CASO-003",
+  "id_paciente": "P-003",
+  "id_seguimiento": "SEG-003",
+  "decision": "revision_humana",
+  "accion_propuesta": null,
+  "motivo": "El vínculo con la atención posterior requiere aclaración y el apartado disponible no resuelve esa equivalencia.",
+  "evidencia": [
+    "CITA-004",
+    "AT-003"
+  ],
+  "referencias": []
+}

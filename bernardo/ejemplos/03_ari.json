@@ -1,0 +1,19 @@
+{
+  "id_caso": "CASO-003",
+  "id_paciente": "P-003",
+  "id_seguimiento": "SEG-003",
+  "conclusion": "informacion_insuficiente",
+  "evidencia": [
+    {
+      "id": "CITA-004",
+      "detalle": "Inasistencia en consulta subsecuente."
+    },
+    {
+      "id": "AT-003",
+      "detalle": "Atención posterior en otra especialidad, sin vínculo confirmado con el seguimiento."
+    }
+  ],
+  "datos_faltantes": [
+    "Vínculo entre la atención y el seguimiento"
+  ]
+}

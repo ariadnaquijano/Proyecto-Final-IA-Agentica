@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reporte de Ariadna v1",
+  "type": "object",
+  "required": [
+    "id_caso",
+    "id_paciente",
+    "id_seguimiento",
+    "conclusion",
+    "evidencia",
+    "datos_faltantes"
+  ],
+  "properties": {
+    "id_caso": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "id_paciente": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "id_seguimiento": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "conclusion": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "evidencia": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "detalle"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "detalle": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "datos_faltantes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "additionalProperties": true
+}

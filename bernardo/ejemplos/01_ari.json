@@ -1,0 +1,17 @@
+{
+  "id_caso": "CASO-001",
+  "id_paciente": "P-001",
+  "id_seguimiento": "SEG-001",
+  "conclusion": "reprogramacion",
+  "evidencia": [
+    {
+      "id": "CITA-001",
+      "detalle": "Inasistencia en consulta subsecuente."
+    },
+    {
+      "id": "CITA-003",
+      "detalle": "Nueva fecha confirmada para este mismo seguimiento."
+    }
+  ],
+  "datos_faltantes": []
+}

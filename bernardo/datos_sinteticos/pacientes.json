@@ -1,0 +1,5002 @@
+[
+  {
+    "id_paciente": "PAC-SIM-0001",
+    "nombre": "Paciente sintético 0001",
+    "fecha_nacimiento": "1992-07-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0002",
+    "nombre": "Paciente sintético 0002",
+    "fecha_nacimiento": "1956-07-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0003",
+    "nombre": "Paciente sintético 0003",
+    "fecha_nacimiento": "1958-06-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0004",
+    "nombre": "Paciente sintético 0004",
+    "fecha_nacimiento": "1971-12-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0005",
+    "nombre": "Paciente sintético 0005",
+    "fecha_nacimiento": "2004-03-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0006",
+    "nombre": "Paciente sintético 0006",
+    "fecha_nacimiento": "1997-10-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0007",
+    "nombre": "Paciente sintético 0007",
+    "fecha_nacimiento": "1948-04-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0008",
+    "nombre": "Paciente sintético 0008",
+    "fecha_nacimiento": "1941-08-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0009",
+    "nombre": "Paciente sintético 0009",
+    "fecha_nacimiento": "1946-05-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0010",
+    "nombre": "Paciente sintético 0010",
+    "fecha_nacimiento": "1981-07-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0011",
+    "nombre": "Paciente sintético 0011",
+    "fecha_nacimiento": "1964-12-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0012",
+    "nombre": "Paciente sintético 0012",
+    "fecha_nacimiento": "2002-10-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0013",
+    "nombre": "Paciente sintético 0013",
+    "fecha_nacimiento": "1938-11-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0014",
+    "nombre": "Paciente sintético 0014",
+    "fecha_nacimiento": "2002-05-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0015",
+    "nombre": "Paciente sintético 0015",
+    "fecha_nacimiento": "1938-12-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0016",
+    "nombre": "Paciente sintético 0016",
+    "fecha_nacimiento": "1989-04-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0017",
+    "nombre": "Paciente sintético 0017",
+    "fecha_nacimiento": "1953-12-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0018",
+    "nombre": "Paciente sintético 0018",
+    "fecha_nacimiento": "1940-12-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0019",
+    "nombre": "Paciente sintético 0019",
+    "fecha_nacimiento": "1970-02-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0020",
+    "nombre": "Paciente sintético 0020",
+    "fecha_nacimiento": "1960-04-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0021",
+    "nombre": "Paciente sintético 0021",
+    "fecha_nacimiento": "1954-08-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0022",
+    "nombre": "Paciente sintético 0022",
+    "fecha_nacimiento": "1971-07-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0023",
+    "nombre": "Paciente sintético 0023",
+    "fecha_nacimiento": "1958-08-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0024",
+    "nombre": "Paciente sintético 0024",
+    "fecha_nacimiento": "1979-02-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0025",
+    "nombre": "Paciente sintético 0025",
+    "fecha_nacimiento": "1995-06-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0026",
+    "nombre": "Paciente sintético 0026",
+    "fecha_nacimiento": "1977-03-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0027",
+    "nombre": "Paciente sintético 0027",
+    "fecha_nacimiento": "1962-06-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0028",
+    "nombre": "Paciente sintético 0028",
+    "fecha_nacimiento": "1982-10-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0029",
+    "nombre": "Paciente sintético 0029",
+    "fecha_nacimiento": "1968-12-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0030",
+    "nombre": "Paciente sintético 0030",
+    "fecha_nacimiento": "1950-01-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0031",
+    "nombre": "Paciente sintético 0031",
+    "fecha_nacimiento": "1941-04-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0032",
+    "nombre": "Paciente sintético 0032",
+    "fecha_nacimiento": "1989-11-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0033",
+    "nombre": "Paciente sintético 0033",
+    "fecha_nacimiento": "1966-09-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0034",
+    "nombre": "Paciente sintético 0034",
+    "fecha_nacimiento": "1970-05-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0035",
+    "nombre": "Paciente sintético 0035",
+    "fecha_nacimiento": "1995-07-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0036",
+    "nombre": "Paciente sintético 0036",
+    "fecha_nacimiento": "1946-04-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0037",
+    "nombre": "Paciente sintético 0037",
+    "fecha_nacimiento": "1944-06-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0038",
+    "nombre": "Paciente sintético 0038",
+    "fecha_nacimiento": "1959-06-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0039",
+    "nombre": "Paciente sintético 0039",
+    "fecha_nacimiento": "1976-05-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0040",
+    "nombre": "Paciente sintético 0040",
+    "fecha_nacimiento": "1942-07-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0041",
+    "nombre": "Paciente sintético 0041",
+    "fecha_nacimiento": "1984-04-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0042",
+    "nombre": "Paciente sintético 0042",
+    "fecha_nacimiento": "1970-09-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0043",
+    "nombre": "Paciente sintético 0043",
+    "fecha_nacimiento": "1958-05-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0044",
+    "nombre": "Paciente sintético 0044",
+    "fecha_nacimiento": "1979-03-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0045",
+    "nombre": "Paciente sintético 0045",
+    "fecha_nacimiento": "1945-11-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0046",
+    "nombre": "Paciente sintético 0046",
+    "fecha_nacimiento": "1970-08-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0047",
+    "nombre": "Paciente sintético 0047",
+    "fecha_nacimiento": "2002-10-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0048",
+    "nombre": "Paciente sintético 0048",
+    "fecha_nacimiento": "2000-07-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0049",
+    "nombre": "Paciente sintético 0049",
+    "fecha_nacimiento": "1998-05-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0050",
+    "nombre": "Paciente sintético 0050",
+    "fecha_nacimiento": "1977-01-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0051",
+    "nombre": "Paciente sintético 0051",
+    "fecha_nacimiento": "1971-08-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0052",
+    "nombre": "Paciente sintético 0052",
+    "fecha_nacimiento": "1985-09-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0053",
+    "nombre": "Paciente sintético 0053",
+    "fecha_nacimiento": "1963-03-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0054",
+    "nombre": "Paciente sintético 0054",
+    "fecha_nacimiento": "1947-10-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0055",
+    "nombre": "Paciente sintético 0055",
+    "fecha_nacimiento": "1970-10-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0056",
+    "nombre": "Paciente sintético 0056",
+    "fecha_nacimiento": "1983-07-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0057",
+    "nombre": "Paciente sintético 0057",
+    "fecha_nacimiento": "1982-06-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0058",
+    "nombre": "Paciente sintético 0058",
+    "fecha_nacimiento": "1978-05-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0059",
+    "nombre": "Paciente sintético 0059",
+    "fecha_nacimiento": "1975-01-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0060",
+    "nombre": "Paciente sintético 0060",
+    "fecha_nacimiento": "1977-11-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0061",
+    "nombre": "Paciente sintético 0061",
+    "fecha_nacimiento": "1953-05-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0062",
+    "nombre": "Paciente sintético 0062",
+    "fecha_nacimiento": "1957-04-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0063",
+    "nombre": "Paciente sintético 0063",
+    "fecha_nacimiento": "1972-07-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0064",
+    "nombre": "Paciente sintético 0064",
+    "fecha_nacimiento": "1998-04-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0065",
+    "nombre": "Paciente sintético 0065",
+    "fecha_nacimiento": "1949-07-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0066",
+    "nombre": "Paciente sintético 0066",
+    "fecha_nacimiento": "1978-09-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0067",
+    "nombre": "Paciente sintético 0067",
+    "fecha_nacimiento": "1996-03-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0068",
+    "nombre": "Paciente sintético 0068",
+    "fecha_nacimiento": "1989-12-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0069",
+    "nombre": "Paciente sintético 0069",
+    "fecha_nacimiento": "1961-05-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0070",
+    "nombre": "Paciente sintético 0070",
+    "fecha_nacimiento": "1978-05-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0071",
+    "nombre": "Paciente sintético 0071",
+    "fecha_nacimiento": "1984-11-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0072",
+    "nombre": "Paciente sintético 0072",
+    "fecha_nacimiento": "1989-07-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0073",
+    "nombre": "Paciente sintético 0073",
+    "fecha_nacimiento": "1959-06-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0074",
+    "nombre": "Paciente sintético 0074",
+    "fecha_nacimiento": "1946-03-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0075",
+    "nombre": "Paciente sintético 0075",
+    "fecha_nacimiento": "1982-07-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0076",
+    "nombre": "Paciente sintético 0076",
+    "fecha_nacimiento": "1968-01-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0077",
+    "nombre": "Paciente sintético 0077",
+    "fecha_nacimiento": "1946-12-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0078",
+    "nombre": "Paciente sintético 0078",
+    "fecha_nacimiento": "1972-01-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0079",
+    "nombre": "Paciente sintético 0079",
+    "fecha_nacimiento": "1948-07-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0080",
+    "nombre": "Paciente sintético 0080",
+    "fecha_nacimiento": "1953-11-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0081",
+    "nombre": "Paciente sintético 0081",
+    "fecha_nacimiento": "2004-11-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0082",
+    "nombre": "Paciente sintético 0082",
+    "fecha_nacimiento": "1937-03-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0083",
+    "nombre": "Paciente sintético 0083",
+    "fecha_nacimiento": "1957-06-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0084",
+    "nombre": "Paciente sintético 0084",
+    "fecha_nacimiento": "1990-03-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0085",
+    "nombre": "Paciente sintético 0085",
+    "fecha_nacimiento": "1992-06-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0086",
+    "nombre": "Paciente sintético 0086",
+    "fecha_nacimiento": "1958-01-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0087",
+    "nombre": "Paciente sintético 0087",
+    "fecha_nacimiento": "1950-03-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0088",
+    "nombre": "Paciente sintético 0088",
+    "fecha_nacimiento": "1975-04-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0089",
+    "nombre": "Paciente sintético 0089",
+    "fecha_nacimiento": "1939-10-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0090",
+    "nombre": "Paciente sintético 0090",
+    "fecha_nacimiento": "1984-02-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0091",
+    "nombre": "Paciente sintético 0091",
+    "fecha_nacimiento": "1979-09-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0092",
+    "nombre": "Paciente sintético 0092",
+    "fecha_nacimiento": "1977-10-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0093",
+    "nombre": "Paciente sintético 0093",
+    "fecha_nacimiento": "1951-09-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0094",
+    "nombre": "Paciente sintético 0094",
+    "fecha_nacimiento": "1943-03-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0095",
+    "nombre": "Paciente sintético 0095",
+    "fecha_nacimiento": "1984-06-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0096",
+    "nombre": "Paciente sintético 0096",
+    "fecha_nacimiento": "1983-01-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0097",
+    "nombre": "Paciente sintético 0097",
+    "fecha_nacimiento": "1971-11-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0098",
+    "nombre": "Paciente sintético 0098",
+    "fecha_nacimiento": "1941-06-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0099",
+    "nombre": "Paciente sintético 0099",
+    "fecha_nacimiento": "1986-06-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0100",
+    "nombre": "Paciente sintético 0100",
+    "fecha_nacimiento": "1992-01-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0101",
+    "nombre": "Paciente sintético 0101",
+    "fecha_nacimiento": "1937-02-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0102",
+    "nombre": "Paciente sintético 0102",
+    "fecha_nacimiento": "1944-09-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0103",
+    "nombre": "Paciente sintético 0103",
+    "fecha_nacimiento": "1971-05-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0104",
+    "nombre": "Paciente sintético 0104",
+    "fecha_nacimiento": "1941-10-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0105",
+    "nombre": "Paciente sintético 0105",
+    "fecha_nacimiento": "1959-10-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0106",
+    "nombre": "Paciente sintético 0106",
+    "fecha_nacimiento": "1966-09-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0107",
+    "nombre": "Paciente sintético 0107",
+    "fecha_nacimiento": "1991-07-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0108",
+    "nombre": "Paciente sintético 0108",
+    "fecha_nacimiento": "1942-08-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0109",
+    "nombre": "Paciente sintético 0109",
+    "fecha_nacimiento": "2004-05-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0110",
+    "nombre": "Paciente sintético 0110",
+    "fecha_nacimiento": "1963-03-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0111",
+    "nombre": "Paciente sintético 0111",
+    "fecha_nacimiento": "1966-09-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0112",
+    "nombre": "Paciente sintético 0112",
+    "fecha_nacimiento": "1957-06-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0113",
+    "nombre": "Paciente sintético 0113",
+    "fecha_nacimiento": "2003-11-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0114",
+    "nombre": "Paciente sintético 0114",
+    "fecha_nacimiento": "1953-01-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0115",
+    "nombre": "Paciente sintético 0115",
+    "fecha_nacimiento": "1966-08-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0116",
+    "nombre": "Paciente sintético 0116",
+    "fecha_nacimiento": "2002-11-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0117",
+    "nombre": "Paciente sintético 0117",
+    "fecha_nacimiento": "1947-05-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0118",
+    "nombre": "Paciente sintético 0118",
+    "fecha_nacimiento": "1994-05-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0119",
+    "nombre": "Paciente sintético 0119",
+    "fecha_nacimiento": "1937-01-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0120",
+    "nombre": "Paciente sintético 0120",
+    "fecha_nacimiento": "1986-04-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0121",
+    "nombre": "Paciente sintético 0121",
+    "fecha_nacimiento": "1969-10-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0122",
+    "nombre": "Paciente sintético 0122",
+    "fecha_nacimiento": "1972-12-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0123",
+    "nombre": "Paciente sintético 0123",
+    "fecha_nacimiento": "1939-01-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0124",
+    "nombre": "Paciente sintético 0124",
+    "fecha_nacimiento": "1975-02-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0125",
+    "nombre": "Paciente sintético 0125",
+    "fecha_nacimiento": "1971-11-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0126",
+    "nombre": "Paciente sintético 0126",
+    "fecha_nacimiento": "1948-09-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0127",
+    "nombre": "Paciente sintético 0127",
+    "fecha_nacimiento": "1944-02-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0128",
+    "nombre": "Paciente sintético 0128",
+    "fecha_nacimiento": "1992-08-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0129",
+    "nombre": "Paciente sintético 0129",
+    "fecha_nacimiento": "1958-11-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0130",
+    "nombre": "Paciente sintético 0130",
+    "fecha_nacimiento": "1962-09-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0131",
+    "nombre": "Paciente sintético 0131",
+    "fecha_nacimiento": "1940-09-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0132",
+    "nombre": "Paciente sintético 0132",
+    "fecha_nacimiento": "1949-05-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0133",
+    "nombre": "Paciente sintético 0133",
+    "fecha_nacimiento": "1967-06-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0134",
+    "nombre": "Paciente sintético 0134",
+    "fecha_nacimiento": "1990-06-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0135",
+    "nombre": "Paciente sintético 0135",
+    "fecha_nacimiento": "2002-03-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0136",
+    "nombre": "Paciente sintético 0136",
+    "fecha_nacimiento": "1965-05-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0137",
+    "nombre": "Paciente sintético 0137",
+    "fecha_nacimiento": "1981-03-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0138",
+    "nombre": "Paciente sintético 0138",
+    "fecha_nacimiento": "2002-08-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0139",
+    "nombre": "Paciente sintético 0139",
+    "fecha_nacimiento": "1972-02-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0140",
+    "nombre": "Paciente sintético 0140",
+    "fecha_nacimiento": "1997-05-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0141",
+    "nombre": "Paciente sintético 0141",
+    "fecha_nacimiento": "2001-02-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0142",
+    "nombre": "Paciente sintético 0142",
+    "fecha_nacimiento": "2004-03-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0143",
+    "nombre": "Paciente sintético 0143",
+    "fecha_nacimiento": "1939-03-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0144",
+    "nombre": "Paciente sintético 0144",
+    "fecha_nacimiento": "1982-01-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0145",
+    "nombre": "Paciente sintético 0145",
+    "fecha_nacimiento": "1947-10-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0146",
+    "nombre": "Paciente sintético 0146",
+    "fecha_nacimiento": "1978-06-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0147",
+    "nombre": "Paciente sintético 0147",
+    "fecha_nacimiento": "1979-05-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0148",
+    "nombre": "Paciente sintético 0148",
+    "fecha_nacimiento": "1945-06-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0149",
+    "nombre": "Paciente sintético 0149",
+    "fecha_nacimiento": "1998-02-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0150",
+    "nombre": "Paciente sintético 0150",
+    "fecha_nacimiento": "1985-01-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0151",
+    "nombre": "Paciente sintético 0151",
+    "fecha_nacimiento": "1953-06-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0152",
+    "nombre": "Paciente sintético 0152",
+    "fecha_nacimiento": "1951-04-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0153",
+    "nombre": "Paciente sintético 0153",
+    "fecha_nacimiento": "1939-01-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0154",
+    "nombre": "Paciente sintético 0154",
+    "fecha_nacimiento": "1951-06-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0155",
+    "nombre": "Paciente sintético 0155",
+    "fecha_nacimiento": "1938-08-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0156",
+    "nombre": "Paciente sintético 0156",
+    "fecha_nacimiento": "1979-10-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0157",
+    "nombre": "Paciente sintético 0157",
+    "fecha_nacimiento": "1961-02-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0158",
+    "nombre": "Paciente sintético 0158",
+    "fecha_nacimiento": "1943-06-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0159",
+    "nombre": "Paciente sintético 0159",
+    "fecha_nacimiento": "1991-09-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0160",
+    "nombre": "Paciente sintético 0160",
+    "fecha_nacimiento": "2002-09-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0161",
+    "nombre": "Paciente sintético 0161",
+    "fecha_nacimiento": "1980-01-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0162",
+    "nombre": "Paciente sintético 0162",
+    "fecha_nacimiento": "1973-03-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0163",
+    "nombre": "Paciente sintético 0163",
+    "fecha_nacimiento": "1997-08-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0164",
+    "nombre": "Paciente sintético 0164",
+    "fecha_nacimiento": "2002-10-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0165",
+    "nombre": "Paciente sintético 0165",
+    "fecha_nacimiento": "2002-10-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0166",
+    "nombre": "Paciente sintético 0166",
+    "fecha_nacimiento": "1968-01-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0167",
+    "nombre": "Paciente sintético 0167",
+    "fecha_nacimiento": "1971-12-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0168",
+    "nombre": "Paciente sintético 0168",
+    "fecha_nacimiento": "1995-02-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0169",
+    "nombre": "Paciente sintético 0169",
+    "fecha_nacimiento": "2003-05-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0170",
+    "nombre": "Paciente sintético 0170",
+    "fecha_nacimiento": "1973-09-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0171",
+    "nombre": "Paciente sintético 0171",
+    "fecha_nacimiento": "1938-07-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0172",
+    "nombre": "Paciente sintético 0172",
+    "fecha_nacimiento": "1989-05-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0173",
+    "nombre": "Paciente sintético 0173",
+    "fecha_nacimiento": "1959-09-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0174",
+    "nombre": "Paciente sintético 0174",
+    "fecha_nacimiento": "1955-06-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0175",
+    "nombre": "Paciente sintético 0175",
+    "fecha_nacimiento": "1998-01-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0176",
+    "nombre": "Paciente sintético 0176",
+    "fecha_nacimiento": "1973-09-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0177",
+    "nombre": "Paciente sintético 0177",
+    "fecha_nacimiento": "1991-11-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0178",
+    "nombre": "Paciente sintético 0178",
+    "fecha_nacimiento": "1945-04-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0179",
+    "nombre": "Paciente sintético 0179",
+    "fecha_nacimiento": "1947-12-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0180",
+    "nombre": "Paciente sintético 0180",
+    "fecha_nacimiento": "1951-06-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0181",
+    "nombre": "Paciente sintético 0181",
+    "fecha_nacimiento": "1948-12-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0182",
+    "nombre": "Paciente sintético 0182",
+    "fecha_nacimiento": "2005-07-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0183",
+    "nombre": "Paciente sintético 0183",
+    "fecha_nacimiento": "1999-01-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0184",
+    "nombre": "Paciente sintético 0184",
+    "fecha_nacimiento": "2004-03-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0185",
+    "nombre": "Paciente sintético 0185",
+    "fecha_nacimiento": "1941-06-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0186",
+    "nombre": "Paciente sintético 0186",
+    "fecha_nacimiento": "1948-05-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0187",
+    "nombre": "Paciente sintético 0187",
+    "fecha_nacimiento": "1978-07-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0188",
+    "nombre": "Paciente sintético 0188",
+    "fecha_nacimiento": "1958-03-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0189",
+    "nombre": "Paciente sintético 0189",
+    "fecha_nacimiento": "1971-07-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0190",
+    "nombre": "Paciente sintético 0190",
+    "fecha_nacimiento": "1998-07-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0191",
+    "nombre": "Paciente sintético 0191",
+    "fecha_nacimiento": "2001-02-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0192",
+    "nombre": "Paciente sintético 0192",
+    "fecha_nacimiento": "1987-01-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0193",
+    "nombre": "Paciente sintético 0193",
+    "fecha_nacimiento": "1970-12-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0194",
+    "nombre": "Paciente sintético 0194",
+    "fecha_nacimiento": "1960-10-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0195",
+    "nombre": "Paciente sintético 0195",
+    "fecha_nacimiento": "1984-02-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0196",
+    "nombre": "Paciente sintético 0196",
+    "fecha_nacimiento": "1981-11-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0197",
+    "nombre": "Paciente sintético 0197",
+    "fecha_nacimiento": "1939-06-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0198",
+    "nombre": "Paciente sintético 0198",
+    "fecha_nacimiento": "1990-01-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0199",
+    "nombre": "Paciente sintético 0199",
+    "fecha_nacimiento": "1978-04-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0200",
+    "nombre": "Paciente sintético 0200",
+    "fecha_nacimiento": "1968-08-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0201",
+    "nombre": "Paciente sintético 0201",
+    "fecha_nacimiento": "2002-01-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0202",
+    "nombre": "Paciente sintético 0202",
+    "fecha_nacimiento": "1999-01-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0203",
+    "nombre": "Paciente sintético 0203",
+    "fecha_nacimiento": "1976-10-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0204",
+    "nombre": "Paciente sintético 0204",
+    "fecha_nacimiento": "1990-02-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0205",
+    "nombre": "Paciente sintético 0205",
+    "fecha_nacimiento": "2004-07-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0206",
+    "nombre": "Paciente sintético 0206",
+    "fecha_nacimiento": "1995-06-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0207",
+    "nombre": "Paciente sintético 0207",
+    "fecha_nacimiento": "1942-04-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0208",
+    "nombre": "Paciente sintético 0208",
+    "fecha_nacimiento": "1988-04-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0209",
+    "nombre": "Paciente sintético 0209",
+    "fecha_nacimiento": "1990-08-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0210",
+    "nombre": "Paciente sintético 0210",
+    "fecha_nacimiento": "1986-12-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0211",
+    "nombre": "Paciente sintético 0211",
+    "fecha_nacimiento": "1958-01-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0212",
+    "nombre": "Paciente sintético 0212",
+    "fecha_nacimiento": "1980-04-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0213",
+    "nombre": "Paciente sintético 0213",
+    "fecha_nacimiento": "1956-01-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0214",
+    "nombre": "Paciente sintético 0214",
+    "fecha_nacimiento": "1998-02-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0215",
+    "nombre": "Paciente sintético 0215",
+    "fecha_nacimiento": "1963-10-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0216",
+    "nombre": "Paciente sintético 0216",
+    "fecha_nacimiento": "1988-04-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0217",
+    "nombre": "Paciente sintético 0217",
+    "fecha_nacimiento": "2003-09-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0218",
+    "nombre": "Paciente sintético 0218",
+    "fecha_nacimiento": "1939-01-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0219",
+    "nombre": "Paciente sintético 0219",
+    "fecha_nacimiento": "1977-04-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0220",
+    "nombre": "Paciente sintético 0220",
+    "fecha_nacimiento": "1970-07-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0221",
+    "nombre": "Paciente sintético 0221",
+    "fecha_nacimiento": "1950-05-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0222",
+    "nombre": "Paciente sintético 0222",
+    "fecha_nacimiento": "1982-09-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0223",
+    "nombre": "Paciente sintético 0223",
+    "fecha_nacimiento": "2006-02-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0224",
+    "nombre": "Paciente sintético 0224",
+    "fecha_nacimiento": "1953-04-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0225",
+    "nombre": "Paciente sintético 0225",
+    "fecha_nacimiento": "1948-05-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0226",
+    "nombre": "Paciente sintético 0226",
+    "fecha_nacimiento": "2005-11-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0227",
+    "nombre": "Paciente sintético 0227",
+    "fecha_nacimiento": "1967-01-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0228",
+    "nombre": "Paciente sintético 0228",
+    "fecha_nacimiento": "1966-09-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0229",
+    "nombre": "Paciente sintético 0229",
+    "fecha_nacimiento": "1941-05-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0230",
+    "nombre": "Paciente sintético 0230",
+    "fecha_nacimiento": "1962-09-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0231",
+    "nombre": "Paciente sintético 0231",
+    "fecha_nacimiento": "1940-04-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0232",
+    "nombre": "Paciente sintético 0232",
+    "fecha_nacimiento": "1946-11-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0233",
+    "nombre": "Paciente sintético 0233",
+    "fecha_nacimiento": "1984-06-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0234",
+    "nombre": "Paciente sintético 0234",
+    "fecha_nacimiento": "2006-04-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0235",
+    "nombre": "Paciente sintético 0235",
+    "fecha_nacimiento": "1943-08-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0236",
+    "nombre": "Paciente sintético 0236",
+    "fecha_nacimiento": "1958-09-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0237",
+    "nombre": "Paciente sintético 0237",
+    "fecha_nacimiento": "1964-01-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0238",
+    "nombre": "Paciente sintético 0238",
+    "fecha_nacimiento": "1976-05-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0239",
+    "nombre": "Paciente sintético 0239",
+    "fecha_nacimiento": "2004-04-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0240",
+    "nombre": "Paciente sintético 0240",
+    "fecha_nacimiento": "2004-04-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0241",
+    "nombre": "Paciente sintético 0241",
+    "fecha_nacimiento": "2003-05-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0242",
+    "nombre": "Paciente sintético 0242",
+    "fecha_nacimiento": "1959-03-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0243",
+    "nombre": "Paciente sintético 0243",
+    "fecha_nacimiento": "1947-05-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0244",
+    "nombre": "Paciente sintético 0244",
+    "fecha_nacimiento": "1938-12-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0245",
+    "nombre": "Paciente sintético 0245",
+    "fecha_nacimiento": "1983-06-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0246",
+    "nombre": "Paciente sintético 0246",
+    "fecha_nacimiento": "1957-06-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0247",
+    "nombre": "Paciente sintético 0247",
+    "fecha_nacimiento": "1999-01-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0248",
+    "nombre": "Paciente sintético 0248",
+    "fecha_nacimiento": "1998-09-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0249",
+    "nombre": "Paciente sintético 0249",
+    "fecha_nacimiento": "1989-03-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0250",
+    "nombre": "Paciente sintético 0250",
+    "fecha_nacimiento": "1999-10-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0251",
+    "nombre": "Paciente sintético 0251",
+    "fecha_nacimiento": "1979-06-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0252",
+    "nombre": "Paciente sintético 0252",
+    "fecha_nacimiento": "1944-06-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0253",
+    "nombre": "Paciente sintético 0253",
+    "fecha_nacimiento": "1969-09-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0254",
+    "nombre": "Paciente sintético 0254",
+    "fecha_nacimiento": "1970-02-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0255",
+    "nombre": "Paciente sintético 0255",
+    "fecha_nacimiento": "1960-10-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0256",
+    "nombre": "Paciente sintético 0256",
+    "fecha_nacimiento": "1964-10-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0257",
+    "nombre": "Paciente sintético 0257",
+    "fecha_nacimiento": "1981-12-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0258",
+    "nombre": "Paciente sintético 0258",
+    "fecha_nacimiento": "1981-04-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0259",
+    "nombre": "Paciente sintético 0259",
+    "fecha_nacimiento": "1947-07-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0260",
+    "nombre": "Paciente sintético 0260",
+    "fecha_nacimiento": "1949-04-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0261",
+    "nombre": "Paciente sintético 0261",
+    "fecha_nacimiento": "1940-06-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0262",
+    "nombre": "Paciente sintético 0262",
+    "fecha_nacimiento": "1966-12-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0263",
+    "nombre": "Paciente sintético 0263",
+    "fecha_nacimiento": "1987-01-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0264",
+    "nombre": "Paciente sintético 0264",
+    "fecha_nacimiento": "1944-01-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0265",
+    "nombre": "Paciente sintético 0265",
+    "fecha_nacimiento": "1985-02-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0266",
+    "nombre": "Paciente sintético 0266",
+    "fecha_nacimiento": "1968-07-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0267",
+    "nombre": "Paciente sintético 0267",
+    "fecha_nacimiento": "1983-08-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0268",
+    "nombre": "Paciente sintético 0268",
+    "fecha_nacimiento": "1942-10-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0269",
+    "nombre": "Paciente sintético 0269",
+    "fecha_nacimiento": "1947-08-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0270",
+    "nombre": "Paciente sintético 0270",
+    "fecha_nacimiento": "1939-01-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0271",
+    "nombre": "Paciente sintético 0271",
+    "fecha_nacimiento": "1959-04-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0272",
+    "nombre": "Paciente sintético 0272",
+    "fecha_nacimiento": "2000-07-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0273",
+    "nombre": "Paciente sintético 0273",
+    "fecha_nacimiento": "1963-10-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0274",
+    "nombre": "Paciente sintético 0274",
+    "fecha_nacimiento": "1951-06-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0275",
+    "nombre": "Paciente sintético 0275",
+    "fecha_nacimiento": "1944-03-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0276",
+    "nombre": "Paciente sintético 0276",
+    "fecha_nacimiento": "1981-09-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0277",
+    "nombre": "Paciente sintético 0277",
+    "fecha_nacimiento": "2001-09-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0278",
+    "nombre": "Paciente sintético 0278",
+    "fecha_nacimiento": "1968-08-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0279",
+    "nombre": "Paciente sintético 0279",
+    "fecha_nacimiento": "1942-08-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0280",
+    "nombre": "Paciente sintético 0280",
+    "fecha_nacimiento": "1955-12-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0281",
+    "nombre": "Paciente sintético 0281",
+    "fecha_nacimiento": "1943-06-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0282",
+    "nombre": "Paciente sintético 0282",
+    "fecha_nacimiento": "1943-09-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0283",
+    "nombre": "Paciente sintético 0283",
+    "fecha_nacimiento": "1991-02-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0284",
+    "nombre": "Paciente sintético 0284",
+    "fecha_nacimiento": "1977-06-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0285",
+    "nombre": "Paciente sintético 0285",
+    "fecha_nacimiento": "1964-03-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0286",
+    "nombre": "Paciente sintético 0286",
+    "fecha_nacimiento": "1967-01-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0287",
+    "nombre": "Paciente sintético 0287",
+    "fecha_nacimiento": "1996-04-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0288",
+    "nombre": "Paciente sintético 0288",
+    "fecha_nacimiento": "1951-10-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0289",
+    "nombre": "Paciente sintético 0289",
+    "fecha_nacimiento": "1973-08-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0290",
+    "nombre": "Paciente sintético 0290",
+    "fecha_nacimiento": "1986-04-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0291",
+    "nombre": "Paciente sintético 0291",
+    "fecha_nacimiento": "1985-07-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0292",
+    "nombre": "Paciente sintético 0292",
+    "fecha_nacimiento": "1993-02-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0293",
+    "nombre": "Paciente sintético 0293",
+    "fecha_nacimiento": "1991-12-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0294",
+    "nombre": "Paciente sintético 0294",
+    "fecha_nacimiento": "1997-05-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0295",
+    "nombre": "Paciente sintético 0295",
+    "fecha_nacimiento": "2006-01-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0296",
+    "nombre": "Paciente sintético 0296",
+    "fecha_nacimiento": "1990-01-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0297",
+    "nombre": "Paciente sintético 0297",
+    "fecha_nacimiento": "1946-03-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0298",
+    "nombre": "Paciente sintético 0298",
+    "fecha_nacimiento": "1941-01-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0299",
+    "nombre": "Paciente sintético 0299",
+    "fecha_nacimiento": "1957-07-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0300",
+    "nombre": "Paciente sintético 0300",
+    "fecha_nacimiento": "1991-11-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0301",
+    "nombre": "Paciente sintético 0301",
+    "fecha_nacimiento": "1972-03-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0302",
+    "nombre": "Paciente sintético 0302",
+    "fecha_nacimiento": "1987-02-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0303",
+    "nombre": "Paciente sintético 0303",
+    "fecha_nacimiento": "1979-04-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0304",
+    "nombre": "Paciente sintético 0304",
+    "fecha_nacimiento": "1990-02-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0305",
+    "nombre": "Paciente sintético 0305",
+    "fecha_nacimiento": "1999-08-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0306",
+    "nombre": "Paciente sintético 0306",
+    "fecha_nacimiento": "1959-01-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0307",
+    "nombre": "Paciente sintético 0307",
+    "fecha_nacimiento": "1982-12-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0308",
+    "nombre": "Paciente sintético 0308",
+    "fecha_nacimiento": "1947-05-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0309",
+    "nombre": "Paciente sintético 0309",
+    "fecha_nacimiento": "1988-01-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0310",
+    "nombre": "Paciente sintético 0310",
+    "fecha_nacimiento": "1982-09-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0311",
+    "nombre": "Paciente sintético 0311",
+    "fecha_nacimiento": "1944-11-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0312",
+    "nombre": "Paciente sintético 0312",
+    "fecha_nacimiento": "1951-04-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0313",
+    "nombre": "Paciente sintético 0313",
+    "fecha_nacimiento": "1974-06-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0314",
+    "nombre": "Paciente sintético 0314",
+    "fecha_nacimiento": "1955-05-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0315",
+    "nombre": "Paciente sintético 0315",
+    "fecha_nacimiento": "1992-04-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0316",
+    "nombre": "Paciente sintético 0316",
+    "fecha_nacimiento": "1940-03-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0317",
+    "nombre": "Paciente sintético 0317",
+    "fecha_nacimiento": "1978-12-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0318",
+    "nombre": "Paciente sintético 0318",
+    "fecha_nacimiento": "1948-12-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0319",
+    "nombre": "Paciente sintético 0319",
+    "fecha_nacimiento": "1987-07-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0320",
+    "nombre": "Paciente sintético 0320",
+    "fecha_nacimiento": "1950-01-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0321",
+    "nombre": "Paciente sintético 0321",
+    "fecha_nacimiento": "1948-07-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0322",
+    "nombre": "Paciente sintético 0322",
+    "fecha_nacimiento": "1986-07-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0323",
+    "nombre": "Paciente sintético 0323",
+    "fecha_nacimiento": "1979-08-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0324",
+    "nombre": "Paciente sintético 0324",
+    "fecha_nacimiento": "1990-06-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0325",
+    "nombre": "Paciente sintético 0325",
+    "fecha_nacimiento": "1953-05-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0326",
+    "nombre": "Paciente sintético 0326",
+    "fecha_nacimiento": "1993-02-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0327",
+    "nombre": "Paciente sintético 0327",
+    "fecha_nacimiento": "1979-06-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0328",
+    "nombre": "Paciente sintético 0328",
+    "fecha_nacimiento": "1997-10-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0329",
+    "nombre": "Paciente sintético 0329",
+    "fecha_nacimiento": "1937-08-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0330",
+    "nombre": "Paciente sintético 0330",
+    "fecha_nacimiento": "2006-02-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0331",
+    "nombre": "Paciente sintético 0331",
+    "fecha_nacimiento": "2003-05-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0332",
+    "nombre": "Paciente sintético 0332",
+    "fecha_nacimiento": "1944-02-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0333",
+    "nombre": "Paciente sintético 0333",
+    "fecha_nacimiento": "1970-06-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0334",
+    "nombre": "Paciente sintético 0334",
+    "fecha_nacimiento": "1939-09-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0335",
+    "nombre": "Paciente sintético 0335",
+    "fecha_nacimiento": "1989-12-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0336",
+    "nombre": "Paciente sintético 0336",
+    "fecha_nacimiento": "1958-07-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0337",
+    "nombre": "Paciente sintético 0337",
+    "fecha_nacimiento": "1949-07-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0338",
+    "nombre": "Paciente sintético 0338",
+    "fecha_nacimiento": "1977-09-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0339",
+    "nombre": "Paciente sintético 0339",
+    "fecha_nacimiento": "1979-10-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0340",
+    "nombre": "Paciente sintético 0340",
+    "fecha_nacimiento": "1993-05-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0341",
+    "nombre": "Paciente sintético 0341",
+    "fecha_nacimiento": "1986-10-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0342",
+    "nombre": "Paciente sintético 0342",
+    "fecha_nacimiento": "2000-10-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0343",
+    "nombre": "Paciente sintético 0343",
+    "fecha_nacimiento": "1966-09-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0344",
+    "nombre": "Paciente sintético 0344",
+    "fecha_nacimiento": "1995-09-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0345",
+    "nombre": "Paciente sintético 0345",
+    "fecha_nacimiento": "1953-05-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0346",
+    "nombre": "Paciente sintético 0346",
+    "fecha_nacimiento": "1971-06-29",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0347",
+    "nombre": "Paciente sintético 0347",
+    "fecha_nacimiento": "1956-09-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0348",
+    "nombre": "Paciente sintético 0348",
+    "fecha_nacimiento": "2005-12-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0349",
+    "nombre": "Paciente sintético 0349",
+    "fecha_nacimiento": "2003-03-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0350",
+    "nombre": "Paciente sintético 0350",
+    "fecha_nacimiento": "1958-08-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0351",
+    "nombre": "Paciente sintético 0351",
+    "fecha_nacimiento": "1969-07-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0352",
+    "nombre": "Paciente sintético 0352",
+    "fecha_nacimiento": "1984-06-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0353",
+    "nombre": "Paciente sintético 0353",
+    "fecha_nacimiento": "1969-06-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0354",
+    "nombre": "Paciente sintético 0354",
+    "fecha_nacimiento": "1964-01-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0355",
+    "nombre": "Paciente sintético 0355",
+    "fecha_nacimiento": "1941-03-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0356",
+    "nombre": "Paciente sintético 0356",
+    "fecha_nacimiento": "1979-02-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0357",
+    "nombre": "Paciente sintético 0357",
+    "fecha_nacimiento": "1990-05-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0358",
+    "nombre": "Paciente sintético 0358",
+    "fecha_nacimiento": "1943-04-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0359",
+    "nombre": "Paciente sintético 0359",
+    "fecha_nacimiento": "1990-05-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0360",
+    "nombre": "Paciente sintético 0360",
+    "fecha_nacimiento": "1938-11-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0361",
+    "nombre": "Paciente sintético 0361",
+    "fecha_nacimiento": "1998-01-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0362",
+    "nombre": "Paciente sintético 0362",
+    "fecha_nacimiento": "1967-04-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0363",
+    "nombre": "Paciente sintético 0363",
+    "fecha_nacimiento": "1946-04-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0364",
+    "nombre": "Paciente sintético 0364",
+    "fecha_nacimiento": "1937-07-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0365",
+    "nombre": "Paciente sintético 0365",
+    "fecha_nacimiento": "2003-11-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0366",
+    "nombre": "Paciente sintético 0366",
+    "fecha_nacimiento": "1989-03-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0367",
+    "nombre": "Paciente sintético 0367",
+    "fecha_nacimiento": "1943-11-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0368",
+    "nombre": "Paciente sintético 0368",
+    "fecha_nacimiento": "1978-11-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0369",
+    "nombre": "Paciente sintético 0369",
+    "fecha_nacimiento": "1937-01-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0370",
+    "nombre": "Paciente sintético 0370",
+    "fecha_nacimiento": "1978-11-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0371",
+    "nombre": "Paciente sintético 0371",
+    "fecha_nacimiento": "1973-01-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0372",
+    "nombre": "Paciente sintético 0372",
+    "fecha_nacimiento": "1983-08-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0373",
+    "nombre": "Paciente sintético 0373",
+    "fecha_nacimiento": "1987-07-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0374",
+    "nombre": "Paciente sintético 0374",
+    "fecha_nacimiento": "1946-04-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0375",
+    "nombre": "Paciente sintético 0375",
+    "fecha_nacimiento": "1947-12-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0376",
+    "nombre": "Paciente sintético 0376",
+    "fecha_nacimiento": "1986-06-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0377",
+    "nombre": "Paciente sintético 0377",
+    "fecha_nacimiento": "1970-04-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0378",
+    "nombre": "Paciente sintético 0378",
+    "fecha_nacimiento": "1949-03-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0379",
+    "nombre": "Paciente sintético 0379",
+    "fecha_nacimiento": "1964-07-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0380",
+    "nombre": "Paciente sintético 0380",
+    "fecha_nacimiento": "1992-02-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0381",
+    "nombre": "Paciente sintético 0381",
+    "fecha_nacimiento": "1998-10-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0382",
+    "nombre": "Paciente sintético 0382",
+    "fecha_nacimiento": "1949-12-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0383",
+    "nombre": "Paciente sintético 0383",
+    "fecha_nacimiento": "1993-08-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0384",
+    "nombre": "Paciente sintético 0384",
+    "fecha_nacimiento": "1959-08-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0385",
+    "nombre": "Paciente sintético 0385",
+    "fecha_nacimiento": "1956-01-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0386",
+    "nombre": "Paciente sintético 0386",
+    "fecha_nacimiento": "1966-03-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0387",
+    "nombre": "Paciente sintético 0387",
+    "fecha_nacimiento": "1955-02-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0388",
+    "nombre": "Paciente sintético 0388",
+    "fecha_nacimiento": "1950-10-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0389",
+    "nombre": "Paciente sintético 0389",
+    "fecha_nacimiento": "1972-10-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0390",
+    "nombre": "Paciente sintético 0390",
+    "fecha_nacimiento": "1995-07-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0391",
+    "nombre": "Paciente sintético 0391",
+    "fecha_nacimiento": "1953-11-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0392",
+    "nombre": "Paciente sintético 0392",
+    "fecha_nacimiento": "1968-08-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0393",
+    "nombre": "Paciente sintético 0393",
+    "fecha_nacimiento": "1965-04-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0394",
+    "nombre": "Paciente sintético 0394",
+    "fecha_nacimiento": "1977-05-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0395",
+    "nombre": "Paciente sintético 0395",
+    "fecha_nacimiento": "1989-02-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0396",
+    "nombre": "Paciente sintético 0396",
+    "fecha_nacimiento": "1948-01-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0397",
+    "nombre": "Paciente sintético 0397",
+    "fecha_nacimiento": "1982-07-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0398",
+    "nombre": "Paciente sintético 0398",
+    "fecha_nacimiento": "1976-04-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0399",
+    "nombre": "Paciente sintético 0399",
+    "fecha_nacimiento": "1955-10-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0400",
+    "nombre": "Paciente sintético 0400",
+    "fecha_nacimiento": "1984-08-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0401",
+    "nombre": "Paciente sintético 0401",
+    "fecha_nacimiento": "1975-03-15",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0402",
+    "nombre": "Paciente sintético 0402",
+    "fecha_nacimiento": "1955-04-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0403",
+    "nombre": "Paciente sintético 0403",
+    "fecha_nacimiento": "1941-05-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0404",
+    "nombre": "Paciente sintético 0404",
+    "fecha_nacimiento": "1971-08-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0405",
+    "nombre": "Paciente sintético 0405",
+    "fecha_nacimiento": "1996-08-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0406",
+    "nombre": "Paciente sintético 0406",
+    "fecha_nacimiento": "2000-02-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0407",
+    "nombre": "Paciente sintético 0407",
+    "fecha_nacimiento": "1999-02-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0408",
+    "nombre": "Paciente sintético 0408",
+    "fecha_nacimiento": "1941-10-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0409",
+    "nombre": "Paciente sintético 0409",
+    "fecha_nacimiento": "1954-01-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0410",
+    "nombre": "Paciente sintético 0410",
+    "fecha_nacimiento": "1998-03-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0411",
+    "nombre": "Paciente sintético 0411",
+    "fecha_nacimiento": "1986-05-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0412",
+    "nombre": "Paciente sintético 0412",
+    "fecha_nacimiento": "1955-05-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0413",
+    "nombre": "Paciente sintético 0413",
+    "fecha_nacimiento": "1975-08-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0414",
+    "nombre": "Paciente sintético 0414",
+    "fecha_nacimiento": "1991-06-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0415",
+    "nombre": "Paciente sintético 0415",
+    "fecha_nacimiento": "1975-01-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0416",
+    "nombre": "Paciente sintético 0416",
+    "fecha_nacimiento": "1978-12-31",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0417",
+    "nombre": "Paciente sintético 0417",
+    "fecha_nacimiento": "1994-12-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0418",
+    "nombre": "Paciente sintético 0418",
+    "fecha_nacimiento": "1943-02-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0419",
+    "nombre": "Paciente sintético 0419",
+    "fecha_nacimiento": "1999-04-25",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0420",
+    "nombre": "Paciente sintético 0420",
+    "fecha_nacimiento": "1938-11-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0421",
+    "nombre": "Paciente sintético 0421",
+    "fecha_nacimiento": "1995-05-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0422",
+    "nombre": "Paciente sintético 0422",
+    "fecha_nacimiento": "1937-11-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0423",
+    "nombre": "Paciente sintético 0423",
+    "fecha_nacimiento": "1995-03-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0424",
+    "nombre": "Paciente sintético 0424",
+    "fecha_nacimiento": "1999-04-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0425",
+    "nombre": "Paciente sintético 0425",
+    "fecha_nacimiento": "1949-06-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0426",
+    "nombre": "Paciente sintético 0426",
+    "fecha_nacimiento": "1966-10-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0427",
+    "nombre": "Paciente sintético 0427",
+    "fecha_nacimiento": "1961-05-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0428",
+    "nombre": "Paciente sintético 0428",
+    "fecha_nacimiento": "1950-04-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0429",
+    "nombre": "Paciente sintético 0429",
+    "fecha_nacimiento": "1977-12-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0430",
+    "nombre": "Paciente sintético 0430",
+    "fecha_nacimiento": "1984-02-04",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0431",
+    "nombre": "Paciente sintético 0431",
+    "fecha_nacimiento": "1961-03-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0432",
+    "nombre": "Paciente sintético 0432",
+    "fecha_nacimiento": "1955-12-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0433",
+    "nombre": "Paciente sintético 0433",
+    "fecha_nacimiento": "1976-03-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0434",
+    "nombre": "Paciente sintético 0434",
+    "fecha_nacimiento": "1972-12-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0435",
+    "nombre": "Paciente sintético 0435",
+    "fecha_nacimiento": "2005-12-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0436",
+    "nombre": "Paciente sintético 0436",
+    "fecha_nacimiento": "1960-09-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0437",
+    "nombre": "Paciente sintético 0437",
+    "fecha_nacimiento": "1997-03-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0438",
+    "nombre": "Paciente sintético 0438",
+    "fecha_nacimiento": "1942-03-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0439",
+    "nombre": "Paciente sintético 0439",
+    "fecha_nacimiento": "1940-03-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0440",
+    "nombre": "Paciente sintético 0440",
+    "fecha_nacimiento": "1976-01-05",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0441",
+    "nombre": "Paciente sintético 0441",
+    "fecha_nacimiento": "1992-04-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0442",
+    "nombre": "Paciente sintético 0442",
+    "fecha_nacimiento": "1990-08-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0443",
+    "nombre": "Paciente sintético 0443",
+    "fecha_nacimiento": "1999-11-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0444",
+    "nombre": "Paciente sintético 0444",
+    "fecha_nacimiento": "1938-07-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0445",
+    "nombre": "Paciente sintético 0445",
+    "fecha_nacimiento": "1947-07-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0446",
+    "nombre": "Paciente sintético 0446",
+    "fecha_nacimiento": "1959-07-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0447",
+    "nombre": "Paciente sintético 0447",
+    "fecha_nacimiento": "1959-05-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0448",
+    "nombre": "Paciente sintético 0448",
+    "fecha_nacimiento": "1949-02-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0449",
+    "nombre": "Paciente sintético 0449",
+    "fecha_nacimiento": "1946-04-11",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0450",
+    "nombre": "Paciente sintético 0450",
+    "fecha_nacimiento": "1942-10-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0451",
+    "nombre": "Paciente sintético 0451",
+    "fecha_nacimiento": "1957-05-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0452",
+    "nombre": "Paciente sintético 0452",
+    "fecha_nacimiento": "1973-09-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0453",
+    "nombre": "Paciente sintético 0453",
+    "fecha_nacimiento": "1953-08-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0454",
+    "nombre": "Paciente sintético 0454",
+    "fecha_nacimiento": "1980-05-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0455",
+    "nombre": "Paciente sintético 0455",
+    "fecha_nacimiento": "1994-05-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0456",
+    "nombre": "Paciente sintético 0456",
+    "fecha_nacimiento": "1964-07-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0457",
+    "nombre": "Paciente sintético 0457",
+    "fecha_nacimiento": "1961-05-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0458",
+    "nombre": "Paciente sintético 0458",
+    "fecha_nacimiento": "1947-10-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0459",
+    "nombre": "Paciente sintético 0459",
+    "fecha_nacimiento": "1956-11-08",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0460",
+    "nombre": "Paciente sintético 0460",
+    "fecha_nacimiento": "1954-08-20",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0461",
+    "nombre": "Paciente sintético 0461",
+    "fecha_nacimiento": "1962-02-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0462",
+    "nombre": "Paciente sintético 0462",
+    "fecha_nacimiento": "1944-11-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0463",
+    "nombre": "Paciente sintético 0463",
+    "fecha_nacimiento": "1988-04-21",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0464",
+    "nombre": "Paciente sintético 0464",
+    "fecha_nacimiento": "1993-06-03",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0465",
+    "nombre": "Paciente sintético 0465",
+    "fecha_nacimiento": "1946-05-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0466",
+    "nombre": "Paciente sintético 0466",
+    "fecha_nacimiento": "2000-10-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0467",
+    "nombre": "Paciente sintético 0467",
+    "fecha_nacimiento": "1966-07-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0468",
+    "nombre": "Paciente sintético 0468",
+    "fecha_nacimiento": "1955-09-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0469",
+    "nombre": "Paciente sintético 0469",
+    "fecha_nacimiento": "2002-07-19",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0470",
+    "nombre": "Paciente sintético 0470",
+    "fecha_nacimiento": "1986-04-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0471",
+    "nombre": "Paciente sintético 0471",
+    "fecha_nacimiento": "2001-01-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0472",
+    "nombre": "Paciente sintético 0472",
+    "fecha_nacimiento": "1938-11-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0473",
+    "nombre": "Paciente sintético 0473",
+    "fecha_nacimiento": "1988-03-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0474",
+    "nombre": "Paciente sintético 0474",
+    "fecha_nacimiento": "1944-06-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0475",
+    "nombre": "Paciente sintético 0475",
+    "fecha_nacimiento": "1974-02-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0476",
+    "nombre": "Paciente sintético 0476",
+    "fecha_nacimiento": "1955-08-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0477",
+    "nombre": "Paciente sintético 0477",
+    "fecha_nacimiento": "1940-08-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0478",
+    "nombre": "Paciente sintético 0478",
+    "fecha_nacimiento": "2003-05-23",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0479",
+    "nombre": "Paciente sintético 0479",
+    "fecha_nacimiento": "1970-05-01",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0480",
+    "nombre": "Paciente sintético 0480",
+    "fecha_nacimiento": "1992-10-26",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0481",
+    "nombre": "Paciente sintético 0481",
+    "fecha_nacimiento": "1972-07-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0482",
+    "nombre": "Paciente sintético 0482",
+    "fecha_nacimiento": "1976-10-07",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0483",
+    "nombre": "Paciente sintético 0483",
+    "fecha_nacimiento": "1950-07-14",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0484",
+    "nombre": "Paciente sintético 0484",
+    "fecha_nacimiento": "1948-06-06",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0485",
+    "nombre": "Paciente sintético 0485",
+    "fecha_nacimiento": "1958-03-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0486",
+    "nombre": "Paciente sintético 0486",
+    "fecha_nacimiento": "2005-09-24",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0487",
+    "nombre": "Paciente sintético 0487",
+    "fecha_nacimiento": "1958-06-12",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0488",
+    "nombre": "Paciente sintético 0488",
+    "fecha_nacimiento": "1960-02-16",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0489",
+    "nombre": "Paciente sintético 0489",
+    "fecha_nacimiento": "1995-02-28",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0490",
+    "nombre": "Paciente sintético 0490",
+    "fecha_nacimiento": "1995-03-10",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0491",
+    "nombre": "Paciente sintético 0491",
+    "fecha_nacimiento": "1944-12-09",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0492",
+    "nombre": "Paciente sintético 0492",
+    "fecha_nacimiento": "1967-03-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0493",
+    "nombre": "Paciente sintético 0493",
+    "fecha_nacimiento": "1944-05-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0494",
+    "nombre": "Paciente sintético 0494",
+    "fecha_nacimiento": "1951-12-30",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0495",
+    "nombre": "Paciente sintético 0495",
+    "fecha_nacimiento": "1974-08-27",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0496",
+    "nombre": "Paciente sintético 0496",
+    "fecha_nacimiento": "1949-01-22",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0497",
+    "nombre": "Paciente sintético 0497",
+    "fecha_nacimiento": "1973-12-18",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "lupus"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0498",
+    "nombre": "Paciente sintético 0498",
+    "fecha_nacimiento": "1997-12-17",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0499",
+    "nombre": "Paciente sintético 0499",
+    "fecha_nacimiento": "1972-07-13",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  },
+  {
+    "id_paciente": "PAC-SIM-0500",
+    "nombre": "Paciente sintético 0500",
+    "fecha_nacimiento": "1979-06-02",
+    "condiciones_simuladas": [
+      "diabetes_tipo_2",
+      "artritis_reumatoide"
+    ],
+    "es_sintetico": true
+  }
+]

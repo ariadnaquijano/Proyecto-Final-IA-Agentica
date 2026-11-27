@@ -1,0 +1,15 @@
+{
+  "id_caso": "CASO-001",
+  "id_paciente": "P-001",
+  "id_seguimiento": "SEG-001",
+  "decision": "cerrar_sin_pendiente",
+  "accion_propuesta": null,
+  "motivo": "La nueva cita resuelve el pendiente de reprogramación.",
+  "evidencia": [
+    "CITA-001",
+    "CITA-003"
+  ],
+  "referencias": [
+    "P3-A4"
+  ]
+}

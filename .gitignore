@@ -153,6 +153,8 @@ activemq-data/
 .env
 .envrc
 .venv
+bernardo/prueba_*.json
+bernardo/diagnostico_*.json
 env/
 venv/
 ENV/

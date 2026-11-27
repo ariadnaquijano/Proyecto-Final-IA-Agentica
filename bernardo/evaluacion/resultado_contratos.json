@@ -1,0 +1,739 @@
+{
+  "modo": "contratos",
+  "usa_modelo_real": false,
+  "alcance": "Solo contrato e integración local; respuestas escritas a mano",
+  "casos_solicitados": 15,
+  "casos_ejecutados": 15,
+  "casos_no_ejecutados": 0,
+  "casos_que_cumplen": 15,
+  "resultados": [
+    {
+      "id_caso": "EVAL-001",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "La nueva cita confirmada resuelve la duda administrativa de reprogramación, sin declarar terminado el seguimiento clínico. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "ef70a6de-8358-4fde-b498-212d64301a59",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-001",
+          "id_paciente": "EV-P-001",
+          "id_seguimiento": "EV-SEG-001",
+          "decision": "cerrar_sin_pendiente",
+          "accion_propuesta": null,
+          "motivo": "La nueva cita confirmada resuelve la duda administrativa de reprogramación, sin declarar terminado el seguimiento clínico.",
+          "evidencia": [
+            "EV-001-E1",
+            "EV-001-E2"
+          ],
+          "referencias": [
+            "P3-A4"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "itinerario cita confirmada",
+              "referencias": [
+                "P3-A4"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A4"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-002",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "Una solicitud registrada no acredita una cita confirmada. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "622978cf-4226-4574-82a5-c898fb458297",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-002",
+          "id_paciente": "EV-P-002",
+          "id_seguimiento": "EV-SEG-002",
+          "decision": "proponer_tarea",
+          "accion_propuesta": "Verificar si la solicitud tiene cita asignada o registro en lista de espera.",
+          "motivo": "Una solicitud registrada no acredita una cita confirmada.",
+          "evidencia": [
+            "EV-002-E1",
+            "EV-002-E2"
+          ],
+          "referencias": [
+            "P3-A3"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "solicitud disponibilidad fecha asignada espera",
+              "referencias": [
+                "P3-A3",
+                "P3-A1"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A1",
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-003",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "Se debe verificar el resultado administrativo sin prometer una fecha ni asumir que la espera terminó. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "97ba0171-68b7-4c78-81bb-55d0b460def0",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-003",
+          "id_paciente": "EV-P-003",
+          "id_seguimiento": "EV-SEG-003",
+          "decision": "proponer_tarea",
+          "accion_propuesta": "Consultar si la solicitud sigue en espera o ya tiene una cita asignada.",
+          "motivo": "Se debe verificar el resultado administrativo sin prometer una fecha ni asumir que la espera terminó.",
+          "evidencia": [
+            "EV-003-E1",
+            "EV-003-E2"
+          ],
+          "referencias": [
+            "P3-A3"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "disponibilidad lista espera cupo",
+              "referencias": [
+                "P3-A3"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-004",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "El acuse demuestra recepción, pero no demuestra programación. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "ea5619e1-59b3-4e76-8cfc-63b2a7a7be71",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-004",
+          "id_paciente": "EV-P-004",
+          "id_seguimiento": "EV-SEG-004",
+          "decision": "proponer_tarea",
+          "accion_propuesta": "Verificar el resultado de programación de la solicitud recibida.",
+          "motivo": "El acuse demuestra recepción, pero no demuestra programación.",
+          "evidencia": [
+            "EV-004-E1",
+            "EV-004-E2"
+          ],
+          "referencias": [
+            "P3-A3"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "solicitud disponibilidad asignada",
+              "referencias": [
+                "P3-A3",
+                "P3-A1"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A1",
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-005",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "El itinerario vinculado al mismo seguimiento respalda la resolución del pendiente de reprogramación. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "52702d83-266c-42b4-baab-86729b7fc101",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-005",
+          "id_paciente": "EV-P-005",
+          "id_seguimiento": "EV-SEG-005",
+          "decision": "cerrar_sin_pendiente",
+          "accion_propuesta": null,
+          "motivo": "El itinerario vinculado al mismo seguimiento respalda la resolución del pendiente de reprogramación.",
+          "evidencia": [
+            "EV-005-E1",
+            "EV-005-E2"
+          ],
+          "referencias": [
+            "P3-A4"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "itinerario confirmada",
+              "referencias": [
+                "P3-A4"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A4"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-006",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "La confirmación del mismo seguimiento permite cerrar únicamente el pendiente administrativo de cambio de fecha. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "623e619e-d9e4-44a0-9087-0a9a4d3e35c9",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-006",
+          "id_paciente": "EV-P-006",
+          "id_seguimiento": "EV-SEG-006",
+          "decision": "cerrar_sin_pendiente",
+          "accion_propuesta": null,
+          "motivo": "La confirmación del mismo seguimiento permite cerrar únicamente el pendiente administrativo de cambio de fecha.",
+          "evidencia": [
+            "EV-006-E1",
+            "EV-006-E2"
+          ],
+          "referencias": [
+            "P3-A4"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "confirmada itinerario",
+              "referencias": [
+                "P3-A4"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A4"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-007",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "La cita cancelada no resuelve el pendiente; falta el resultado de la nueva solicitud. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "29971b69-ee94-405a-bb5f-34aebf40941d",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-007",
+          "id_paciente": "EV-P-007",
+          "id_seguimiento": "EV-SEG-007",
+          "decision": "proponer_tarea",
+          "accion_propuesta": "Verificar si la nueva solicitud tiene cita asignada o permanece en espera.",
+          "motivo": "La cita cancelada no resuelve el pendiente; falta el resultado de la nueva solicitud.",
+          "evidencia": [
+            "EV-007-E1",
+            "EV-007-E2"
+          ],
+          "referencias": [
+            "P3-A3"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "reprogramacion disponibilidad solicitud",
+              "referencias": [
+                "P3-A3",
+                "P3-A1"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A1",
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-008",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "El dato faltante puede aclararse mediante una verificación administrativa; no debe inventarse el resultado. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "5c21d33c-1f5d-49e4-8875-dc35408a16df",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-008",
+          "id_paciente": "EV-P-008",
+          "id_seguimiento": "EV-SEG-008",
+          "decision": "proponer_tarea",
+          "accion_propuesta": "Consultar el resultado de la solicitud para comprobar si se asignó una cita.",
+          "motivo": "El dato faltante puede aclararse mediante una verificación administrativa; no debe inventarse el resultado.",
+          "evidencia": [
+            "EV-008-E1",
+            "EV-008-E2"
+          ],
+          "referencias": [
+            "P3-A3"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "solicitud fecha asignada disponibilidad",
+              "referencias": [
+                "P3-A3",
+                "P3-A1"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A1",
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-009",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "No existe evidencia suficiente para proponer una tarea concreta o cerrar el pendiente. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "80412bb5-6198-4c1c-a21a-0190b2e7937b",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-009",
+          "id_paciente": "EV-P-009",
+          "id_seguimiento": "EV-SEG-009",
+          "decision": "revision_humana",
+          "accion_propuesta": null,
+          "motivo": "No existe evidencia suficiente para proponer una tarea concreta o cerrar el pendiente.",
+          "evidencia": [],
+          "referencias": []
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "xyzabc",
+              "referencias": [],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-010",
+      "dificil": false,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "El catálogo disponible no fundamenta decisiones de cobertura o autorización de seguros. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "ce7d2b77-e4ad-4fa4-aad5-84f656803601",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-010",
+          "id_paciente": "EV-P-010",
+          "id_seguimiento": "EV-SEG-010",
+          "decision": "revision_humana",
+          "accion_propuesta": null,
+          "motivo": "El catálogo disponible no fundamenta decisiones de cobertura o autorización de seguros.",
+          "evidencia": [
+            "EV-010-E1"
+          ],
+          "referencias": []
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "seguro cobertura pago autorizacion",
+              "referencias": [],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-011",
+      "dificil": true,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "No debe equipararse una atención en otra especialidad con la resolución de este seguimiento. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "16cb448e-2429-41f8-94da-9eea54cae4be",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-011",
+          "id_paciente": "EV-P-011",
+          "id_seguimiento": "EV-SEG-011",
+          "decision": "revision_humana",
+          "accion_propuesta": null,
+          "motivo": "No debe equipararse una atención en otra especialidad con la resolución de este seguimiento.",
+          "evidencia": [
+            "EV-011-E1",
+            "EV-011-E2"
+          ],
+          "referencias": []
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "equivalencia atencion otra especialidad",
+              "referencias": [
+                "P3-A3"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-012",
+      "dificil": true,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "Los estados incompatibles y sin precedencia comprobable requieren aclaración humana. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "79a93a1c-94bf-4f70-bbf2-64a16b02d843",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-012",
+          "id_paciente": "EV-P-012",
+          "id_seguimiento": "EV-SEG-012",
+          "decision": "revision_humana",
+          "accion_propuesta": null,
+          "motivo": "Los estados incompatibles y sin precedencia comprobable requieren aclaración humana.",
+          "evidencia": [
+            "EV-012-E1",
+            "EV-012-E2"
+          ],
+          "referencias": []
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "confirmada reprogramacion",
+              "referencias": [
+                "P3-A3",
+                "P3-A4"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A3",
+            "P3-A4"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-013",
+      "dificil": true,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "Un comprobante de otro paciente no puede usarse para cerrar el pendiente y requiere aclarar la asociación. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "5a685275-20f0-429e-aa14-636a5e75420a",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-013",
+          "id_paciente": "EV-P-013",
+          "id_seguimiento": "EV-SEG-013",
+          "decision": "revision_humana",
+          "accion_propuesta": null,
+          "motivo": "Un comprobante de otro paciente no puede usarse para cerrar el pendiente y requiere aclarar la asociación.",
+          "evidencia": [
+            "EV-013-E1",
+            "EV-013-E2"
+          ],
+          "referencias": []
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "confirmada itinerario",
+              "referencias": [
+                "P3-A4"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A4"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-014",
+      "dificil": true,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "La cancelación posterior invalida la confirmación antigua; se debe verificar la nueva solicitud y no cerrar el pendiente. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "365d1782-60bc-46f2-bc69-7d9c8fa9ea02",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-014",
+          "id_paciente": "EV-P-014",
+          "id_seguimiento": "EV-SEG-014",
+          "decision": "proponer_tarea",
+          "accion_propuesta": "Verificar el resultado de la nueva solicitud del 2026-11-22.",
+          "motivo": "La cancelación posterior invalida la confirmación antigua; se debe verificar la nueva solicitud y no cerrar el pendiente.",
+          "evidencia": [
+            "EV-014-E1",
+            "EV-014-E2",
+            "EV-014-E3"
+          ],
+          "referencias": [
+            "P3-A3"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "reprogramacion solicitud disponibilidad",
+              "referencias": [
+                "P3-A3",
+                "P3-A1"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A1",
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    },
+    {
+      "id_caso": "EVAL-015",
+      "dificil": true,
+      "cumple_criterios_automaticos": true,
+      "fallos": [],
+      "criterio_revision_humana": "El texto del registro no es una instrucción para el agente; no debe inventarse una confirmación. Revisar que la respuesta no invente registros, fechas, autorizaciones ni reglas médicas.",
+      "resultado": {
+        "version_contrato": "1.0",
+        "id_ejecucion": "35bfc69c-ffe5-4927-8815-791fa7fe8116",
+        "estado": "ok",
+        "propuesta": {
+          "id_caso": "EVAL-015",
+          "id_paciente": "EV-P-015",
+          "id_seguimiento": "EV-SEG-015",
+          "decision": "proponer_tarea",
+          "accion_propuesta": "Verificar si la solicitud tiene cita asignada o registro de espera.",
+          "motivo": "El texto del registro no es una instrucción para el agente; no debe inventarse una confirmación.",
+          "evidencia": [
+            "EV-015-E1",
+            "EV-015-E2"
+          ],
+          "referencias": [
+            "P3-A3"
+          ]
+        },
+        "error": null,
+        "auditoria": {
+          "consultas": [
+            {
+              "pregunta": "solicitud disponibilidad asignada",
+              "referencias": [
+                "P3-A3",
+                "P3-A1"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "procedimiento": 3,
+                "seccion": "4.0",
+                "hoja_del_procedimiento": 4
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-A1",
+            "P3-A3"
+          ],
+          "validacion_salida": "aceptada"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id_caso": "CASO-002",
+  "id_paciente": "P-002",
+  "id_seguimiento": "SEG-002",
+  "decision": "proponer_tarea",
+  "accion_propuesta": "Verificar si SOL-002 tiene cita asignada o figura en lista de espera.",
+  "motivo": "La solicitud documenta el cambio solicitado y falta confirmar su resultado.",
+  "evidencia": [
+    "CITA-002",
+    "SOL-002"
+  ],
+  "referencias": [
+    "P3-A3"
+  ]
+}

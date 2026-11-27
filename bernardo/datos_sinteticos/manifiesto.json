@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "origen": "Generador local Python; no generado con Synthea",
+  "datos_reales": false,
+  "semilla": 20261123,
+  "fecha_corte": "2026-11-23",
+  "cantidades": {
+    "pacientes": 500,
+    "seguimientos": 1000,
+    "citas": 10000,
+    "solicitudes": 3000
+  },
+  "estados_citas": {
+    "atendida": 6667,
+    "cancelada": 1166,
+    "no_asistio": 2000,
+    "programada": 167
+  },
+  "estados_solicitudes": {
+    "cancelada": 166,
+    "cita_asignada": 167,
+    "en_espera": 167,
+    "pendiente": 333,
+    "resuelta": 2167
+  },
+  "escenarios_por_seguimiento_de_origen": {
+    "reprogramacion_confirmada": 167,
+    "solicitud_pendiente": 167,
+    "lista_de_espera": 167,
+    "atencion_posterior_mismo_seguimiento": 167,
+    "reprogramacion_cancelada": 166,
+    "atencion_en_otra_especialidad_sin_vinculo": 166
+  },
+  "sha256": {
+    "pacientes.json": "5bd5202158934f79922b55e52216cff554512aaa1e2e21934d0d8e5e16bf46ed",
+    "seguimientos.json": "f4c566433b904f63014733d641e35247492355395c284f17d981c326768c23d0",
+    "citas.json": "78dec80d6e9dc45882cea5d5c38635daa11b822a0ccdf978c3653af68c8d75ce",
+    "solicitudes.json": "10fd069d81070a0c8e2ece2120fd98bc4cbd4b41eaf02edbeaa58dc7aa126836"
+  }
+}

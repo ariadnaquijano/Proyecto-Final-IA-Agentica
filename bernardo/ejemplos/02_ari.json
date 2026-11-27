@@ -1,0 +1,19 @@
+{
+  "id_caso": "CASO-002",
+  "id_paciente": "P-002",
+  "id_seguimiento": "SEG-002",
+  "conclusion": "informacion_insuficiente",
+  "evidencia": [
+    {
+      "id": "CITA-002",
+      "detalle": "Inasistencia en consulta subsecuente."
+    },
+    {
+      "id": "SOL-002",
+      "detalle": "Solicitud de cambio registrada para este seguimiento."
+    }
+  ],
+  "datos_faltantes": [
+    "Resultado de SOL-002"
+  ]
+}

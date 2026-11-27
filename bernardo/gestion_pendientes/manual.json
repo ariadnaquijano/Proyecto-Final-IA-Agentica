@@ -1,0 +1,12 @@
+{
+  "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+  "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+  "procedimiento": 3,
+  "seccion": "4.0",
+  "hoja_del_procedimiento": 4,
+  "fragmentos": [
+    {"id": "P3-A1", "actividad": 1, "resumen": "Recepción recibe las solicitudes de citas subsecuentes, interconsultas y estudios.", "terminos": "solicitud solicitudes recepción recibir"},
+    {"id": "P3-A3", "actividad": 3, "resumen": "Recepción consulta la disponibilidad por fecha y especialidad. Si falta cupo, la persona queda en espera. Si hay cupo, el historial en la especialidad orienta la programación.", "terminos": "disponibilidad reprogramación reprogramar espera cupo asignación asignada fecha historial"},
+    {"id": "P3-A4", "actividad": 4, "resumen": "Recepción entrega el itinerario impreso de las citas que quedaron agendadas.", "terminos": "itinerario confirmación confirmada comprobación agendada"}
+  ]
+}

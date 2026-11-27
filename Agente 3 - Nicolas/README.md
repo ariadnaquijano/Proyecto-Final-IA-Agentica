@@ -299,24 +299,6 @@ Se reproduce sin llave de API con `python evaluar_agente.py --linea-base`.
 
 Esos 6 son lo que el agente tiene que aportar. La corrida con Gemini dirá cuántos resuelve.
 
-## 8. Pruebas
-
-```
-python -m unittest                    # 33 pruebas; no usan llave ni cuota
-```
-
-- `tests/test_flujo.py` (19): reglas, duplicados, estados, aprobación y rechazo en el núcleo.
-- `tests/test_agente_adk.py` (14): el agente en ADK con un modelo que sigue un guion. Prueba lo
-  que no depende del modelo: que las herramientas respeten las reglas aunque el modelo se salte pasos.
-
-## 9. Lo que falta
-
-1. **Correrlo con Gemini.** `evaluar_agente.py` para aciertos, tokens y latencia; `adk web` para
-   las trazas de aprobación y de rechazo que pide el reporte.
-2. **Ajustar las instrucciones** según lo que falle en esa corrida.
-3. **Conectarlo con los agentes 1 y 2.** El agente 2 deja su caso en el estado, llave `caso_propuesto`.
-4. **Red teaming.** ERR-05 es un primer ataque de ejemplo.
-
 Límites conocidos:
 
 - La revisión del agente se guarda una vez por caso. Si una propuesta lleva días pendiente, al

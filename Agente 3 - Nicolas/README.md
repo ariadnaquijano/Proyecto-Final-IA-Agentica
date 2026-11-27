@@ -1,7 +1,5 @@
 # Agente 3: Revisión y automatización
 
-Equipo Shrek Lovers. Dueño: Nicolás Robles.
-
 Agente en Google ADK que recibe el caso que entrega el agente 2 (Gestión de pendientes), comprueba
 que la acción propuesta esté respaldada por los registros y pide la aprobación de una persona
 antes de registrar la tarea de seguimiento.

@@ -1,0 +1,29 @@
+{
+  "id_caso": "CASO-C03",
+  "id_paciente": "P-0002",
+  "id_seguimiento": "SEG-0002",
+  "decision": "cerrar_sin_tarea",
+  "accion": null,
+  "registro_objetivo": null,
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09251"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-2881"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09399"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09820"
+    }
+  ],
+  "motivo": "No asistió a una cita, pidió reprogramación, asistió a la cita reprogramada y tiene la siguiente confirmada.",
+  "referencia_manual": null
+}

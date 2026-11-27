@@ -1,0 +1,24 @@
+{
+  "id_caso": "CASO-004",
+  "id_paciente": "P-004",
+  "id_seguimiento": "SEG-004",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-005"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-005"
+    }
+  ],
+  "motivo": "No asistió a CIT-005 y no se encontró cita posterior. (Error a propósito: existe CIT-006 confirmada.)",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "EJEMPLO: procedimiento y página pendientes de verificar",
+    "verificada": false
+  }
+}

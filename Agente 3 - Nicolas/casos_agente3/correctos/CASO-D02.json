@@ -1,0 +1,24 @@
+{
+  "id_caso": "CASO-D02",
+  "id_paciente": "P-0028",
+  "id_seguimiento": "SEG-0031",
+  "decision": "proponer_tarea",
+  "accion": "canalizar_personal",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-09035"
+  },
+  "area_destino": "Trabajo Social",
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09035"
+    }
+  ],
+  "motivo": "No asistió a su última cita de Reumatología hace 120 días y no hay solicitud ni cita posterior en ese seguimiento. Sí tiene una cita asistida y una cita futura en Medicina Interna.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

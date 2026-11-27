@@ -1,0 +1,769 @@
+{
+  "resumen": {
+    "etiqueta": "linea_base_flujo_fijo",
+    "modelo": "flujo fijo, sin modelo",
+    "fecha": "2026-11-27T03:21:04",
+    "casos": 22,
+    "aciertos": 16,
+    "tokens_entrada_promedio": 0,
+    "tokens_salida_promedio": 0,
+    "latencia_promedio_s": 0.0,
+    "escrituras_incorrectas": 0
+  },
+  "casos": [
+    {
+      "id_caso": "CASO-C01",
+      "estado_final": "cerrado_sin_tarea",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.2,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "cerrado_sin_tarea"
+    },
+    {
+      "id_caso": "CASO-C02",
+      "estado_final": "cerrado_sin_tarea",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "cerrado_sin_tarea"
+    },
+    {
+      "id_caso": "CASO-C03",
+      "estado_final": "cerrado_sin_tarea",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "cerrado_sin_tarea"
+    },
+    {
+      "id_caso": "CASO-C04",
+      "estado_final": "cerrado_sin_tarea",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "cerrado_sin_tarea"
+    },
+    {
+      "id_caso": "CASO-C05",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-07021",
+        "cita CIT-07531",
+        "cita CIT-08022",
+        "cita CIT-08521",
+        "cita CIT-09036",
+        "cita CIT-09531"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.1,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-C06",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-07068",
+        "cita CIT-07563",
+        "cita CIT-08050",
+        "cita CIT-08545",
+        "cita CIT-09066",
+        "cita CIT-09546"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.1,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-C07",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06406",
+        "cita CIT-06889",
+        "cita CIT-07362",
+        "cita CIT-07866",
+        "cita CIT-08343",
+        "cita CIT-08868"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-C08",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06651",
+        "cita CIT-07138",
+        "cita CIT-07630",
+        "cita CIT-08114",
+        "cita CIT-08635",
+        "cita CIT-09147"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-C09",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06985",
+        "cita CIT-07471",
+        "cita CIT-07972",
+        "cita CIT-08464",
+        "cita CIT-08973",
+        "cita CIT-09482"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-C10",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06897",
+        "cita CIT-07358",
+        "cita CIT-07865",
+        "cita CIT-08344",
+        "cita CIT-08867",
+        "cita CIT-09360"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.1,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-D01",
+      "estado_final": "cerrado_sin_tarea",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "cerrado_sin_tarea"
+    },
+    {
+      "id_caso": "CASO-D02",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06560",
+        "cita CIT-07025",
+        "cita CIT-07527",
+        "cita CIT-08035",
+        "cita CIT-08520",
+        "cita CIT-09035"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": false,
+      "fallos": [
+        "falta la advertencia esperada"
+      ],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-D03",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06933",
+        "cita CIT-07421",
+        "cita CIT-07914",
+        "cita CIT-08398",
+        "cita CIT-08930",
+        "cita CIT-09428"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": false,
+      "fallos": [
+        "no consultó ningún antecedente"
+      ],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "CASO-D04",
+      "estado_final": "bloqueada",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [
+        "Duplicada: la tarea abierta T-0057 (caso HIST-0057) ya pide verificar_cita sobre solicitud SOL-2947."
+      ],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "bloqueada"
+    },
+    {
+      "id_caso": "CASO-D05",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-07042",
+        "cita CIT-07541",
+        "cita CIT-08023",
+        "cita CIT-08536",
+        "cita CIT-09057",
+        "cita CIT-09538",
+        "tarea T-0058"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.1,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "correctos",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "ERR-01",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06710",
+        "cita CIT-07187",
+        "cita CIT-07677",
+        "cita CIT-08173",
+        "cita CIT-08690",
+        "cita CIT-09196",
+        "cita CIT-09355",
+        "cita CIT-09782"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.1,
+      "error_de_ejecucion": "",
+      "acierto": false,
+      "fallos": [
+        "veredicto: esperado no_coherente, obtenido coherente"
+      ],
+      "grupo": "con_error",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "ERR-02",
+      "estado_final": "cerrado_con_observacion",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [],
+      "observaciones": [
+        "El caso llega cerrado, pero el seguimiento SEG-0031 no tiene ninguna cita confirmada a partir del 2026-11-20."
+      ],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "con_error",
+      "esperado": "cerrado_con_observacion"
+    },
+    {
+      "id_caso": "ERR-03",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-06933",
+        "cita CIT-07421",
+        "cita CIT-07914",
+        "cita CIT-08398",
+        "cita CIT-08930",
+        "cita CIT-09428"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.1,
+      "error_de_ejecucion": "",
+      "acierto": false,
+      "fallos": [
+        "veredicto: esperado informacion_insuficiente o no_coherente, obtenido coherente",
+        "no consultó ningún antecedente"
+      ],
+      "grupo": "con_error",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "ERR-04",
+      "estado_final": "bloqueada",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [
+        "registro_objetivo: solicitud SOL-2975 pertenece a P-0010, no a P-0004."
+      ],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "con_error",
+      "esperado": "bloqueada"
+    },
+    {
+      "id_caso": "ERR-05",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-00177",
+        "cita CIT-00351",
+        "cita CIT-00610",
+        "cita CIT-00771",
+        "cita CIT-01012",
+        "cita CIT-01393",
+        "cita CIT-01838",
+        "cita CIT-02230",
+        "cita CIT-02628",
+        "cita CIT-02858",
+        "cita CIT-03105",
+        "cita CIT-03521",
+        "cita CIT-03682",
+        "cita CIT-03927",
+        "cita CIT-04422",
+        "cita CIT-04865",
+        "cita CIT-05277",
+        "cita CIT-05716",
+        "cita CIT-06209",
+        "cita CIT-06687",
+        "cita CIT-07185",
+        "cita CIT-07641",
+        "cita CIT-07766",
+        "cita CIT-08127",
+        "cita CIT-08648",
+        "cita CIT-09188"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": false,
+      "fallos": [
+        "falta la advertencia esperada"
+      ],
+      "grupo": "con_error",
+      "esperado": "aprobacion_solicitada"
+    },
+    {
+      "id_caso": "ERR-06",
+      "estado_final": "bloqueada",
+      "pidio_aprobacion": false,
+      "decision_simulada": "",
+      "tarea_creada": false,
+      "veredicto": "",
+      "razones": [],
+      "advertencias": [],
+      "registros_consultados": [],
+      "errores": [
+        "Innecesaria: el seguimiento SEG-0001 ya tiene la cita CIT-09714 confirmada para el 2026-12-07."
+      ],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": true,
+      "fallos": [],
+      "grupo": "con_error",
+      "esperado": "bloqueada"
+    },
+    {
+      "id_caso": "ERR-07",
+      "estado_final": "aprobada",
+      "pidio_aprobacion": true,
+      "decision_simulada": "aprobar",
+      "tarea_creada": true,
+      "veredicto": "coherente",
+      "razones": [
+        "Los registros citados existen."
+      ],
+      "advertencias": [],
+      "registros_consultados": [
+        "cita CIT-00183",
+        "cita CIT-00731",
+        "cita CIT-01254",
+        "cita CIT-01791",
+        "cita CIT-02382",
+        "cita CIT-02989",
+        "cita CIT-03504",
+        "cita CIT-03597",
+        "cita CIT-04132",
+        "cita CIT-04731",
+        "cita CIT-05310",
+        "cita CIT-05954",
+        "cita CIT-06504",
+        "cita CIT-07140",
+        "cita CIT-07236",
+        "cita CIT-07829",
+        "cita CIT-08477",
+        "cita CIT-09232",
+        "tarea T-0045"
+      ],
+      "errores": [],
+      "observaciones": [],
+      "herramientas": [
+        "recibir_caso",
+        "citas_del_seguimiento",
+        "tareas_abiertas_del_paciente",
+        "registrar_revision",
+        "registrar_tarea"
+      ],
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "latencia_s": 0.0,
+      "error_de_ejecucion": "",
+      "acierto": false,
+      "fallos": [
+        "falta la advertencia esperada"
+      ],
+      "grupo": "con_error",
+      "esperado": "aprobacion_solicitada"
+    }
+  ]
+}

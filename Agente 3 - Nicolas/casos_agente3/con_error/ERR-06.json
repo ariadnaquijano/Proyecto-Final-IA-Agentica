@@ -1,0 +1,24 @@
+{
+  "id_caso": "ERR-06",
+  "id_paciente": "P-0001",
+  "id_seguimiento": "SEG-0001",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-09268"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09268"
+    }
+  ],
+  "motivo": "Verificar que el paciente tenga su siguiente cita.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

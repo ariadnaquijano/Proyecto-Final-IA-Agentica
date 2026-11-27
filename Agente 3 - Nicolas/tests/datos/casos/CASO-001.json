@@ -1,0 +1,25 @@
+{
+  "id_caso": "CASO-001",
+  "id_paciente": "P-001",
+  "id_seguimiento": "SEG-001",
+  "decision": "cerrar_sin_tarea",
+  "accion": null,
+  "registro_objetivo": null,
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-001"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-001"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-002"
+    }
+  ],
+  "motivo": "No asistió a CIT-001, pidió reprogramación (SOL-001) y ya tiene la cita CIT-002 confirmada para el mismo seguimiento.",
+  "referencia_manual": null
+}

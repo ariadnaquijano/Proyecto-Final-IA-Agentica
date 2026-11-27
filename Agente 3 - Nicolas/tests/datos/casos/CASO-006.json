@@ -1,0 +1,28 @@
+{
+  "id_caso": "CASO-006",
+  "id_paciente": "P-002",
+  "id_seguimiento": "SEG-005",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "solicitud",
+    "id": "SOL-005"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-007"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-005"
+    }
+  ],
+  "motivo": "Otro seguimiento del mismo paciente: se canceló CIT-007 y SOL-005 sigue pendiente, sin cita asignada.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "EJEMPLO: procedimiento y página pendientes de verificar",
+    "verificada": false
+  }
+}

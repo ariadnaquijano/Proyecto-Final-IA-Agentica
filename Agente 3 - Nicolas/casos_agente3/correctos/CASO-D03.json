@@ -1,0 +1,24 @@
+{
+  "id_caso": "CASO-D03",
+  "id_paciente": "P-0014",
+  "id_seguimiento": "SEG-0016",
+  "decision": "proponer_tarea",
+  "accion": "solicitar_informacion",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-09428"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09428"
+    }
+  ],
+  "motivo": "La cita aparece como no asistida, pero hay un antecedente de atención en el mismo servicio ese mismo día. No hay cita posterior.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

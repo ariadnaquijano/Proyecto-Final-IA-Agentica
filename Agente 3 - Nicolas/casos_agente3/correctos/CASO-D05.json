@@ -1,0 +1,28 @@
+{
+  "id_caso": "CASO-D05",
+  "id_paciente": "P-0005",
+  "id_seguimiento": "SEG-0006",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "solicitud",
+    "id": "SOL-2968"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09538"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-2968"
+    }
+  ],
+  "motivo": "En Reumatología no asistió a su cita y la solicitud de reprogramación sigue pendiente. Su seguimiento de Endocrinología está al corriente.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

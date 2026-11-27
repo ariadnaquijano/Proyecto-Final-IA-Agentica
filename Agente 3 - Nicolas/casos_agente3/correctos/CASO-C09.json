@@ -1,0 +1,28 @@
+{
+  "id_caso": "CASO-C09",
+  "id_paciente": "P-0012",
+  "id_seguimiento": "SEG-0014",
+  "decision": "proponer_tarea",
+  "accion": "solicitar_informacion",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-09482"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-08973"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09482"
+    }
+  ],
+  "motivo": "Su última cita ya pasó y sigue como confirmada: no se registró si asistió.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

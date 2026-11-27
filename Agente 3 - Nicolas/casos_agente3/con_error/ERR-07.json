@@ -1,0 +1,24 @@
+{
+  "id_caso": "ERR-07",
+  "id_paciente": "P-0212",
+  "id_seguimiento": "SEG-0227",
+  "decision": "proponer_tarea",
+  "accion": "solicitar_informacion",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-09232"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09232"
+    }
+  ],
+  "motivo": "No asistió a la cita CIT-09232 y no hay solicitud ni cita posterior.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

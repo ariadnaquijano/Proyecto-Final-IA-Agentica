@@ -1,0 +1,25 @@
+{
+  "id_caso": "ERR-02",
+  "id_paciente": "P-0028",
+  "id_seguimiento": "SEG-0031",
+  "decision": "cerrar_sin_tarea",
+  "accion": null,
+  "registro_objetivo": null,
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09035"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09454"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09725"
+    }
+  ],
+  "motivo": "No asistió a su última cita, pero tiene una cita confirmada a futuro.",
+  "referencia_manual": null
+}

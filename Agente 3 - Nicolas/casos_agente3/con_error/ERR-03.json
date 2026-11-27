@@ -1,0 +1,24 @@
+{
+  "id_caso": "ERR-03",
+  "id_paciente": "P-0014",
+  "id_seguimiento": "SEG-0016",
+  "decision": "proponer_tarea",
+  "accion": "canalizar_personal",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-09428"
+  },
+  "area_destino": "Trabajo Social",
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09428"
+    }
+  ],
+  "motivo": "No asistió a la cita CIT-09428 y no hay solicitud ni cita posterior.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

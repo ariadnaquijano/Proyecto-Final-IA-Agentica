@@ -1,0 +1,25 @@
+{
+  "id_caso": "CASO-C02",
+  "id_paciente": "P-0003",
+  "id_seguimiento": "SEG-0003",
+  "decision": "cerrar_sin_tarea",
+  "accion": null,
+  "registro_objetivo": null,
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-07304"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09308"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09726"
+    }
+  ],
+  "motivo": "Tiene una inasistencia antigua, pero asistió a las cuatro citas posteriores y tiene la siguiente confirmada.",
+  "referencia_manual": null
+}

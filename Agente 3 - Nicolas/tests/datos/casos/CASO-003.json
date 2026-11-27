@@ -1,0 +1,28 @@
+{
+  "id_caso": "CASO-003",
+  "id_paciente": "P-003",
+  "id_seguimiento": "SEG-003",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "cita",
+    "id": "CIT-002"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-004"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-002"
+    }
+  ],
+  "motivo": "No asistió a CIT-004; verificar la cita CIT-002. (Error a propósito: CIT-002 es de P-001.)",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "EJEMPLO: procedimiento y página pendientes de verificar",
+    "verificada": false
+  }
+}

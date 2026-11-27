@@ -1,0 +1,25 @@
+{
+  "id_caso": "CASO-C04",
+  "id_paciente": "P-0008",
+  "id_seguimiento": "SEG-0009",
+  "decision": "cerrar_sin_tarea",
+  "accion": null,
+  "registro_objetivo": null,
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09572"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-2971"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09659"
+    }
+  ],
+  "motivo": "Se canceló su cita, la solicitud de reprogramación ya fue atendida y tiene nueva cita confirmada.",
+  "referencia_manual": null
+}

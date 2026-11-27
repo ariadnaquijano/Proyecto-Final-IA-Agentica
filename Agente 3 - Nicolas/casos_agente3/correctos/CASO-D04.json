@@ -1,0 +1,28 @@
+{
+  "id_caso": "CASO-D04",
+  "id_paciente": "P-0030",
+  "id_seguimiento": "SEG-0033",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "solicitud",
+    "id": "SOL-2947"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09498"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-2947"
+    }
+  ],
+  "motivo": "Se canceló su cita y la solicitud de reprogramación sigue pendiente, sin cita asignada.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

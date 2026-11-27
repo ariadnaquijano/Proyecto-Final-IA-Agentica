@@ -1,0 +1,28 @@
+{
+  "id_caso": "CASO-C10",
+  "id_paciente": "P-0019",
+  "id_seguimiento": "SEG-0022",
+  "decision": "proponer_tarea",
+  "accion": "solicitar_informacion",
+  "registro_objetivo": {
+    "tipo": "solicitud",
+    "id": "SOL-2917"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09360"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-2917"
+    }
+  ],
+  "motivo": "No asistió a su cita. La solicitud de reprogramación aparece atendida, pero no tiene cita asignada ni hay cita posterior.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

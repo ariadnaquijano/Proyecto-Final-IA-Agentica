@@ -1,0 +1,28 @@
+{
+  "id_caso": "CASO-C06",
+  "id_paciente": "P-0010",
+  "id_seguimiento": "SEG-0012",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "solicitud",
+    "id": "SOL-2975"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09546"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-2975"
+    }
+  ],
+  "motivo": "No asistió a su cita, pidió reprogramación y la solicitud sigue pendiente, sin cita asignada.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "PENDIENTE DE VERIFICAR",
+    "verificada": false
+  }
+}

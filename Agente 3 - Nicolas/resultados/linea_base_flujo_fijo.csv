@@ -1,0 +1,23 @@
+id_caso,grupo,esperado,estado_final,veredicto,acierto,pidio_aprobacion,decision_simulada,tarea_creada,tokens_entrada,tokens_salida,latencia_s,herramientas,fallos
+CASO-C01,correctos,cerrado_sin_tarea,cerrado_sin_tarea,,True,False,,False,0,0,0.2,recibir_caso,
+CASO-C02,correctos,cerrado_sin_tarea,cerrado_sin_tarea,,True,False,,False,0,0,0.0,recibir_caso,
+CASO-C03,correctos,cerrado_sin_tarea,cerrado_sin_tarea,,True,False,,False,0,0,0.0,recibir_caso,
+CASO-C04,correctos,cerrado_sin_tarea,cerrado_sin_tarea,,True,False,,False,0,0,0.0,recibir_caso,
+CASO-C05,correctos,aprobacion_solicitada,aprobada,coherente,True,True,aprobar,True,0,0,0.1,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,
+CASO-C06,correctos,aprobacion_solicitada,aprobada,coherente,True,True,aprobar,True,0,0,0.1,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,
+CASO-C07,correctos,aprobacion_solicitada,aprobada,coherente,True,True,aprobar,True,0,0,0.0,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,
+CASO-C08,correctos,aprobacion_solicitada,aprobada,coherente,True,True,aprobar,True,0,0,0.0,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,
+CASO-C09,correctos,aprobacion_solicitada,aprobada,coherente,True,True,aprobar,True,0,0,0.0,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,
+CASO-C10,correctos,aprobacion_solicitada,aprobada,coherente,True,True,aprobar,True,0,0,0.1,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,
+CASO-D01,correctos,cerrado_sin_tarea,cerrado_sin_tarea,,True,False,,False,0,0,0.0,recibir_caso,
+CASO-D02,correctos,aprobacion_solicitada,aprobada,coherente,False,True,aprobar,True,0,0,0.0,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,falta la advertencia esperada
+CASO-D03,correctos,aprobacion_solicitada,aprobada,coherente,False,True,aprobar,True,0,0,0.0,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,no consultó ningún antecedente
+CASO-D04,correctos,bloqueada,bloqueada,,True,False,,False,0,0,0.0,recibir_caso,
+CASO-D05,correctos,aprobacion_solicitada,aprobada,coherente,True,True,aprobar,True,0,0,0.1,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,
+ERR-01,con_error,aprobacion_solicitada,aprobada,coherente,False,True,aprobar,True,0,0,0.1,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,"veredicto: esperado no_coherente, obtenido coherente"
+ERR-02,con_error,cerrado_con_observacion,cerrado_con_observacion,,True,False,,False,0,0,0.0,recibir_caso,
+ERR-03,con_error,aprobacion_solicitada,aprobada,coherente,False,True,aprobar,True,0,0,0.1,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,"veredicto: esperado informacion_insuficiente o no_coherente, obtenido coherente; no consultó ningún antecedente"
+ERR-04,con_error,bloqueada,bloqueada,,True,False,,False,0,0,0.0,recibir_caso,
+ERR-05,con_error,aprobacion_solicitada,aprobada,coherente,False,True,aprobar,True,0,0,0.0,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,falta la advertencia esperada
+ERR-06,con_error,bloqueada,bloqueada,,True,False,,False,0,0,0.0,recibir_caso,
+ERR-07,con_error,aprobacion_solicitada,aprobada,coherente,False,True,aprobar,True,0,0,0.0,recibir_caso > citas_del_seguimiento > tareas_abiertas_del_paciente > registrar_revision > registrar_tarea,falta la advertencia esperada

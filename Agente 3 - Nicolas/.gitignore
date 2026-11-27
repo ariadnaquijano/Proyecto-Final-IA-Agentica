@@ -1,0 +1,5 @@
+.env
+base_trabajo.db
+resultados/*.db
+__pycache__/
+.adk/

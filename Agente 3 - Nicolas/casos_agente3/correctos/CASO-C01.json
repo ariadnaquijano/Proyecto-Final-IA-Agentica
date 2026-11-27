@@ -1,0 +1,21 @@
+{
+  "id_caso": "CASO-C01",
+  "id_paciente": "P-0001",
+  "id_seguimiento": "SEG-0001",
+  "decision": "cerrar_sin_tarea",
+  "accion": null,
+  "registro_objetivo": null,
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09268"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09714"
+    }
+  ],
+  "motivo": "Asistió a su última cita y tiene la siguiente confirmada.",
+  "referencia_manual": null
+}

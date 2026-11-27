@@ -1,0 +1,25 @@
+{
+  "id_caso": "CASO-D01",
+  "id_paciente": "P-0013",
+  "id_seguimiento": "SEG-0015",
+  "decision": "cerrar_sin_tarea",
+  "accion": null,
+  "registro_objetivo": null,
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-09196"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09355"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-09782"
+    }
+  ],
+  "motivo": "No asistió a una cita y no hay solicitud, pero asistió a otra cita del mismo seguimiento 28 días después y tiene la siguiente confirmada.",
+  "referencia_manual": null
+}

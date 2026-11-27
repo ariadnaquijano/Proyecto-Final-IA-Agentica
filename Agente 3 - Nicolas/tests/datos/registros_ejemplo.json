@@ -1,0 +1,140 @@
+{
+  "_nota": "Datos ficticios para las pruebas. No provienen de ningún expediente.",
+  "fecha_referencia": "2026-11-20",
+  "pacientes": [
+    {
+      "id_paciente": "P-001"
+    },
+    {
+      "id_paciente": "P-002"
+    },
+    {
+      "id_paciente": "P-003"
+    },
+    {
+      "id_paciente": "P-004"
+    }
+  ],
+  "seguimientos": [
+    {
+      "id_seguimiento": "SEG-001",
+      "id_paciente": "P-001",
+      "servicio": "Endocrinología",
+      "descripcion": "Consulta de control periódica"
+    },
+    {
+      "id_seguimiento": "SEG-002",
+      "id_paciente": "P-002",
+      "servicio": "Reumatología",
+      "descripcion": "Consulta de control periódica"
+    },
+    {
+      "id_seguimiento": "SEG-003",
+      "id_paciente": "P-003",
+      "servicio": "Reumatología",
+      "descripcion": "Consulta de control periódica"
+    },
+    {
+      "id_seguimiento": "SEG-004",
+      "id_paciente": "P-004",
+      "servicio": "Endocrinología",
+      "descripcion": "Consulta de control periódica"
+    },
+    {
+      "id_seguimiento": "SEG-005",
+      "id_paciente": "P-002",
+      "servicio": "Medicina Interna",
+      "descripcion": "Consulta de control periódica"
+    }
+  ],
+  "citas": [
+    {
+      "id_cita": "CIT-001",
+      "id_paciente": "P-001",
+      "id_seguimiento": "SEG-001",
+      "fecha": "2026-10-14",
+      "servicio": "Endocrinología",
+      "estado": "no_asistida"
+    },
+    {
+      "id_cita": "CIT-002",
+      "id_paciente": "P-001",
+      "id_seguimiento": "SEG-001",
+      "fecha": "2026-11-27",
+      "servicio": "Endocrinología",
+      "estado": "confirmada"
+    },
+    {
+      "id_cita": "CIT-003",
+      "id_paciente": "P-002",
+      "id_seguimiento": "SEG-002",
+      "fecha": "2026-10-21",
+      "servicio": "Reumatología",
+      "estado": "cancelada"
+    },
+    {
+      "id_cita": "CIT-004",
+      "id_paciente": "P-003",
+      "id_seguimiento": "SEG-003",
+      "fecha": "2026-10-28",
+      "servicio": "Reumatología",
+      "estado": "no_asistida"
+    },
+    {
+      "id_cita": "CIT-005",
+      "id_paciente": "P-004",
+      "id_seguimiento": "SEG-004",
+      "fecha": "2026-10-07",
+      "servicio": "Endocrinología",
+      "estado": "no_asistida"
+    },
+    {
+      "id_cita": "CIT-006",
+      "id_paciente": "P-004",
+      "id_seguimiento": "SEG-004",
+      "fecha": "2026-12-02",
+      "servicio": "Endocrinología",
+      "estado": "confirmada"
+    },
+    {
+      "id_cita": "CIT-007",
+      "id_paciente": "P-002",
+      "id_seguimiento": "SEG-005",
+      "fecha": "2026-11-04",
+      "servicio": "Medicina Interna",
+      "estado": "cancelada"
+    }
+  ],
+  "solicitudes": [
+    {
+      "id_solicitud": "SOL-001",
+      "id_paciente": "P-001",
+      "id_seguimiento": "SEG-001",
+      "tipo": "reprogramacion",
+      "fecha": "2026-10-15",
+      "estado": "atendida",
+      "id_cita_origen": "CIT-001",
+      "id_cita_asignada": "CIT-002"
+    },
+    {
+      "id_solicitud": "SOL-002",
+      "id_paciente": "P-002",
+      "id_seguimiento": "SEG-002",
+      "tipo": "reprogramacion",
+      "fecha": "2026-10-22",
+      "estado": "pendiente",
+      "id_cita_origen": "CIT-003",
+      "id_cita_asignada": null
+    },
+    {
+      "id_solicitud": "SOL-005",
+      "id_paciente": "P-002",
+      "id_seguimiento": "SEG-005",
+      "tipo": "reprogramacion",
+      "fecha": "2026-11-05",
+      "estado": "pendiente",
+      "id_cita_origen": "CIT-007",
+      "id_cita_asignada": null
+    }
+  ]
+}

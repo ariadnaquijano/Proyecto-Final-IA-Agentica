@@ -153,6 +153,11 @@ activemq-data/
 .env
 .envrc
 .venv
+tmp/
+.adk/
+agente_seguimiento/.env
+agente_seguimiento/resultados/*.json
+agente_seguimiento/trazas/
 bernardo/prueba_*.json
 bernardo/diagnostico_*.json
 env/

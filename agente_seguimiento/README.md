@@ -19,7 +19,7 @@ JSON que acepta `bernardo/gestion_pendientes/servicio.py`.
 
 La propuesta aprobada separa investigacion, propuesta y verificacion. Bernardo ya implemento
 `procesar_reporte`, su contrato v1 y pruebas con ADK 1.x. Nicolas implemento la revision y la
-aprobacion humana con ADK 2.10.0, pero su entrada no coincide con la salida actual de Bernardo.
+aprobacion humana con ADK 1.39.1 y un adaptador; las tareas requieren un mapeo explícito.
 
 Hay dos conjuntos de datos. `bernardo/datos_sinteticos/` es un conjunto JSON independiente que
 Bernardo usa para ejemplos. El conjunto principal del equipo esta en `datos_proyecto.zip` y contiene
@@ -224,16 +224,12 @@ Despues del diagnostico, realiza un solo cambio controlado y corre:
 El evaluador lee la verdad en su propio proceso, pero solo envia los tres identificadores al agente.
 Nunca sobrescribe resultados. Revisa manualmente las trazas y conserva una copia curada sin secretos.
 
-## Problemas de integracion pendientes
+## Estado de integracion
 
-1. Bernardo fija `google-adk>=1.18,<2` y Nicolas `google-adk==2.10.0`. No existe una version que
-   satisfaga ambos archivos. Este modulo usa 1.39.1 para integrarse primero con Bernardo.
-2. Bernardo produce `accion_propuesta`, evidencia como ids y `referencias` como lista. Nicolas espera
-   `accion`, `registro_objetivo`, evidencia como objetos `{tipo,id}` y `referencia_manual` como objeto.
-   Tambien usa `cerrar_sin_tarea`, mientras Bernardo usa `cerrar_sin_pendiente`.
-3. Nicolas espera una carpeta `datos_proyecto/` extraida. Este agente puede leer directamente el ZIP.
-4. El conjunto JSON de Bernardo y la base del ZIP tienen prefijos y contenidos distintos; no deben
-   combinarse por posicion.
-
-La solucion minima es acordar un contrato v1 unico Bernardo -> Nicolas y un solo major de ADK, o
-ejecutar Nicolas en un entorno separado con un adaptador explicito. No se modifico codigo ajeno.
+Los tres módulos fijan Google ADK 1.39.1. Nicolas puede leer el ZIP e incluye un adaptador
+para recibir propuestas de Bernardo. La conexión Ariadna → Bernardo ya está implementada.
+Para tareas, falta resolver explícitamente `accion` y `registro_objetivo` antes de entregarlas
+a Nicolas; no se asignan valores por defecto. Ver [INTEGRACION.md](INTEGRACION.md).
+El ejecutor `ejecutar_equipo.py` conecta los tres mediante el contrato estructurado 2.0.
+Falta la validación real del recorrido completo; ver el README raíz.
+Los datos JSON de Bernardo y SQLite son conjuntos distintos; no combinar sus IDs.

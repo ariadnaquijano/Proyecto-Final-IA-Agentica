@@ -228,3 +228,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Base y trazas locales del flujo integrado
+/resultados_equipo/

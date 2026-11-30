@@ -7,7 +7,6 @@ import subprocess
 import sys
 import unittest
 
-from dotenv import dotenv_values
 from google.genai.errors import ClientError
 
 from agente_seguimiento.servicio import _error_seguro
@@ -59,7 +58,7 @@ class ErrorSeguroTests(unittest.TestCase):
 class ConfiguracionModeloTests(unittest.TestCase):
     def test_cli_carga_modelo_env_antes_de_importar_root_agent(self):
         raiz = Path(__file__).resolve().parents[2]
-        esperado = dotenv_values(raiz / "agente_seguimiento" / ".env").get("MODELO_GEMINI")
+        esperado = "modelo-prueba-configuracion"
         entorno = os.environ.copy()
         entorno.pop("MODELO_GEMINI", None)
 
@@ -68,7 +67,11 @@ class ConfiguracionModeloTests(unittest.TestCase):
                 sys.executable,
                 "-c",
                 (
-                    "import ejecutar_agente1; "
+                    "from unittest.mock import patch; "
+                    "from dotenv import load_dotenv as cargar; "
+                    "from io import StringIO; "
+                    "parche = patch(\"dotenv.load_dotenv\", side_effect=lambda *a, **k: cargar(stream=StringIO(\"MODELO_GEMINI=modelo-prueba-configuracion\"), override=False)); "
+                    "parche.start(); import ejecutar_agente1; parche.stop(); "
                     "from agente_seguimiento.agent import root_agent; "
                     "print(root_agent.model)"
                 ),

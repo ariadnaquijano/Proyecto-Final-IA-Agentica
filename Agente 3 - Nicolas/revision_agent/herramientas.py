@@ -27,17 +27,20 @@ LLAVE_CONSULTADOS = "registros_consultados"
 MAX_ANTECEDENTES = 40
 
 
-def ruta_base() -> Path:
+LLAVE_RUTA_DB = "revision_ruta_db"
+
+
+def ruta_base(ruta=None) -> Path:
     """Base sobre la que trabaja el agente. Si no existe, se copia de los datos del proyecto
     (la carpeta datos_proyecto/ o el datos_proyecto.zip del repositorio)."""
-    destino = Path(os.getenv("REVISION_DB") or RAIZ / "base_trabajo.db")
+    destino = Path(ruta or os.getenv("REVISION_DB") or RAIZ / "base_trabajo.db")
     if not destino.exists():
         db.copiar_base_de_origen(destino)
     return destino
 
 
-def _conectar():
-    return db.conectar(ruta_base())
+def _conectar(tool_context):
+    return db.conectar(ruta_base(tool_context.state.get(LLAVE_RUTA_DB)))
 
 
 def _carpeta_casos() -> Path:
@@ -109,7 +112,7 @@ def recibir_caso(caso: str, tool_context: ToolContext) -> dict:
     except json.JSONDecodeError as e:
         return {"resultado": "formato_invalido", "errores": [f"El caso no es JSON válido: {e}"]}
 
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         r = flujo.recibir_caso(conn, datos)
         fila, guardado = _caso_guardado(conn, r.get("id_caso"))
@@ -142,7 +145,7 @@ def ver_registro(id_caso: str, tipo: str, id_registro: str, tool_context: ToolCo
     """
     if tipo not in ("cita", "solicitud", "antecedente", "seguimiento"):
         return {"error": "tipo debe ser cita, solicitud, antecedente o seguimiento."}
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         fila, caso = _caso_guardado(conn, id_caso)
         if not fila:
@@ -164,7 +167,7 @@ def citas_del_seguimiento(id_caso: str, tool_context: ToolContext) -> dict:
     Estados: confirmada (con fecha, sin resultado), asistida, no_asistida, cancelada.
     id_cita_origen indica qué cita sustituye una cita reprogramada.
     """
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         fila, caso = _caso_guardado(conn, id_caso)
         if not fila:
@@ -184,7 +187,7 @@ def citas_en_otros_servicios(id_caso: str, tool_context: ToolContext) -> dict:
     Sirve para saber si el paciente sigue en contacto con el instituto. Una cita en otro servicio
     no continúa el seguimiento del caso.
     """
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         fila, caso = _caso_guardado(conn, id_caso)
         if not fila:
@@ -205,7 +208,7 @@ def solicitudes_del_seguimiento(id_caso: str, tool_context: ToolContext) -> dict
     id_cita_origen es la cita que se pidió cambiar. id_cita_asignada es la cita nueva; si está
     vacío, la solicitud sigue sin fecha.
     """
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         fila, caso = _caso_guardado(conn, id_caso)
         if not fila:
@@ -228,7 +231,7 @@ def antecedentes_de_atencion(id_caso: str, desde: str, tool_context: ToolContext
         desde: fecha AAAA-MM-DD; se regresan las atenciones de esa fecha en adelante. Usa una
             fecha cercana a la cita que te interesa. Vacío = último año.
     """
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         fila, caso = _caso_guardado(conn, id_caso)
         if not fila:
@@ -257,7 +260,7 @@ def tareas_abiertas_del_paciente(id_caso: str, tool_context: ToolContext) -> dic
     Las tareas idénticas (misma acción sobre el mismo registro) ya las bloqueó el código. Aquí
     buscas tareas distintas que atiendan el mismo problema.
     """
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         fila, caso = _caso_guardado(conn, id_caso)
         if not fila:
@@ -272,7 +275,7 @@ def tareas_abiertas_del_paciente(id_caso: str, tool_context: ToolContext) -> dic
 
 def datos_del_paciente(id_caso: str, tool_context: ToolContext) -> dict:
     """Datos administrativos del paciente del caso: si tiene contacto registrado y qué seguimientos lleva."""
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         fila, caso = _caso_guardado(conn, id_caso)
         if not fila:
@@ -313,7 +316,7 @@ def registrar_revision(id_caso: str, veredicto: str, razones: list[str], adverte
         "advertencias": [a.strip() for a in (advertencias or []) if isinstance(a, str) and a.strip()],
         "registros_consultados": consultados,
     }
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         r = flujo.guardar_revision(conn, id_caso, revision)
     finally:
@@ -365,7 +368,7 @@ def registrar_tarea(id_caso: str, tool_context: ToolContext) -> dict:
         "estado": "esperando_aprobacion", "aprobada" (con id_tarea), "rechazada", "bloqueada"
         (dejó de cumplir una regla) o el estado actual del caso si no admite aprobación.
     """
-    conn = _conectar()
+    conn = _conectar(tool_context)
     try:
         d = flujo.detalle(conn, id_caso)
         if d is None:

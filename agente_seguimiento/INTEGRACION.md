@@ -21,15 +21,15 @@ detalles se derivan de SQLite.
 
 ## Frontera Bernardo a Nicolas
 
-No es compatible hoy. Hace falta acordar y probar, como minimo:
+Nicolas ya incluye `revision/adaptador.py`: traduce decisiones, evidencia y referencias.
+Los tres módulos fijan Google ADK 1.39.1 y ambos agentes nuevos leen `datos_proyecto.zip`.
 
-| Bernardo | Nicolas | Decision pendiente |
-|---|---|---|
-| `cerrar_sin_pendiente` | `cerrar_sin_tarea` | Unificar enum. |
-| `accion_propuesta` texto | `accion` enum | Mapear acciones permitidas. |
-| evidencia como ids | evidencia `{tipo,id}` | Conservar el tipo del registro. |
-| sin `registro_objetivo` | obligatorio al proponer | Bernardo debe elegirlo o un adaptador validado. |
-| `referencias` lista | `referencia_manual` objeto | Definir estructura comun. |
+El contrato original de Bernardo no especifica `accion` ni `registro_objetivo` estructurados.
+Una propuesta de tarea sin estos campos devuelve `no_revisable`: el integrador debe resolver
+explícitamente ambos datos antes de enviarla. No se infiere una acción del texto libre.
+Los cierres y las solicitudes de revisión humana no requieren ese mapeo.
 
-No se implemento un mapeo automatico porque elegir `registro_objetivo` o convertir una accion libre
-en un enum cambia el significado de la propuesta y requiere acuerdo del equipo.
+El ejecutor completo es `ejecutar_equipo.py` en la raíz. Usa el contrato 2.0 de Bernardo,
+que elige y valida acción y objetivo. Está probado localmente con los tres Runners; falta
+la evaluación integrada con los modelos reales. Ver el README raíz.
+No mezclar los identificadores del conjunto JSON de Bernardo con los de SQLite.

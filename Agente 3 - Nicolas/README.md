@@ -239,13 +239,11 @@ resultado v1 (`bernardo/contratos/v1/resultado.schema.json`) o solo su propuesta
 | `evidencia: ["CIT-…", "SOL-…", "ANT-…"]` | `[{"tipo": "cita"…}, …]`; el tipo sale del prefijo. Otro prefijo es formato inválido |
 | `referencias: ["P3-A3"]` | `referencia_manual`, con la actividad tomada de `bernardo/gestion_pendientes/manual.json`; queda verificada si todos los fragmentos están en ese catálogo, que su README describe como síntesis verificadas |
 | `accion_propuesta` (texto) | `descripcion_accion`; se guarda en la tarea y se muestra a la persona |
-| sin `accion` | `verificar_cita` |
-| sin `registro_objetivo` | el seguimiento del caso |
+| sin `accion` o `registro_objetivo` | `no_revisable`: requiere mapeo explícito del integrador |
 
-Las dos últimas filas son las únicas que no son una traducción directa. El catálogo del manual del
-agente 2 solo cubre recepción de solicitudes, disponibilidad e itinerarios, así que verificar la
-cita es la única tarea que puede fundamentar. Si el agente 2 manda `accion` o `registro_objetivo`,
-se usan los suyos. Si su catálogo crece y propone otras acciones, tiene que mandar `accion`.
+El contrato v1 de Bernardo no trae estos dos campos. No se deducen del catálogo ni del texto.
+El integrador debe resolverlos y entregar una propuesta enriquecida para que se apliquen las
+reglas y la revisión de Nicolas. Los cierres y la revisión humana sí se traducen directamente.
 
 Con el seguimiento como objetivo, la regla de duplicados cuenta cualquier `verificar_cita` abierta
 del mismo seguimiento: dos verificaciones abiertas en el mismo seguimiento repiten el trabajo.
@@ -377,3 +375,17 @@ Límites conocidos:
 - La llave de duplicado de `canalizar_personal` no distingue el área de destino.
 - La identidad de quien aprueba no se autentica: es el nombre que llega en la confirmación.
 - Las acciones esperadas de los casos no se han confirmado contra el manual del INCMNSZ.
+
+## Correcciones de integración
+
+`ruta_db` queda en el estado de cada sesión; no cambia `REVISION_DB` del proceso.
+Las ejecuciones concurrentes mantienen sus bases separadas.
+La función `decidir` debe devolver `aprobar` como booleano real; cadenas y números
+se rechazan sin registrar tareas. El núcleo aplica la misma restricción a `decidir_caso`.
+
+## Ejecutor del equipo
+
+`../ejecutar_equipo.py` conecta Ariadna, Bernardo y Nicolás. Bernardo produce contrato
+2.0 con acción y objetivo explícitos; el adaptador acepta sobres 1.0 y 2.0.
+Las propuestas de tarea v1 sin esos datos continúan siendo no revisables.
+Ver el README raíz para aprobación, base persistente y pruebas del flujo.

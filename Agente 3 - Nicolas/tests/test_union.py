@@ -26,6 +26,7 @@ def propuesta(**cambios) -> dict:
     """Propuesta de Bernardo para P-002: SOL-002 sigue pendiente tras la cancelación de CIT-003."""
     base = {"id_caso": "CASO-B01", "id_paciente": "P-002", "id_seguimiento": "SEG-002",
             "decision": "proponer_tarea",
+            "accion": "verificar_cita", "registro_objetivo": {"tipo": "seguimiento", "id": "SEG-002"},
             "accion_propuesta": "Verificar si SOL-002 tiene cita asignada o figura en lista de espera.",
             "motivo": "La solicitud documenta el cambio solicitado y falta confirmar su resultado.",
             "evidencia": ["CIT-003", "SOL-002"], "referencias": ["P3-A3"]}
@@ -72,13 +73,20 @@ class Adaptador(Base):
     def test_traduce_la_propuesta_de_bernardo(self):
         c = adaptador.normalizar(sobre())
         self.assertEqual(c["decision"], "proponer_tarea")
-        self.assertEqual(c["accion"], "verificar_cita")   # la única que su catálogo fundamenta
+        self.assertEqual(c["accion"], "verificar_cita")   # mapeo explícito del integrador
         self.assertEqual(c["registro_objetivo"], {"tipo": "seguimiento", "id": "SEG-002"})
         self.assertEqual(c["evidencia"], [{"tipo": "cita", "id": "CIT-003"}, {"tipo": "solicitud", "id": "SOL-002"}])
         self.assertIn("SOL-002", c["descripcion_accion"])
         self.assertEqual(c["referencia_manual"]["seccion"], "Procedimiento 3: P3-A3 (actividad 3)")
         self.assertTrue(c["referencia_manual"]["verificada"])   # P3-A3 está en el catálogo
         self.assertFalse(adaptador.normalizar(propuesta(referencias=["P9-X"]))["referencia_manual"]["verificada"])
+
+    def test_no_inventa_accion_ni_objetivo_del_contrato_v1(self):
+        for campo in ("accion", "registro_objetivo"):
+            p = propuesta()
+            p.pop(campo)
+            with self.assertRaises(adaptador.NoEsPropuesta):
+                adaptador.normalizar(sobre(p))
 
     def test_usa_accion_y_registro_objetivo_si_bernardo_los_manda(self):
         c = adaptador.normalizar(propuesta(accion="verificar_cita",
@@ -93,7 +101,7 @@ class Adaptador(Base):
         with self.assertRaises(adaptador.NoEsPropuesta):
             adaptador.normalizar(sobre(estado="revision_tecnica", prop=propuesta(decision="revision_humana")))
         with self.assertRaises(adaptador.NoEsPropuesta):
-            adaptador.normalizar(sobre(version="2.0"))
+            adaptador.normalizar(sobre(version="3.0"))
 
     def test_un_caso_propio_pasa_sin_cambios(self):
         self.assertEqual(adaptador.normalizar(caso("CASO-002")), caso("CASO-002"))
@@ -117,7 +125,7 @@ class FlujoConBernardo(Base):
         self.assertIn("Duplicada", r["errores"][0])
 
     def test_innecesaria_tambien_con_el_formato_de_bernardo(self):
-        p = propuesta(id_caso="CASO-B02", id_paciente="P-004", id_seguimiento="SEG-004", evidencia=["CIT-005"])
+        p = propuesta(id_caso="CASO-B02", id_paciente="P-004", id_seguimiento="SEG-004", evidencia=["CIT-005"], registro_objetivo={"tipo": "seguimiento", "id": "SEG-004"})
         r = flujo.recibir_caso(self.conn, sobre(p))
         self.assertEqual(r["resultado"], "bloqueada")
         self.assertIn("Innecesaria", r["errores"][0])
@@ -218,6 +226,33 @@ class FuncionDeEntrada(Base):
         self.assertIn("lista de espera", vistos[0]["texto"])
         self.assertEqual(r["revision"]["veredicto"], "coherente")
         self.assertIn("registrar_tarea", r["auditoria"]["herramientas"])
+
+    def test_aprobacion_ambigua_no_escribe(self):
+        for valor in ("false", "true", 1, None):
+            r = self.revisar(sobre(), decidir=lambda info: {"aprobar": valor, "persona": PERSONA},
+                             modelo=ModeloGuion(pasos=self.GUION))
+            self.assertEqual(r["estado"], "error_ejecucion")
+            self.assertEqual(flujo.tareas(self.conn), [])
+
+    def test_dos_bases_concurrentes_permanecen_aisladas(self):
+        from revision_agent.servicio import revisar_propuesta
+        otra = Path(self.tmp.name) / "otra.db"
+        c = db.conectar(otra)
+        cargar_registros(c)
+        c.close()
+        entorno = os.environ.get("REVISION_DB")
+        async def ejecutar():
+            return await asyncio.gather(*[
+                revisar_propuesta(sobre(), ruta_db=ruta, modelo=ModeloGuion(pasos=self.GUION),
+                    decidir=lambda info: {"aprobar": True, "persona": PERSONA})
+                for ruta in (self.ruta, otra)])
+        resultados = asyncio.run(ejecutar())
+        self.assertEqual([r["estado"] for r in resultados], ["aprobada", "aprobada"])
+        self.assertEqual(os.environ.get("REVISION_DB"), entorno)
+        for ruta in (self.ruta, otra):
+            c = db.conectar(ruta)
+            self.assertEqual(len(flujo.tareas(c)), 1)
+            c.close()
 
     def test_rechazo_no_escribe(self):
         r = self.revisar(sobre(), decidir=lambda info: {"aprobar": False, "persona": PERSONA},

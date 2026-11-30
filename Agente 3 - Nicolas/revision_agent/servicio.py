@@ -18,7 +18,6 @@ tarea creada (si hubo), errores y auditoría (herramientas, tokens, latencia).
 import asyncio
 import inspect
 import json
-import os
 import time
 import uuid
 
@@ -29,7 +28,7 @@ from google.genai import types
 from revision import adaptador, db, flujo
 
 from .agent import AGENT_MODEL, crear_agente
-from .herramientas import LLAVE_CASO_PROPUESTO, ruta_base
+from .herramientas import LLAVE_CASO_PROPUESTO, LLAVE_RUTA_DB, ruta_base
 
 VERSION = "1.0"
 CONFIRMACION = "adk_request_confirmation"
@@ -70,8 +69,6 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
         aprobada | rechazada | error_ejecucion.
     """
     inicio = time.perf_counter()
-    if ruta_db:
-        os.environ["REVISION_DB"] = str(ruta_db)
 
     # 1. Lo que no necesita modelo: que sea JSON y que el agente 2 haya terminado bien.
     try:
@@ -83,6 +80,8 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
         return _resultado(None, "no_revisable", inicio, errores=[str(e)])
     id_caso = caso.get("id_caso") if isinstance(caso, dict) else None
 
+    base_ejecucion = ruta_base(ruta_db)
+
     # 2. El agente, con el caso en el estado de la sesión, como lo dejaría el agente 2.
     runner = InMemoryRunner(agent=crear_agente(modelo), app_name=APP)
     auditoria = {"modelo": modelo if isinstance(modelo, str) else (AGENT_MODEL if modelo is None
@@ -92,7 +91,7 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
 
     async def correr():
         sesion = await runner.session_service.create_session(
-            app_name=APP, user_id=USUARIO, state={LLAVE_CASO_PROPUESTO: datos})
+            app_name=APP, user_id=USUARIO, state={LLAVE_CASO_PROPUESTO: datos, LLAVE_RUTA_DB: str(base_ejecucion)})
         mensaje = types.Content(role="user", parts=[types.Part(text=MENSAJE)])
         configuracion = RunConfig(max_llm_calls=max_llm_calls)
         for _ in range(3):  # la vuelta inicial y, a lo más, las de cada confirmación
@@ -122,10 +121,11 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
             decision = decidir({"id_caso": id_caso, "texto": pista})
             if inspect.isawaitable(decision):
                 decision = await decision
-            decision = decision or {}
+            if not isinstance(decision, dict) or type(decision.get("aprobar")) is not bool:
+                raise ValueError("La aprobación requiere un booleano explícito")
             mensaje = types.Content(role="user", parts=[types.Part(function_response=types.FunctionResponse(
                 id=pedido.id, name=CONFIRMACION,
-                response={"confirmed": bool(decision.get("aprobar")),
+                response={"confirmed": decision["aprobar"],
                           "payload": {"aprobada_por": str(decision.get("persona") or ""),
                                       "comentario": str(decision.get("comentario") or "")}}))])
 
@@ -143,7 +143,7 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
         await runner.close()
 
     # 3. El resultado se lee de la base: es lo que de verdad quedó registrado.
-    conn = db.conectar(ruta_base())
+    conn = db.conectar(base_ejecucion)
     try:
         d = flujo.detalle(conn, id_caso) if isinstance(id_caso, str) else None
     finally:

@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resultado integrado de Bernardo v2",
+  "$defs": {
+    "propuesta": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Propuesta estructurada de Bernardo v2",
+      "type": "object",
+      "required": [
+        "id_caso",
+        "id_paciente",
+        "id_seguimiento",
+        "decision",
+        "accion_propuesta",
+        "motivo",
+        "evidencia",
+        "referencias",
+        "accion",
+        "registro_objetivo",
+        "area_destino"
+      ],
+      "properties": {
+        "id_caso": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "id_paciente": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "id_seguimiento": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "decision": {
+          "enum": [
+            "proponer_tarea",
+            "cerrar_sin_pendiente",
+            "revision_humana"
+          ]
+        },
+        "accion_propuesta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidencia": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "referencias": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "accion": {
+          "enum": [
+            "verificar_cita",
+            null
+          ]
+        },
+        "area_destino": {
+          "type": "null"
+        },
+        "registro_objetivo": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "tipo",
+                "id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "tipo": {
+                  "enum": [
+                    "cita",
+                    "solicitud",
+                    "seguimiento"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "proponer_tarea"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "accion_propuesta": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "accion_propuesta": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "proponer_tarea",
+                  "cerrar_sin_pendiente"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidencia": {
+                "minItems": 1
+              },
+              "referencias": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "proponer_tarea"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "accion": {
+                "const": "verificar_cita"
+              },
+              "registro_objetivo": {
+                "type": "object"
+              },
+              "referencias": {
+                "contains": {
+                  "const": "P3-A3"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "accion": {
+                "type": "null"
+              },
+              "registro_objetivo": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "codigo",
+        "mensaje"
+      ],
+      "properties": {
+        "codigo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mensaje": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "http_status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "estado_api": {
+          "enum": [
+            "INVALID_ARGUMENT",
+            "FAILED_PRECONDITION",
+            "UNAUTHENTICATED",
+            "PERMISSION_DENIED",
+            "NOT_FOUND",
+            "RESOURCE_EXHAUSTED",
+            "INTERNAL",
+            "UNAVAILABLE",
+            "DEADLINE_EXCEEDED",
+            "CANCELLED",
+            "UNKNOWN",
+            "UNIMPLEMENTED"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "version_contrato",
+    "id_ejecucion",
+    "estado",
+    "propuesta",
+    "error",
+    "auditoria"
+  ],
+  "properties": {
+    "version_contrato": {
+      "const": "2.0"
+    },
+    "id_ejecucion": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "estado": {
+      "enum": [
+        "ok",
+        "revision_tecnica",
+        "error_entrada",
+        "error_ejecucion"
+      ]
+    },
+    "propuesta": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/propuesta"
+        }
+      ]
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/error"
+        }
+      ]
+    },
+    "auditoria": {
+      "type": "object",
+      "required": [
+        "consultas",
+        "referencias_recuperadas",
+        "validacion_salida"
+      ],
+      "properties": {
+        "consultas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "pregunta",
+              "referencias",
+              "fuente"
+            ],
+            "properties": {
+              "pregunta": {
+                "type": "string"
+              },
+              "referencias": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "fuente": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "referencias_recuperadas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "validacion_salida": {
+          "enum": [
+            "pendiente",
+            "aceptada",
+            "rechazada"
+          ]
+        },
+        "formato_respuesta": {
+          "enum": [
+            "vacia",
+            "texto",
+            "bloque_markdown",
+            "json",
+            "bloque_json"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "estado": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "propuesta": {
+            "$ref": "#/$defs/propuesta"
+          },
+          "error": {
+            "type": "null"
+          },
+          "auditoria": {
+            "properties": {
+              "validacion_salida": {
+                "const": "aceptada"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "estado": {
+            "const": "revision_tecnica"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "propuesta": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/propuesta"
+              },
+              {
+                "properties": {
+                  "decision": {
+                    "const": "revision_humana"
+                  }
+                }
+              }
+            ]
+          },
+          "error": {
+            "$ref": "#/$defs/error"
+          },
+          "auditoria": {
+            "properties": {
+              "validacion_salida": {
+                "const": "rechazada"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "estado": {
+            "enum": [
+              "error_entrada",
+              "error_ejecucion"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "propuesta": {
+            "type": "null"
+          },
+          "error": {
+            "$ref": "#/$defs/error"
+          }
+        }
+      }
+    }
+  ]
+}

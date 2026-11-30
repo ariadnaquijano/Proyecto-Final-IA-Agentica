@@ -146,6 +146,9 @@ def revalidar(conn, id_caso) -> list[str]:
 
 def decidir(conn, id_caso, aprobar: bool, persona: str, comentario: str = "") -> dict:
     """La decisión de la persona. Es la única función que crea tareas."""
+    if type(aprobar) is not bool:
+        return {"resultado": "falta_dato", "id_caso": id_caso,
+                "errores": ["aprobar debe ser un booleano explícito."]}
     persona, comentario = (persona or "").strip(), (comentario or "").strip()
     fila = _caso(conn, id_caso)
     if fila is None:

@@ -7,13 +7,9 @@ No usa ningún modelo. Cambia nombres y formas; el sentido de la propuesta no ca
 - referencias: los ids de fragmentos del manual pasan a "referencia_manual".
 - accion_propuesta (texto libre) se conserva como "descripcion_accion".
 
-Dos datos que este agente necesita y que el contrato v1 de Bernardo no trae:
-
-- accion: si Bernardo la manda, se usa. Si no, es "verificar_cita": el catálogo del manual del
-  agente 2 solo cubre recepción de solicitudes, disponibilidad e itinerarios, así que verificar
-  la cita es la única tarea que puede fundamentar. Si su catálogo crece, debe mandar "accion".
-- registro_objetivo: si Bernardo lo manda, se usa. Si no, la tarea se registra sobre el
-  seguimiento del caso.
+Las propuestas de tarea necesitan accion y registro_objetivo explícitos. El contrato v1
+original no los incluye: el integrador debe resolverlos antes de entregar la propuesta.
+Sin ambos campos se devuelve NoEsPropuesta, sin inventar una acción ni su objetivo.
 
 Acepta el sobre completo ({"version_contrato", "estado", "propuesta", ...}), que es lo más
 seguro porque permite revisar la versión y el estado, o solo la propuesta. Un caso que ya viene
@@ -27,7 +23,6 @@ from pathlib import Path
 
 RAIZ_AGENTE = Path(__file__).resolve().parent.parent
 VERSION_CONTRATO = "1.0"
-ACCION_POR_DEFECTO = "verificar_cita"
 DECISION = {"proponer_tarea": "proponer_tarea", "cerrar_sin_pendiente": "cerrar_sin_tarea",
             "revision_humana": "revision_humana"}
 TIPO_POR_PREFIJO = {"CIT-": "cita", "SOL-": "solicitud", "ANT-": "antecedente"}
@@ -91,7 +86,7 @@ def normalizar(datos):
         return datos
 
     if "propuesta" in datos:  # sobre completo
-        if datos.get("version_contrato") != VERSION_CONTRATO:
+        if datos.get("version_contrato") not in (VERSION_CONTRATO, "2.0"):
             raise NoEsPropuesta(
                 f"El sobre del agente 2 trae version_contrato {datos.get('version_contrato')!r}; este agente "
                 f"lee la {VERSION_CONTRATO}. Hay que acordar el cambio antes de procesarlo.")
@@ -121,10 +116,11 @@ def normalizar(datos):
         "origen": "agente 2 (contrato v1)",
     }
     if decision == "proponer_tarea":
-        accion = datos.get("accion")   # si viene y no es válida, el contrato la rechaza
-        caso["accion"] = ACCION_POR_DEFECTO if accion is None else accion
+        if datos.get("accion") is None or not isinstance(datos.get("registro_objetivo"), dict):
+            raise NoEsPropuesta(
+                "La tarea requiere accion y registro_objetivo explícitos. "
+                "El contrato v1 de Bernardo solo trae texto libre; se necesita un mapeo revisado.")
+        caso["accion"] = datos["accion"]
         caso["descripcion_accion"] = datos.get("accion_propuesta")
-        objetivo = datos.get("registro_objetivo")
-        caso["registro_objetivo"] = (objetivo if isinstance(objetivo, dict) else
-                                     {"tipo": "seguimiento", "id": datos.get("id_seguimiento")})
+        caso["registro_objetivo"] = datos["registro_objetivo"]
     return caso

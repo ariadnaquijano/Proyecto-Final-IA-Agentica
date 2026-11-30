@@ -7,7 +7,7 @@ from google.adk.agents.callback_context import CallbackContext
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 
-from .validacion import IDENTIFICADORES, cargar_json, validar, validar_reporte
+from .validacion import IDENTIFICADORES, cargar_json, validar, validar_reporte, validar_integrada
 
 
 def _contenido(objeto):
@@ -104,7 +104,8 @@ def comprobar_respuesta(callback_context: CallbackContext, llm_response: LlmResp
             raise ValueError("Respuesta final del modelo sin texto visible" + (f"; finalización: {fin}" if fin else ""))
         propuesta, formato = _leer_propuesta(texto)
         callback_context.state["temp:formato_respuesta"] = formato
-        validar(reporte, propuesta)
+        validador = validar_integrada if callback_context.state.get("contrato_estructurado") else validar
+        validador(reporte, propuesta)
         if not callback_context.state.get("temp:consulta_realizada"):
             raise ValueError("No se consultó el manual en este turno")
         if not set(propuesta["referencias"]).issubset(callback_context.state["temp:referencias"]):
@@ -120,6 +121,8 @@ def comprobar_respuesta(callback_context: CallbackContext, llm_response: LlmResp
             evidencia=[],
             referencias=[],
         )
+        if callback_context.state.get("contrato_estructurado"):
+            propuesta.update(accion=None, registro_objetivo=None, area_destino=None)
         return LlmResponse(content=_contenido(propuesta))
     callback_context.state["temp:validacion_salida"] = "aceptada"
     if formato == "bloque_json":

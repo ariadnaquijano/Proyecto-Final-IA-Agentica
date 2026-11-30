@@ -3,9 +3,9 @@ from google.adk.agents import Agent
 from .manual import buscar_procedimiento
 from .controles import preparar_reporte, registrar_busqueda, comprobar_respuesta
 
-def crear_agente(modelo=None):
+def crear_agente(modelo=None, *, estructurada=False):
     """Crea una instancia independiente; el entorno se lee al crearla."""
-    return Agent(
+    agente = Agent(
         name="gestion_pendientes",
         model=modelo if modelo is not None else (os.getenv("MODELO_GEMINI", "").strip() or "gemini-2.5-flash"),
         description="Propone el siguiente paso administrativo a partir del reporte de seguimiento.",
@@ -52,6 +52,21 @@ def crear_agente(modelo=None):
     para ejecutar tareas. Si falta evidencia utilizable, elige revision_humana.
     """,
     )
+
+    if estructurada:
+        agente.instruction += """
+    CONTRATO DE INTEGRACIÓN V2 (amplía el objeto JSON anterior):
+    Añade siempre accion, registro_objetivo y area_destino.
+    Tú debes elegir explícitamente la acción y el registro sobre el que propones trabajar.
+    Para proponer_tarea, el corpus actual permite accion="verificar_cita" con P3-A3:
+    comprobar el estado de una cita o solicitud existente, sin crear otra cita.
+    registro_objetivo es {"tipo":"cita"|"solicitud"|"seguimiento", "id":"..."}.
+    Cita o solicitud debe aparecer en la evidencia que citas; seguimiento debe ser el del reporte.
+    area_destino es null. Si se necesita solicitar información o canalizar fuera de este
+    alcance documental, elige revision_humana y explica el motivo; no lo disfraces de verificación.
+    Para cerrar_sin_pendiente o revision_humana, los tres campos nuevos son null.
+    """
+    return agente
 
 
 root_agent = crear_agente()

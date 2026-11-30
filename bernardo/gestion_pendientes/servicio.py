@@ -14,12 +14,12 @@ from google.genai import types
 
 from .agent import crear_agente
 from .errores import describir_error
-from .validacion import cargar_json, validar, validar_reporte
+from .validacion import cargar_json, validar, validar_reporte, validar_integrada
 
 VERSION_CONTRATO = "1.0"
 
 
-async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_calls=6):
+async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_calls=6, estructurada=False):
     """Devuelve un sobre v1 con propuesta, error y auditoría, sin efectos externos.
 
     `modelo` acepta un nombre de Gemini o una instancia BaseLlm para pruebas.
@@ -31,7 +31,7 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
     if type(max_llm_calls) is not int or max_llm_calls <= 0:
         raise ValueError("max_llm_calls debe ser un entero positivo")
     resultado = {
-        "version_contrato": VERSION_CONTRATO,
+        "version_contrato": "2.0" if estructurada else VERSION_CONTRATO,
         "id_ejecucion": str(uuid4()),
         "estado": "error_entrada",
         "propuesta": None,
@@ -59,7 +59,7 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
     async def ejecutar():
         nonlocal runner
         sesiones = InMemorySessionService()
-        agente = crear_agente(modelo)
+        agente = crear_agente(modelo, estructurada=True) if estructurada else crear_agente(modelo)
         controlar_modelo = agente.after_model_callback
         controlar_herramienta = agente.after_tool_callback
 
@@ -76,7 +76,8 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
         agente.after_model_callback = observar_modelo
         agente.after_tool_callback = observar_herramienta
         runner = Runner(agent=agente, app_name="gestion_pendientes", session_service=sesiones)
-        sesion = await sesiones.create_session(app_name="gestion_pendientes", user_id="integracion")
+        sesion = await sesiones.create_session(app_name="gestion_pendientes", user_id="integracion",
+                                               state={"contrato_estructurado": estructurada})
         finales = []
         async for evento in runner.run_async(
             user_id="integracion", session_id=sesion.id,
@@ -89,7 +90,7 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
                     finales.append(cargar_json(texto))
         if len(finales) != 1:
             raise ValueError("Se esperaba exactamente una propuesta final")
-        validar(reporte, finales[0])
+        (validar_integrada if estructurada else validar)(reporte, finales[0])
         if traza.get("temp:validacion_salida") not in {"aceptada", "rechazada"}:
             raise ValueError("La respuesta no pasó por el control de salida")
         return finales[0]

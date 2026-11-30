@@ -90,3 +90,33 @@ def validar(reporte, propuesta):
             raise ValueError(f"Identificadores duplicados en {campo}")
         if decision != "revision_humana" and not valores:
             raise ValueError(f"Falta sustento en {campo}")
+
+
+def validar_integrada(reporte, propuesta):
+    """Contrato v2: el modelo elige acción y objetivo, sin inferencias del adaptador."""
+    _campos(propuesta, (*IDENTIFICADORES, "decision", "accion_propuesta", "motivo",
+                       "evidencia", "referencias", "accion", "registro_objetivo", "area_destino"),
+            "propuesta v2", exactos=True)
+    validar(reporte, {k: v for k, v in propuesta.items()
+                      if k not in {"accion", "registro_objetivo", "area_destino"}})
+    if propuesta["decision"] != "proponer_tarea":
+        if any(propuesta[k] is not None for k in ("accion", "registro_objetivo", "area_destino")):
+            raise ValueError("Sin tarea los campos estructurados deben ser null")
+        return
+    # El corpus actual fundamenta verificar solicitudes y citas. No inventar otras reglas.
+    if propuesta["accion"] != "verificar_cita" or "P3-A3" not in propuesta["referencias"]:
+        raise ValueError("La acción debe ser verificar_cita con fundamento P3-A3")
+    if propuesta["area_destino"] is not None:
+        raise ValueError("La verificación no requiere area_destino")
+    objetivo = propuesta["registro_objetivo"]
+    _campos(objetivo, ("tipo", "id"), "registro_objetivo", exactos=True)
+    if objetivo["tipo"] == "seguimiento":
+        if objetivo["id"] != reporte["id_seguimiento"]:
+            raise ValueError("El objetivo no es el seguimiento investigado")
+    elif objetivo["tipo"] in ("cita", "solicitud"):
+        prefijo = "CIT-" if objetivo["tipo"] == "cita" else "SOL-"
+        if (not isinstance(objetivo["id"], str) or not objetivo["id"].startswith(prefijo)
+                or objetivo["id"] not in propuesta["evidencia"]):
+            raise ValueError("El objetivo debe estar citado en la evidencia y tener el tipo correcto")
+    else:
+        raise ValueError("Tipo de objetivo no permitido")

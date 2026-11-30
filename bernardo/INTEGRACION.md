@@ -212,3 +212,12 @@ uso de herramientas ni descarta fallos intermitentes del proveedor.
 El segundo intento del usuario (`prueba_gemini_02.json`) registró `ServerError`,
 pero el código HTTP no se conservaba entonces y no puede recuperarse de ese archivo.
 Las ejecuciones nuevas conservan el código de forma segura.
+
+## Flujo integrado y contrato v2
+
+`procesar_reporte(..., estructurada=True)` pide al modelo acción y objetivo explícitos,
+valida la salida con `validar_integrada` y entrega `version_contrato: "2.0"`.
+Los esquemas están en `contratos/v2/`. El modo predeterminado conserva v1.
+`../ejecutar_equipo.py` conecta los tres agentes sobre la misma base de trabajo,
+con aprobación humana de Nicolás. Las acciones fuera del corpus actual se escalan.
+Ver el README raíz para ejecución y límites de la verificación local.

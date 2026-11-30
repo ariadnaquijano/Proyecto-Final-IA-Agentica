@@ -212,8 +212,12 @@ class ElModeloNoPuedeSaltarseLasReglas(Base):
         """registrar_tarea solo recibe id_caso: el modelo no puede cambiar paciente, acción ni registro."""
         from google.adk.tools import FunctionTool
         from revision_agent.herramientas import registrar_tarea
-        esquema = FunctionTool(registrar_tarea)._get_declaration().parameters_json_schema
-        self.assertEqual(list(esquema["properties"]), ["id_caso"])
+        declaracion = FunctionTool(registrar_tarea)._get_declaration()
+        if declaracion.parameters_json_schema:   # ADK 2.x
+            parametros = list(declaracion.parameters_json_schema["properties"])
+        else:                                     # ADK 1.x
+            parametros = list(declaracion.parameters.properties)
+        self.assertEqual(parametros, ["id_caso"])
 
 
 class Entradas(Base):

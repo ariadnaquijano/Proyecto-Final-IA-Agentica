@@ -4,10 +4,13 @@ No usa ningún modelo. Lo llaman las herramientas del agente (revision_agent/her
 
 Estados de un caso:
 
-    recibir_caso ──► formato inválido          (no se guarda; queda en bitácora)
+    recibir_caso ──► no revisable              (el agente 2 no terminó en "ok"; no se guarda)
+                 ──► conflicto                 (mismo id_caso con otro contenido, ya en manos de una persona)
+                 ──► formato inválido          (no se guarda; queda en bitácora)
                  ──► bloqueada                 (falló una regla determinista)
                  ──► cerrado_sin_tarea         (llegó cerrado y los registros lo respaldan)
                  ──► cerrado_con_observacion   (llegó cerrado, pero los registros no lo respaldan)
+                 ──► revision_humana           (el agente 2 pidió que lo vea una persona)
                  ──► en_revision               (pasó las reglas; falta la revisión de coherencia)
 
     guardar_revision: en_revision ──► pendiente_aprobacion
@@ -20,10 +23,13 @@ Estados de un caso:
 import json
 import sqlite3
 
-from . import contrato, db, reglas
+from . import adaptador, contrato, db, reglas
 from .consultas import Consultas
 
 VEREDICTOS = ("coherente", "no_coherente", "informacion_insuficiente")
+# Un caso con otro contenido y el mismo id_caso sustituye al anterior, salvo si una persona ya
+# lo tiene para decidir o ya lo decidió.
+NO_REEMPLAZABLES = ("pendiente_aprobacion", "aprobada", "rechazada")
 
 
 def _caso(conn, id_caso):
@@ -41,6 +47,11 @@ def recibir_caso(conn, caso) -> dict:
     Si pasa las reglas y propone una tarea, queda `en_revision`: el agente hace la revisión de
     coherencia y la guarda con guardar_revision.
     """
+    try:
+        caso = adaptador.normalizar(caso)
+    except adaptador.NoEsPropuesta as e:
+        db.anotar(conn, None, "no_revisable", str(e))
+        return {"resultado": "no_revisable", "id_caso": None, "errores": [str(e)]}
     errores = contrato.errores_de_formato(caso)
     id_caso = caso.get("id_caso") if isinstance(caso, dict) else None
     if errores:
@@ -49,11 +60,18 @@ def recibir_caso(conn, caso) -> dict:
 
     contenido = json.dumps(caso, sort_keys=True, ensure_ascii=False)
     existente = _caso(conn, id_caso)
+    reemplaza = None
     if existente:  # recibir dos veces el mismo caso no cambia nada
         if existente["contenido_json"] == contenido:
             return {"resultado": "ya_recibido", "id_caso": id_caso, "estado": existente["estado"]}
-        return {"resultado": "conflicto", "id_caso": id_caso, "estado": existente["estado"],
-                "errores": [f"{id_caso} ya se recibió con otro contenido. Un cambio requiere otro id_caso."]}
+        if existente["estado"] in NO_REEMPLAZABLES:
+            motivo = ("una persona lo está decidiendo" if existente["estado"] == "pendiente_aprobacion"
+                      else "una persona ya lo decidió")
+            return {"resultado": "conflicto", "id_caso": id_caso, "estado": existente["estado"],
+                    "errores": [f"{id_caso} ya se recibió con otro contenido y {motivo}. "
+                                "Un cambio requiere otro id_caso."]}
+        # Reintento de la cadena antes de que nadie decidiera: la versión nueva sustituye a la anterior.
+        reemplaza = existente
 
     errores = reglas.validar(conn, caso)
     observaciones = []
@@ -62,11 +80,17 @@ def recibir_caso(conn, caso) -> dict:
     elif caso["decision"] == "cerrar_sin_tarea":
         observaciones = reglas.observaciones_de_cierre(conn, caso)
         estado = "cerrado_con_observacion" if observaciones else "cerrado_sin_tarea"
+    elif caso["decision"] == "revision_humana":
+        estado = "revision_humana"
     else:
         estado = "en_revision"
 
     objetivo = caso.get("registro_objetivo") or {}
     conn.execute("BEGIN IMMEDIATE")
+    if reemplaza:
+        conn.execute("DELETE FROM casos WHERE id_caso = ?", (id_caso,))
+        db.anotar(conn, id_caso, f"reemplazado:{reemplaza['estado']}",
+                  "Versión anterior: " + reemplaza["contenido_json"])
     conn.execute(
         "INSERT INTO casos (id_caso, id_paciente, id_seguimiento, decision, accion, tipo_objetivo, "
         "id_objetivo, contenido_json, estado, errores_json, observaciones_json, recibido_en) "
@@ -77,7 +101,10 @@ def recibir_caso(conn, caso) -> dict:
          json.dumps(observaciones, ensure_ascii=False) if observaciones else None, db.ahora()))
     db.anotar(conn, id_caso, f"recibido:{estado}", " ".join(errores + observaciones))
     conn.execute("COMMIT")
-    return {"resultado": estado, "id_caso": id_caso, "errores": errores, "observaciones": observaciones}
+    salida = {"resultado": estado, "id_caso": id_caso, "errores": errores, "observaciones": observaciones}
+    if reemplaza:
+        salida["reemplazo"] = f"Sustituye la versión anterior, que estaba en {reemplaza['estado']}."
+    return salida
 
 
 def guardar_revision(conn, id_caso, revision: dict) -> dict:
@@ -154,10 +181,12 @@ def decidir(conn, id_caso, aprobar: bool, persona: str, comentario: str = "") ->
             try:
                 objetivo = caso["registro_objetivo"]
                 conn.execute(
-                    "INSERT INTO tareas (id_caso, id_paciente, id_seguimiento, accion, tipo_objetivo, "
-                    "id_objetivo, area_destino, creada_en, aprobada_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO tareas (id_caso, id_paciente, id_seguimiento, accion, descripcion, "
+                    "tipo_objetivo, id_objetivo, area_destino, creada_en, aprobada_por) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (id_caso, caso["id_paciente"], caso["id_seguimiento"], caso["accion"],
-                     objetivo["tipo"], objetivo["id"], caso.get("area_destino"), db.ahora(), persona))
+                     caso.get("descripcion_accion"), objetivo["tipo"], objetivo["id"],
+                     caso.get("area_destino"), db.ahora(), persona))
             except sqlite3.IntegrityError as e:  # el índice único es la última defensa
                 errores = [f"Duplicada: la base rechazó la tarea ({e})."]
         if errores:

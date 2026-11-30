@@ -2,12 +2,18 @@ from .consultas import Consultas
 
 
 def tarea_abierta_igual(conn, caso) -> dict | None:
-    """Tarea abierta de OTRO caso con la misma acción sobre el mismo registro."""
+    """Tarea abierta de OTRO caso que ya atiende lo mismo.
+
+    Misma acción sobre el mismo registro. Para verificar_cita cuenta también cualquier verificación
+    abierta del mismo seguimiento: verificar dos veces la cita de un mismo seguimiento es repetir
+    el trabajo, aunque cada propuesta apunte a un registro distinto.
+    """
     objetivo = caso["registro_objetivo"]
     fila = conn.execute(
-        "SELECT * FROM tareas WHERE accion = ? AND tipo_objetivo = ? AND id_objetivo = ? "
-        "AND estado IN ('abierta', 'en_proceso') AND id_caso <> ?",
-        (caso["accion"], objetivo["tipo"], objetivo["id"], caso["id_caso"])).fetchone()
+        "SELECT * FROM tareas WHERE estado IN ('abierta', 'en_proceso') AND id_caso <> ? AND accion = ? "
+        "AND ((tipo_objetivo = ? AND id_objetivo = ?) OR (accion = 'verificar_cita' AND id_seguimiento = ?)) "
+        "ORDER BY id_tarea",
+        (caso["id_caso"], caso["accion"], objetivo["tipo"], objetivo["id"], caso["id_seguimiento"])).fetchone()
     return dict(fila) if fila else None
 
 
@@ -78,9 +84,9 @@ def validar(conn, caso) -> list[str]:
     if caso["decision"] == "proponer_tarea":
         igual = tarea_abierta_igual(conn, caso)
         if igual:
-            errores.append(f"Duplicada: la tarea abierta T-{igual['id_tarea']:04d} (caso {igual['id_caso']}) "
-                           f"ya pide {caso['accion']} sobre {caso['registro_objetivo']['tipo']} "
-                           f"{caso['registro_objetivo']['id']}.")
+            errores.append(f"Duplicada: la tarea abierta T-{igual['id_tarea']:04d} (caso {igual['id_caso']}, "
+                           f"acción {igual['accion']} sobre {igual['tipo_objetivo']} {igual['id_objetivo']}) "
+                           f"ya atiende el seguimiento {caso['id_seguimiento']}.")
         # Si un "if" lo resuelve, no le toca al agente: verificar si hay cita cuando ya hay una
         # confirmada es innecesario, y se sabe comparando fechas y estados.
         if caso["accion"] == "verificar_cita" and not errores:
@@ -89,3 +95,4 @@ def validar(conn, caso) -> list[str]:
                 errores.append(f"Innecesaria: el seguimiento {caso['id_seguimiento']} ya tiene la cita "
                                f"{futura['id_cita']} confirmada para el {futura['fecha']}.")
     return errores
+

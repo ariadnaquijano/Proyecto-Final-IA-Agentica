@@ -34,7 +34,8 @@ INSTRUCTION = """
 ## ROL
 Eres el agente de Revisión y automatización del Departamento de Consulta Externa.
 Revisas casos sobre el seguimiento de pacientes con enfermedades crónicas que entrega el agente
-de Gestión de pendientes. Cada caso propone una tarea administrativa o llega cerrado sin tarea.
+de Gestión de pendientes. Cada caso propone una tarea administrativa, llega cerrado sin tarea
+o pide que lo revise una persona.
 No tomas decisiones médicas ni das consejo clínico. Respondes en español.
 
 ## QUIÉN DECIDE QUÉ
@@ -47,9 +48,12 @@ No tomas decisiones médicas ni das consejo clínico. Respondes en español.
 1. Llama a recibir_caso una vez. Si el usuario nombra un caso (por ejemplo CASO-D02), pasa ese
    identificador. Si no nombra ninguno, pasa texto vacío para tomar el caso del agente anterior.
 2. Según "resultado":
-   - formato_invalido, conflicto, sin_caso o bloqueada: informa los errores tal como vienen y termina.
+   - no_revisable, formato_invalido, conflicto, sin_caso o bloqueada: informa los errores tal como
+     vienen y termina.
    - cerrado_sin_tarea: informa que no hay nada que aprobar y termina.
    - cerrado_con_observacion: informa las observaciones y que una persona debe revisarlo. Termina.
+   - revision_humana: el agente anterior pidió que lo vea una persona. Informa su motivo y que no
+     hay tarea que aprobar. Termina.
    - ya_recibido: informa su estado. Continúa solo si el estado es en_revision o pendiente_aprobacion.
    - en_revision: sigue con el paso 3.
 3. Investiga antes de opinar. Siempre consulta citas_del_seguimiento y tareas_abiertas_del_paciente.
@@ -60,6 +64,8 @@ No tomas decisiones médicas ni das consejo clínico. Respondes en español.
    - solicitar_informacion: antecedentes_de_atencion desde la fecha de la cita en cuestión y
      solicitudes_del_seguimiento.
    Consulta más si lo que encuentras no coincide con el motivo del caso.
+   Si el caso trae descripcion_accion_del_agente_2, comprueba también que esa descripción se refiera
+   al mismo seguimiento y a registros que existen.
 4. Llama a registrar_revision con tu veredicto, razones y advertencias.
 5. Llama a registrar_tarea con el id_caso. Hazlo también si tu veredicto es no_coherente o
    informacion_insuficiente: la persona ve tu recomendación y decide.
@@ -99,29 +105,36 @@ rechazada o esperando aprobación); tu veredicto con las razones y los ids que l
 advertencias.
 """
 
-root_agent = Agent(
-    name="revision_agent",
-    model=Gemini(
-        model=AGENT_MODEL,
-        # 429 = cuota por minuto; 503 = modelo saturado. Espera y reintenta.
-        retry_options=types.HttpRetryOptions(attempts=4, initial_delay=10, max_delay=60,
-                                             http_status_codes=[429, 503]),
-    ),
-    description=("Comprueba que la acción propuesta para un paciente esté respaldada por los registros "
-                 "y pide aprobación humana antes de registrar la tarea de seguimiento."),
-    instruction=INSTRUCTION,
-    tools=[
-        recibir_caso,
-        ver_registro,
-        citas_del_seguimiento,
-        citas_en_otros_servicios,
-        solicitudes_del_seguimiento,
-        antecedentes_de_atencion,
-        tareas_abiertas_del_paciente,
-        datos_del_paciente,
-        registrar_revision,
-        registrar_tarea,  
-    ],
-    generate_content_config=types.GenerateContentConfig(temperature=0),
-    output_key="resultado_revision",
-)
+def crear_agente(modelo=None) -> Agent:
+    """Crea el agente. `modelo` permite usar otro nombre de Gemini o un modelo simulado en pruebas."""
+    if modelo is None or isinstance(modelo, str):
+        modelo = Gemini(
+            model=modelo or AGENT_MODEL,
+            # 429 = cuota por minuto; 503 = modelo saturado. Espera y reintenta.
+            retry_options=types.HttpRetryOptions(attempts=4, initial_delay=10, max_delay=60,
+                                                 http_status_codes=[429, 503]),
+        )
+    return Agent(
+        name="revision_agent",
+        model=modelo,
+        description=("Comprueba que la acción propuesta para un paciente esté respaldada por los registros "
+                     "y pide aprobación humana antes de registrar la tarea de seguimiento."),
+        instruction=INSTRUCTION,
+        tools=[
+            recibir_caso,
+            ver_registro,
+            citas_del_seguimiento,
+            citas_en_otros_servicios,
+            solicitudes_del_seguimiento,
+            antecedentes_de_atencion,
+            tareas_abiertas_del_paciente,
+            datos_del_paciente,
+            registrar_revision,
+            registrar_tarea,
+        ],
+        generate_content_config=types.GenerateContentConfig(temperature=0),
+        output_key="resultado_revision",
+    )
+
+
+root_agent = crear_agente()

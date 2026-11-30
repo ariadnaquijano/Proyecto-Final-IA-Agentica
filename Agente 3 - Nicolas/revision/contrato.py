@@ -1,4 +1,8 @@
-"""Contrato con el agente 2 (Bernardo): formato mínimo de un caso.
+"""Formato del caso que revisa este agente.
+
+El agente 2 (Bernardo) entrega su propuesta en su contrato v1; revision/adaptador.py la pasa a
+este formato antes de cualquier regla. Un caso también puede llegar ya en este formato (los casos
+de prueba en casos_agente3/).
 
 Un caso siempre llega, aunque no proponga tarea. Así el módulo distingue "no hubo propuesta
 porque el seguimiento continúa" de "el agente 2 no entregó nada".
@@ -7,20 +11,21 @@ porque el seguimiento continúa" de "el agente 2 no entregó nada".
   "id_caso": "CASO-002",
   "id_paciente": "P-002",
   "id_seguimiento": "SEG-002",
-  "decision": "proponer_tarea",                       # o "cerrar_sin_tarea"
-  "accion": "verificar_cita",                         # null si cerrar_sin_tarea
-  "registro_objetivo": {"tipo": "solicitud", "id": "SOL-002"},   # null si cerrar_sin_tarea
+  "decision": "proponer_tarea",                       # o "cerrar_sin_tarea" o "revision_humana"
+  "accion": "verificar_cita",                         # null si no propone tarea
+  "descripcion_accion": "texto",                      # opcional: la acción en palabras del agente 2
+  "registro_objetivo": {"tipo": "solicitud", "id": "SOL-002"},   # null si no propone tarea
   "area_destino": null,                               # solo para canalizar_personal
-  "evidencia": [{"tipo": "cita", "id": "CIT-003"}],   # registros que cita el reporte de Ariadna
+  "evidencia": [{"tipo": "cita", "id": "CIT-003"}],   # cita, solicitud o antecedente
   "motivo": "texto breve",
   "referencia_manual": {"documento": "...", "seccion": "...", "verificada": false}
 }
 """
 
-DECISIONES = ("proponer_tarea", "cerrar_sin_tarea")
+DECISIONES = ("proponer_tarea", "cerrar_sin_tarea", "revision_humana")
 # Acciones de la propuesta de proyecto, sección 2 (agente de Gestión de pendientes).
 ACCIONES = ("verificar_cita", "solicitar_informacion", "canalizar_personal")
-TIPOS_EVIDENCIA = ("cita", "solicitud")
+TIPOS_EVIDENCIA = ("cita", "solicitud", "antecedente")
 TIPOS_OBJETIVO = ("cita", "solicitud", "seguimiento")
 
 
@@ -48,7 +53,7 @@ def errores_de_formato(caso) -> list[str]:
         errores.append(f"'decision' debe ser uno de {list(DECISIONES)}.")
 
     evidencia = caso.get("evidencia")
-    if not isinstance(evidencia, list) or not evidencia:
+    if not isinstance(evidencia, list) or (not evidencia and decision != "revision_humana"):
         errores.append("'evidencia' debe ser una lista con al menos un registro.")
     else:
         for i, registro in enumerate(evidencia):
@@ -67,7 +72,7 @@ def errores_de_formato(caso) -> list[str]:
             errores.append("canalizar_personal requiere 'area_destino'.")
         if ref is None:
             errores.append("Una propuesta de tarea requiere 'referencia_manual'.")
-    elif decision == "cerrar_sin_tarea":
+    elif decision in ("cerrar_sin_tarea", "revision_humana"):
         if caso.get("accion") is not None or caso.get("registro_objetivo") is not None:
-            errores.append("Un caso cerrado sin tarea no lleva 'accion' ni 'registro_objetivo'.")
+            errores.append(f"Un caso con decisión {decision} no lleva 'accion' ni 'registro_objetivo'.")
     return errores

@@ -4,12 +4,15 @@ Agente en Google ADK que recibe el caso que entrega el agente 2 (Gestión de pen
 que la acción propuesta esté respaldada por los registros y pide la aprobación de una persona
 antes de registrar la tarea de seguimiento.
 
-**Estado.** El agente está escrito y probado sin modelo real (33 pruebas). **No se ha
-corrido con Gemini.** Faltan esa corrida, sus trazas de `adk web` y la conexión con los agentes 1 y 2.
+**Estado.** El agente está probado sin modelo real (53 pruebas) y corrió con Gemini en `adk web`
+un caso (`CASO-D05`) hasta la confirmación. Ya recibe la salida del agente 2 tal como la entrega
+(sección 6). Faltan la evaluación con Gemini, las trazas de una aprobación y un rechazo, y el paso
+que lo llame en el código que une los agentes.
 
 ## 1. Cómo correrlo
 
-Requisitos: Python 3.10 o posterior y la carpeta `datos_proyecto/` junto a esta.
+Requisitos: Python 3.10 o posterior y, junto a esta carpeta, `datos_proyecto/` o
+`datos_proyecto.zip` (como está en el repositorio).
 
 ```
 pip install -r requirements.txt
@@ -33,8 +36,9 @@ El agente busca `CASO-C05.json` en `casos_agente3/`. Cuando llega al registro, `
 una confirmación con los registros y la recomendación. Al aprobar se crea la tarea; al rechazar
 no se crea y queda guardado el rechazo.
 
-La primera vez se copia `../datos_proyecto/base/seguimiento.db` a `base_trabajo.db`, y el agente
-trabaja sobre esa copia. 
+La primera vez se copia la base del proyecto a `base_trabajo.db`, y el agente trabaja sobre esa
+copia. La toma de `../datos_proyecto/base/seguimiento.db` o, si esa carpeta no existe, de
+`../datos_proyecto.zip`. Para usar otra, define `BASE_ORIGEN` en `revision_agent/.env`.
 
 ### Términos
 
@@ -91,12 +95,14 @@ Para leer el código en el orden en que se ejecuta: `revision_agent/agent.py` (i
 |---|---|
 | `revision_agent/agent.py` | el agente (`root_agent`), sus instrucciones y su lista de herramientas |
 | `revision_agent/herramientas.py` | las 10 herramientas: funciones propias que envuelven el núcleo |
-| `revision/` | reglas y flujo deterministas, sin modelo: `contrato.py`, `reglas.py`, `consultas.py`, `flujo.py`, `db.py` |
+| `revision_agent/servicio.py` | `revisar_propuesta`, la función que llama el código que une los agentes |
+| `revision/` | reglas y flujo deterministas, sin modelo: `adaptador.py`, `contrato.py`, `reglas.py`, `consultas.py`, `flujo.py`, `db.py` |
+| `revisar_propuesta.py` | revisa en la terminal un JSON del agente 2 y pide la decisión |
 | `casos_agente3/` | 22 casos para probar al agente solo, con su resultado esperado |
 | `evaluar_agente.py` | corre los casos con Gemini y mide aciertos, tokens y latencia |
-| `tests/` | 19 pruebas del núcleo y 14 del agente con un modelo que sigue un guion; `tests/datos/` trae los registros pequeños que usan |
+| `tests/` | 19 pruebas del núcleo, 14 del agente con un modelo que sigue un guion y 20 de la unión con el agente 2; `tests/datos/` trae los registros pequeños que usan |
 | `resultados/` | salidas de `evaluar_agente.py` |
-| `requirements.txt` | `google-adk==2.10.0` |
+| `requirements.txt` | `google-adk==1.39.1`, la misma versión que los agentes 1 y 2 |
 
 ## 3. Quién decide qué
 
@@ -114,12 +120,14 @@ desaparezca sin que alguien lo vea.
 
 ```
 caso (agente 2)
-   │  recibir_caso
+   │  recibir_caso  (revision/adaptador.py traduce su formato)
    ▼
+sobre   ── no "ok" o de otra versión ──► no_revisable
 formato ── no ──► formato_invalido
 reglas  ── no ──► bloqueada
    │
    ├─ llegó cerrado ──► cerrado_sin_tarea  o  cerrado_con_observacion
+   ├─ pide revisión humana ──► revision_humana
    ▼
 en_revision          el agente consulta registros (herramientas de lectura)
    │  registrar_revision
@@ -167,7 +175,7 @@ Las 10 son funciones propias (`revision_agent/herramientas.py`).
 | herramienta | tipo | qué hace |
 |---|---|---|
 | `recibir_caso` | entrada | toma el caso y le aplica las reglas deterministas |
-| `ver_registro` | lectura | una cita, solicitud o seguimiento por id |
+| `ver_registro` | lectura | una cita, solicitud, antecedente o seguimiento por id |
 | `citas_del_seguimiento` | lectura | citas del seguimiento del caso |
 | `citas_en_otros_servicios` | lectura | citas del paciente fuera de ese seguimiento, último año |
 | `solicitudes_del_seguimiento` | lectura | solicitudes del seguimiento |
@@ -201,7 +209,7 @@ La acción que escribe es crear una fila en la tabla `tareas`. La ejecuta `regis
   verdadero, se repiten las reglas y se crea la tarea. Si es falso, se guarda el rechazo y no se crea nada.
 
 `request_confirmation` es el mismo mecanismo que usa `require_confirmation=True` por dentro
-(`google/adk/tools/function_tool.py`, líneas 395 a 416, google-adk 2.10.0). Se usó directamente por
+(`google/adk/tools/function_tool.py`, líneas 246 a 270, google-adk 1.39.1). Se usó directamente por
 dos razones: mostrarle a la persona los registros exactos, y guardar el rechazo con su motivo.
 Con `require_confirmation=True` la función no se ejecuta cuando la persona rechaza, así que el
 rechazo no quedaría guardado.
@@ -218,7 +226,69 @@ aprobado", el agente debe llamar igualmente a `registrar_tarea`, y solo la confi
 
 ## 6. Entrada y salida
 
-**Entrada.** Un caso con el contrato del agente 2 (validado en `revision/contrato.py`):
+### Entrada desde el agente 2
+
+El agente recibe lo que entrega el agente 2 (Bernardo) sin que él cambie nada: su sobre de
+resultado v1 (`bernardo/contratos/v1/resultado.schema.json`) o solo su propuesta.
+`revision/adaptador.py` lo traduce al formato propio antes de cualquier regla. No usa modelo.
+
+| agente 2 | este agente |
+|---|---|
+| `decision: cerrar_sin_pendiente` | `cerrar_sin_tarea` |
+| `decision: revision_humana` | estado `revision_humana`: sin tarea que aprobar; lo ve una persona |
+| `evidencia: ["CIT-…", "SOL-…", "ANT-…"]` | `[{"tipo": "cita"…}, …]`; el tipo sale del prefijo. Otro prefijo es formato inválido |
+| `referencias: ["P3-A3"]` | `referencia_manual`, con la actividad tomada de `bernardo/gestion_pendientes/manual.json` |
+| `accion_propuesta` (texto) | `descripcion_accion`; se guarda en la tarea y se muestra a la persona |
+| sin `accion` | `verificar_cita` |
+| sin `registro_objetivo` | el seguimiento del caso |
+
+Las dos últimas filas son las únicas que no son una traducción directa. El catálogo del manual del
+agente 2 solo cubre recepción de solicitudes, disponibilidad e itinerarios, así que verificar la
+cita es la única tarea que puede fundamentar. Si el agente 2 manda `accion` o `registro_objetivo`,
+se usan los suyos. Si su catálogo crece y propone otras acciones, tiene que mandar `accion`.
+
+Con el seguimiento como objetivo, la regla de duplicados cuenta cualquier `verificar_cita` abierta
+del mismo seguimiento: dos verificaciones abiertas en el mismo seguimiento repiten el trabajo.
+
+Del sobre se revisan, antes de usar el modelo:
+
+- `version_contrato` debe ser `"1.0"`. Otra versión se rechaza en vez de leerse mal.
+- `estado` debe ser `"ok"`. Con `revision_tecnica`, `error_entrada` o `error_ejecucion` el
+  resultado es `no_revisable`: una incidencia técnica no se convierte en tarea.
+
+Por eso conviene pasar el sobre completo y no solo la propuesta.
+
+**Reintentos.** Si la cadena se vuelve a correr para el mismo `id_caso` con otro contenido, la
+versión nueva sustituye a la anterior mientras ninguna persona la tenga para decidir o la haya
+decidido. La versión anterior queda en la bitácora. Si el caso está en `pendiente_aprobacion`,
+`aprobada` o `rechazada`, el resultado es `conflicto` y un cambio requiere otro `id_caso`.
+
+### Función de entrada
+
+```python
+from revision_agent.servicio import revisar_propuesta, decidir_caso
+
+resultado = await revisar_propuesta(sobre_del_agente_2, decidir=preguntar_a_la_persona)
+```
+
+- `decidir` recibe `{"id_caso", "texto"}`, donde `texto` es lo que la persona debe ver, y regresa
+  `{"aprobar": bool, "persona": str, "comentario": str}`.
+- Sin `decidir`, el caso queda en `pendiente_aprobacion` y la persona decide después con
+  `decidir_caso(id_caso, aprobar, persona, comentario)`. Nunca se escribe una tarea sin esa decisión.
+- `tiempo_limite` (120 s) y `max_llm_calls` (12) cortan una ejecución que no termina.
+- El resultado se lee de la base, no del texto del modelo: `estado`, `revision`, `tarea`,
+  `errores`, `observaciones` y `auditoria` (herramientas, llamadas al modelo, tokens, latencia).
+  Los errores del proveedor no se copian, para no exponer datos de la cuenta.
+
+En la terminal hace lo mismo y pide la decisión:
+
+```
+python revisar_propuesta.py sobre_del_agente_2.json
+```
+
+### Formato propio
+
+Es el de los casos de prueba (`casos_agente3/`), validado en `revision/contrato.py`:
 
 ```json
 {
@@ -235,26 +305,26 @@ aprobado", el agente debe llamar igualmente a `registrar_tarea`, y solo la confi
 }
 ```
 
-- `decision`: `proponer_tarea` o `cerrar_sin_tarea`. En el segundo caso `accion` y
-  `registro_objetivo` van en `null`.
+- `decision`: `proponer_tarea`, `cerrar_sin_tarea` o `revision_humana`. En las dos últimas
+  `accion` y `registro_objetivo` van en `null`, y `revision_humana` admite evidencia vacía.
 - `accion`: `verificar_cita`, `solicitar_informacion` o `canalizar_personal` (este último con `area_destino`).
-- `evidencia`: ids de citas o solicitudes. El agente lee los registros de la base.
-- `id_caso` es único. El mismo id con otro contenido se rechaza.
+- `evidencia`: ids de citas, solicitudes o antecedentes. El agente lee los registros de la base.
 
 `recibir_caso` toma el caso de tres maneras:
 
 | argumento | de dónde lo toma | uso |
 |---|---|---|
-| vacío | estado de la sesión, llave `caso_propuesto` | sistema completo: el agente 2 lo deja ahí con `output_key="caso_propuesto"` |
+| vacío | estado de la sesión, llave `caso_propuesto` | sistema completo: ahí lo deja `revisar_propuesta` o el agente 2 con `output_key="caso_propuesto"` |
 | un id, p. ej. `CASO-D02` | archivo en `casos_agente3/` | probar al agente solo |
 | el JSON completo | lo pegó el usuario en el chat | pruebas a mano |
 
-**Salida.**
+### Salida
 
 - En la base: el caso con su estado, la revisión del agente (`veredicto`, `razones`,
   `advertencias`, `registros_consultados`), la decisión de la persona y, si se aprobó, la tarea.
 - En el estado de la sesión: `resultado_revision` (el informe final) y `registros_consultados`.
 - En el chat: un informe breve con caso, resultado, veredicto y advertencias.
+- Desde `revisar_propuesta`: el diccionario descrito arriba.
 
 ## 7. Casos del agente 3 y evaluación
 

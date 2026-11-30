@@ -122,9 +122,12 @@ def evaluar(ids, etiqueta, agente=None, pausa=0.0, base_origen=None, silencioso=
     carpeta = RAIZ / "resultados"
     carpeta.mkdir(exist_ok=True)
     ruta_db = carpeta / f"{etiqueta}.db"
-    origen = Path(base_origen or os.getenv("BASE_ORIGEN") or RAIZ.parent / "datos_proyecto" / "base" / "seguimiento.db")
-    if not origen.exists():
-        sys.exit(f"No existe la base de origen {origen}. Pásala con --base o define BASE_ORIGEN.")
+    from revision import db
+    origen = carpeta / f"{etiqueta}_origen.db"   # se extrae una vez; cada caso parte de una copia
+    try:
+        db.copiar_base_de_origen(origen, base_origen)
+    except FileNotFoundError as e:
+        sys.exit(str(e))
     os.environ["REVISION_DB"] = str(ruta_db)
     os.environ["CARPETA_CASOS"] = str(CASOS)
 
@@ -183,7 +186,7 @@ def main():
     ap.add_argument("--casos", nargs="*", help="ids de casos; si se da, ignora --grupo")
     ap.add_argument("--etiqueta", default=datetime.now().strftime("corrida_%Y%m%d_%H%M%S"))
     ap.add_argument("--pausa", type=float, default=4.0, help="segundos entre casos, para la cuota por minuto")
-    ap.add_argument("--base", help="base de origen; por defecto ../datos_proyecto/base/seguimiento.db")
+    ap.add_argument("--base", help="base de origen (.db o datos_proyecto.zip); por defecto la del proyecto")
     ap.add_argument("--linea-base", action="store_true",
                     help="no usa Gemini: corre un flujo fijo que no razona, para comparar (tests/modelo_ingenuo.py)")
     args = ap.parse_args()

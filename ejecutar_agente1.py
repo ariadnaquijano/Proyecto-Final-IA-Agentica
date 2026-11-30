@@ -10,11 +10,12 @@ import sys
 
 from dotenv import load_dotenv
 
-from agente_seguimiento.integracion import investigar_y_entregar_a_bernardo
-from agente_seguimiento.servicio import investigar_caso
-
 
 RAIZ = Path(__file__).resolve().parent
+load_dotenv(RAIZ / "agente_seguimiento" / ".env", override=False)
+
+from agente_seguimiento.integracion import investigar_y_entregar_a_bernardo
+from agente_seguimiento.servicio import investigar_caso
 
 
 def _leer_entrada(ruta: str) -> str:
@@ -56,13 +57,12 @@ def main() -> int:
     parser.add_argument("caso", help="Archivo JSON o - para stdin")
     parser.add_argument("--salida", help="Guarda el sobre JSON en un archivo nuevo")
     parser.add_argument("--db", help="Ruta opcional a seguimiento.db")
-    parser.add_argument("--modelo", help="Modelo Gemini; por defecto MODELO_GEMINI o gemini-2.5-flash")
+    parser.add_argument("--modelo", help="Modelo Gemini; por defecto MODELO_GEMINI o gemini-3.8-flash")
     parser.add_argument("--timeout", type=float, default=60)
     parser.add_argument("--max-llamadas", type=int, default=8)
     parser.add_argument("--bernardo", action="store_true", help="Entrega el reporte valido a procesar_reporte")
     args = parser.parse_args()
 
-    load_dotenv(RAIZ / "agente_seguimiento" / ".env", override=False)
     try:
         resultado = asyncio.run(_ejecutar(args))
         texto = json.dumps(resultado, ensure_ascii=False, indent=2)

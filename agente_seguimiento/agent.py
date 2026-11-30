@@ -125,7 +125,7 @@ def crear_agente(modelo=None) -> Agent:
     return Agent(
         name="agente_seguimiento",
         model=modelo if modelo is not None else (
-            os.getenv("MODELO_GEMINI", "").strip() or "gemini-2.5-flash"
+            os.getenv("MODELO_GEMINI", "").strip() or "gemini-3.8-flash"
         ),
         description=(
             "Investiga registros sinteticos de seguimiento y entrega a Bernardo un reporte "

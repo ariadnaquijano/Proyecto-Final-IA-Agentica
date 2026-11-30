@@ -15,6 +15,7 @@ from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
+from google.genai.errors import APIError
 
 from .agent import crear_agente
 from .datos import ErrorDatos, RepositorioSeguimiento, resolver_ruta_db
@@ -24,16 +25,41 @@ from .validacion import cargar_json, validar_caso
 
 VERSION = "1.0"
 
+ESTADOS_API_SEGUROS = frozenset({
+    "CANCELLED",
+    "UNKNOWN",
+    "INVALID_ARGUMENT",
+    "DEADLINE_EXCEEDED",
+    "NOT_FOUND",
+    "ALREADY_EXISTS",
+    "PERMISSION_DENIED",
+    "RESOURCE_EXHAUSTED",
+    "FAILED_PRECONDITION",
+    "ABORTED",
+    "OUT_OF_RANGE",
+    "UNIMPLEMENTED",
+    "INTERNAL",
+    "UNAVAILABLE",
+    "DATA_LOSS",
+    "UNAUTHENTICATED",
+})
+
 
 def _error_seguro(exc: Exception) -> dict:
     """No devuelve mensajes crudos del proveedor, que podrian contener secretos."""
     if isinstance(exc, (ValueError, ErrorDatos, FileNotFoundError)):
         return {"codigo": "error_datos", "mensaje": str(exc), "tipo": type(exc).__name__}
-    return {
+    error = {
         "codigo": "error_ejecucion",
         "mensaje": "No fue posible completar la ejecucion del agente.",
         "tipo": type(exc).__name__,
     }
+    if isinstance(exc, APIError):
+        if type(exc.code) is int and 100 <= exc.code <= 599:
+            error["http_status"] = exc.code
+        if isinstance(exc.status, str) and exc.status in ESTADOS_API_SEGUROS:
+            error["estado_api"] = exc.status
+    return error
 
 
 async def investigar_caso(
@@ -59,6 +85,8 @@ async def investigar_caso(
     if type(max_llm_calls) is not int or max_llm_calls <= 0:
         raise ValueError("max_llm_calls debe ser un entero positivo")
 
+    agente = crear_agente(modelo)
+    modelo_agente = getattr(agente.model, "model", agente.model)
     resultado = {
         "version": VERSION,
         "id_ejecucion": str(uuid4()),
@@ -66,7 +94,7 @@ async def investigar_caso(
         "reporte": None,
         "error": None,
         "auditoria": {
-            "modelo": getattr(modelo, "model", modelo) or "gemini-2.5-flash",
+            "modelo": modelo_agente,
             "fecha_corte": None,
             "herramientas": [],
             "registros_consultados": [],
@@ -89,7 +117,6 @@ async def investigar_caso(
         return resultado
 
     sesiones = InMemorySessionService()
-    agente = crear_agente(modelo)
     traza = {}
 
     def capturar(contexto):

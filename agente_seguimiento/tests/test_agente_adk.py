@@ -6,12 +6,14 @@ import shutil
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from google.adk.models.base_llm import BaseLlm
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 from pydantic import Field
 
+from agente_seguimiento.agent import crear_agente
 from agente_seguimiento.datos import resolver_ruta_db
 from agente_seguimiento.servicio import investigar_caso
 
@@ -83,6 +85,25 @@ CASOS = [
 
 
 class AgenteAdkSimuladoTests(unittest.IsolatedAsyncioTestCase):
+    async def test_auditoria_usa_el_modelo_de_la_instancia_entregada_al_runner(self):
+        caso = {"id_caso": "CASO-C04", "id_paciente": "P-0008", "id_seguimiento": "SEG-0009"}
+        modelo = ModeloGuion(
+            pasos=[{"nombre": "consultar_contexto"}],
+            reporte={
+                **caso,
+                "conclusion": "informacion_insuficiente",
+                "evidencia": [],
+                "datos_faltantes": ["Consultar citas y solicitudes relacionadas"],
+            },
+        )
+        agente = crear_agente(modelo)
+
+        with patch("agente_seguimiento.servicio.crear_agente", return_value=agente):
+            resultado = await investigar_caso(caso)
+
+        self.assertEqual(resultado["estado"], "ok", resultado)
+        self.assertEqual(resultado["auditoria"]["modelo"], "modelo_guion_sin_gemini")
+
     async def test_cinco_escenarios_recorren_runner_herramientas_y_control(self):
         for especificacion in CASOS:
             with self.subTest(caso=especificacion["caso"]["id_caso"]):

@@ -70,9 +70,43 @@ cd "Agente 3 - Nicolas"
 Resultado: **19 pruebas, 19 aprobadas**. No se ejecuto `test_agente_adk.py` porque el entorno de
 Ariadna fija ADK 1.39.1 y Nicolas declara ADK 2.10.0.
 
+## Integracion real Ariadna -> Bernardo
+
+El 30 de noviembre de 2026 se ejecuto el caso sintetico `CASO-C04` en secuencia con los agentes de
+Ariadna y Bernardo. El resultado completo se conservo en
+`resultados/integracion_c04_real_20261130_01.json`.
+
+El modelo registrado por la auditoria de Ariadna fue `gemini-3.5-flash-lite`. Ariadna termino con
+`estado: ok`, `validacion_salida: aceptada` y la conclusion `reprogramacion`. Consulto las
+herramientas `consultar_contexto`, `consultar_citas` y `consultar_solicitudes`; sustento el reporte
+con una cita cancelada, la solicitud de reprogramacion atendida y la cita posterior confirmada.
+
+Bernardo termino con `estado: ok`, `validacion_salida: aceptada` y la decision
+`cerrar_sin_pendiente`. Realizo una consulta a su manual mediante `buscar_procedimiento`, recupero
+las referencias `P3-A3` y `P3-A4`, y fundamento su decision con los mismos tres identificadores de
+evidencia entregados por Ariadna. No propuso ni registro una tarea.
+
+Se validaron localmente el reporte de Ariadna contra
+`bernardo/contratos/v1/reporte.schema.json` y el sobre de Bernardo contra
+`bernardo/contratos/v1/resultado.schema.json`. Tambien se comprobo que los identificadores de caso,
+paciente y seguimiento coinciden entre agentes, que la evidencia citada por Bernardo pertenece al
+reporte de Ariadna y que todas sus referencias fueron recuperadas durante la ejecucion.
+
+La auditoria de Ariadna registro **7,414 tokens de entrada**, **255 tokens de salida** y
+**3,850 ms de latencia**. El sobre de Bernardo no registra el modelo efectivo, tokens ni latencia,
+por lo que no se atribuyen ni estiman esas metricas para el segundo agente o para la secuencia
+completa.
+
+Esta prueba demuestra una ejecucion real exitosa del enlace Ariadna -> Bernardo para un solo caso
+de reprogramacion. No demuestra el comportamiento de la integracion en casos ambiguos, errores del
+proveedor, limites de llamadas o tiempos agotados; tampoco sustituye las dos corridas de los 15
+casos ni prueba la frontera Bernardo -> Nicolas.
+
 ## Pendiente
 
-- Ninguna prueba descrita aqui uso Gemini real.
-- No hay tokens, costo ni latencia de proveedor validos.
+- Solo la integracion `CASO-C04` descrita arriba uso Gemini real; las demas pruebas fueron locales o
+  utilizaron modelos simulados.
+- Hay tokens y latencia reales de Ariadna para `CASO-C04`, pero no de Bernardo ni de la secuencia
+  completa; tampoco se ha calculado un costo verificable.
 - Faltan las dos corridas de los 15 casos y las trazas de ADK Web.
 - Falta resolver el contrato Bernardo -> Nicolas y el conflicto de version de ADK.

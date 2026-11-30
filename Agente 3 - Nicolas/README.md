@@ -237,7 +237,7 @@ resultado v1 (`bernardo/contratos/v1/resultado.schema.json`) o solo su propuesta
 | `decision: cerrar_sin_pendiente` | `cerrar_sin_tarea` |
 | `decision: revision_humana` | estado `revision_humana`: sin tarea que aprobar; lo ve una persona |
 | `evidencia: ["CIT-…", "SOL-…", "ANT-…"]` | `[{"tipo": "cita"…}, …]`; el tipo sale del prefijo. Otro prefijo es formato inválido |
-| `referencias: ["P3-A3"]` | `referencia_manual`, con la actividad tomada de `bernardo/gestion_pendientes/manual.json` |
+| `referencias: ["P3-A3"]` | `referencia_manual`, con la actividad tomada de `bernardo/gestion_pendientes/manual.json`; queda verificada si todos los fragmentos están en ese catálogo, que su README describe como síntesis verificadas |
 | `accion_propuesta` (texto) | `descripcion_accion`; se guarda en la tarea y se muestra a la persona |
 | sin `accion` | `verificar_cita` |
 | sin `registro_objetivo` | el seguimiento del caso |

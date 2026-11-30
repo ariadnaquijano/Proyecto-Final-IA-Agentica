@@ -77,7 +77,8 @@ class Adaptador(Base):
         self.assertEqual(c["evidencia"], [{"tipo": "cita", "id": "CIT-003"}, {"tipo": "solicitud", "id": "SOL-002"}])
         self.assertIn("SOL-002", c["descripcion_accion"])
         self.assertEqual(c["referencia_manual"]["seccion"], "Procedimiento 3: P3-A3 (actividad 3)")
-        self.assertFalse(c["referencia_manual"]["verificada"])
+        self.assertTrue(c["referencia_manual"]["verificada"])   # P3-A3 está en el catálogo
+        self.assertFalse(adaptador.normalizar(propuesta(referencias=["P9-X"]))["referencia_manual"]["verificada"])
 
     def test_usa_accion_y_registro_objetivo_si_bernardo_los_manda(self):
         c = adaptador.normalizar(propuesta(accion="verificar_cita",

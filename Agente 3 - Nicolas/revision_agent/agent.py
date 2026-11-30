@@ -28,7 +28,9 @@ from .herramientas import (
     ver_registro,
 )
 
-AGENT_MODEL = os.getenv("AGENT_MODEL", "gemini-3.5-flash-lite")
+# MODELO_GEMINI es la variable que usan los agentes 1 y 2: en la cadena, los tres usan el mismo modelo.
+AGENT_MODEL = (os.getenv("AGENT_MODEL", "").strip() or os.getenv("MODELO_GEMINI", "").strip()
+               or "gemini-3.5-flash-lite")
 
 INSTRUCTION = """
 ## ROL

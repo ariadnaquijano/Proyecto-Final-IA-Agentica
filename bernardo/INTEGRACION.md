@@ -124,6 +124,16 @@ entrada ordinaria de su revisión. La propuesta se ajusta a
 espere los ocho campos originales. Las incidencias técnicas deben seguir un flujo
 explícito de corrección o revisión; no deben convertirse en tareas automáticas.
 
+El agente 3 recibe el sobre completo, sin conversión:
+`revision_agent.servicio.revisar_propuesta(resultado)` en `Agente 3 - Nicolas/`. Conviene pasar
+el sobre y no solo la propuesta, porque así el agente 3 comprueba `version_contrato == "1.0"` y
+`estado == "ok"` antes de usar el modelo. Su `revision/adaptador.py` traduce los nombres
+(`cerrar_sin_pendiente`, evidencia como ids, `referencias`). Como el contrato v1 no trae la
+acción en una lista cerrada ni el registro sobre el que trata la tarea, el agente 3 registra
+`verificar_cita` sobre el seguimiento del caso: es la única tarea que fundamenta el catálogo
+actual. Si el catálogo crece y este módulo propone otras acciones, el contrato debe agregar
+`accion` y `registro_objetivo`; el agente 3 ya los usa si vienen.
+
 Nicolás conserva la responsabilidad de comprobar correspondencia con registros,
 evitar tareas duplicadas y pedir aprobación antes de registrar. `id_ejecucion` es
 una traza, no una clave de deduplicación de tareas: los reintentos de un mismo

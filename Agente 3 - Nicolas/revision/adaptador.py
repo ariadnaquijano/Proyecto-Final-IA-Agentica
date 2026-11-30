@@ -57,17 +57,19 @@ def _referencia_manual(referencias):
         return None
     manual = _manual() or {}
     fragmentos = {f.get("id"): f for f in manual.get("fragmentos", []) if isinstance(f, dict)}
-    partes = []
+    partes, todas_del_catalogo = [], True
     for ref in referencias:
         f = fragmentos.get(ref)
+        todas_del_catalogo = todas_del_catalogo and f is not None
         partes.append(f"{ref} (actividad {f['actividad']})" if f and "actividad" in f else str(ref))
     seccion = ", ".join(partes)
     if manual.get("procedimiento"):
         seccion = f"Procedimiento {manual['procedimiento']}: {seccion}"
     return {"documento": manual.get("documento") or "Manual de Procedimientos de Consulta Externa (INCMNSZ)",
             "seccion": seccion, "fragmentos": list(referencias),
-            # Bernardo cita fragmentos de su catálogo; nadie de este módulo los cotejó con el PDF.
-            "verificada": False}
+            # El README del agente 2 indica que manual.json contiene síntesis verificadas del manual
+            # de 2023. Una referencia fuera de ese catálogo queda sin verificar.
+            "verificada": todas_del_catalogo}
 
 
 def _evidencia(ids):

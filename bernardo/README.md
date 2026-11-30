@@ -144,8 +144,9 @@ disponibilidad de la API. Para esa comprobación se usa `evaluar_agente.py --mod
 o `adk run` con la cuenta y el modelo configurados. Una importación directa de `agent.py` lee las variables
 del proceso; carga `.env` en la terminal como se indica arriba si no usas la CLI de ADK.
 
-Entorno comprobado en esta revisión: Python 3.14.2 y Google ADK 1.39.1. No fue
-necesario reinstalar dependencias. `MODELO_GEMINI` vacío usa `gemini-2.5-flash` y se
+Entorno comprobado en esta revisión: Python 3.14.2 y Google ADK 1.39.1. `requirements.txt`
+fija esa versión, la misma que usan los agentes 1 y 3, porque los tres corren en un mismo
+proceso. `MODELO_GEMINI` vacío usa `gemini-2.5-flash` y se
 eliminan espacios alrededor del nombre configurado.
 
 ## Qué compartir con el equipo

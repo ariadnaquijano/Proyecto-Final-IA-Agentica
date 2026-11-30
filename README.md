@@ -1,5 +1,9 @@
 # Proyecto-Final-IA-Agentica
 
+El agente de revision de seguimiento de Ariadna esta en
+[agente_seguimiento/](agente_seguimiento/). Incluye herramientas SQLite de solo
+lectura, servicio ADK, pruebas, evaluador e integracion con Bernardo.
+
 El agente de gestión de pendientes de Bernardo está en [bernardo/](bernardo/).
 Consulta su [README](bernardo/README.md) para instalar dependencias, ejecutarlo
 con Google ADK y correr las pruebas.

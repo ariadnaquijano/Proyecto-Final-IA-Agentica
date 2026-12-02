@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "creada_utc": "2026-12-02T04:05:30.052231+00:00",
+  "descripcion": "Seleccion oficial del equipo: 10 casos normales y 5 dificiles",
+  "fuente": "datos_proyecto.zip::datos_proyecto/evaluacion/casos_prueba.json",
+  "fuente_sha256": "74ff2ff03e4b0bbf9737b0f4e1c6caa35cbdfb65fa3a223e238bc8fb5634331e",
+  "seleccion_sha256": "be6a38029a5d0864228ce8a73070b35e3e7c3bcab2501f684f7124d542ec1207",
+  "ids_casos": [
+    "CASO-C01",
+    "CASO-C02",
+    "CASO-C03",
+    "CASO-C04",
+    "CASO-C05",
+    "CASO-C06",
+    "CASO-C07",
+    "CASO-C08",
+    "CASO-C09",
+    "CASO-C10",
+    "CASO-D02",
+    "CASO-D03",
+    "CASO-D04",
+    "CASO-D06",
+    "CASO-D07"
+  ],
+  "cantidad": 15,
+  "ids_dificiles": [
+    "CASO-D02",
+    "CASO-D03",
+    "CASO-D04",
+    "CASO-D06",
+    "CASO-D07"
+  ],
+  "cantidad_dificiles": 5,
+  "ids_excluidos": [
+    "CASO-D01",
+    "CASO-D05"
+  ]
+}

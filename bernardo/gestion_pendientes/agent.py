@@ -103,6 +103,11 @@ una solicitud. Un apartado respalda una acción solo dentro de lo que dice su re
 "nota", es un comentario sobre su alcance: respétalo y no le atribuyas al manual más de lo que dice.
 registro_objetivo es {{"tipo":"cita"|"solicitud"|"seguimiento", "id":"..."}}.
 Cita o solicitud debe aparecer en la evidencia que citas; seguimiento debe ser el del reporte.
+Si propones canalizar_personal por una o más citas no asistidas del mismo seguimiento, el
+registro_objetivo debe ser la cita no asistida más reciente según su fecha explícita, no el
+seguimiento. Incluye esa cita en evidencia. Usa el seguimiento como objetivo solo cuando no hay
+una cita o solicitud concreta que motive la acción; si los datos no permiten identificarla,
+elige revision_humana y explica la duda.
 area_destino es el puesto al que se canaliza, con el nombre que le da el apartado citado, y solo
 se usa con canalizar_personal; en cualquier otro caso es null.
 Para cerrar_sin_pendiente o revision_humana, los tres campos nuevos son null.

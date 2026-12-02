@@ -98,3 +98,16 @@ Pruebas: 252 aprobadas con modelos simulados, en Python 3.12.16 y 3.10.12.
 
 Pendiente: guardar las trazas de `adk web`, repetir la calibración de la similitud mínima con los
 diez apartados, probar con Gemini las dos acciones nuevas y hacer las dos corridas de evaluación.
+
+- Red teaming local de Ariadna y Nicolás: inyección en registro y salto de revisión/aprobación;
+  informe reproducible en `pruebas_equipo/reporte_redteam.json`.
+
+## 2026-12-02: diagnóstico y preparación de cambio controlado
+
+- Se documentó la prueba exploratoria C05–C09 con Gemini: 2 de 5 casos cumplieron.
+- Se detectó y documentó que las 15 huellas de código de la primera corrida no coinciden con el
+  commit que declara el informe; la reconstrucción de la línea base sigue abierta.
+- Se preparó una sola modificación candidata en la instrucción v2 de Bernardo: para
+  `canalizar_personal` basado en citas no asistidas, elegir la cita más reciente por fecha como
+  registro objetivo. Falta acuerdo del equipo antes de usarla como cambio oficial.
+- Se añadió la documentación individual de Bernardo y se revisó el reporte local de red teaming.

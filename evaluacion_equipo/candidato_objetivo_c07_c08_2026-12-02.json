@@ -1,0 +1,1096 @@
+{
+  "version_evaluador": "1.0",
+  "tipo_ejecucion": "sistema integrado mediante flujo_equipo.procesar_caso",
+  "generado_utc": "2026-12-02T16:01:51.760735+00:00",
+  "corrida": 1,
+  "descripcion_cambio_controlado": "candidato_instruccion_objetivo_cita",
+  "seleccion": {
+    "seleccion_sha256": "candidato-objetivo-c07-c08",
+    "fuente_sha256": "74ff2ff03e4b0bbf9737b0f4e1c6caa35cbdfb65fa3a223e238bc8fb5634331e",
+    "ids_casos": [
+      "CASO-C07",
+      "CASO-C08"
+    ],
+    "cantidad": 2,
+    "ids_dificiles": []
+  },
+  "configuracion": {
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "google_adk": "1.39.1",
+    "python": "3.14.2",
+    "timeout_segundos_por_agente": 180,
+    "max_llm_calls_por_agente": {
+      "ariadna": 12,
+      "bernardo": 6,
+      "nicolas": 12
+    },
+    "temperatura_agentes": 0,
+    "aprobacion_humana": "decidir=None; ninguna tarea se aprueba o crea automaticamente",
+    "directorio_bases": "resultados_equipo/candidato_objetivo_c07_c08_20261202_bases"
+  },
+  "codigo": {
+    "git_commit": "74d25ce9f2089fe28014ad58a7e193bca9933342",
+    "git_rama": "main",
+    "git_limpio": false,
+    "codigo_sha256": "f968dc560385b0f3b0fbbf1da4d9ead146eaef9b20381e7d3aa7eaec8ef39201",
+    "archivos_sha256": {
+      "flujo_equipo.py": "f9b4d613f76949381160c8b3db791fcbc1bf307d69f87dd53351c2bdb8d354e5",
+      "agente_seguimiento/agent.py": "41511f2416a6cac815a1df1f616bd7c32564ddd2e53b6465c6c01642ce54d711",
+      "agente_seguimiento/instrucciones.py": "fcbdd2adfebed400074ee4a2dbf01143360fa4550ffce881019e766da5709dc6",
+      "agente_seguimiento/herramientas.py": "60d7a23e1fb5e2bfadd9d5f3c562e2d58bd8d5699ae0e9bfdd33ae55b70c1405",
+      "agente_seguimiento/servicio.py": "ca1c99648208f12b180b6e4bf1d4088bff3384a7dfcbf62166de42a9c8c2bd98",
+      "bernardo/gestion_pendientes/agent.py": "ebc1419e47a9f31923e6571c4d3aa807519820c8e50dc721b9f8f72dca0a3ef1",
+      "bernardo/gestion_pendientes/controles.py": "65936f091a221568a1c8646f5f00d938942834967d0e142289c3ce7ae4041408",
+      "bernardo/gestion_pendientes/manual.json": "853288fd33fb695225c965fd96df067eaab881d3245f4cb64296deaba79c07f4",
+      "bernardo/gestion_pendientes/manual.py": "b235064ff359863cedafbceb3f07f613c8907dbc77d74846db0a4205b9f53413",
+      "bernardo/gestion_pendientes/servicio.py": "5f4b9d33577973a371274c992e498d8ecd205a28d3af75c56e418972ddd036a3",
+      "Agente 3 - Nicolas/revision/adaptador.py": "1cc52e111edf885061360fe92f84f29e9eeca453ef3a718536d9bdbbfba513b0",
+      "Agente 3 - Nicolas/revision/reglas.py": "05c80355793efcfba7a25f8faf2608caffa7751f4d13230c58aa6516f7388aa2",
+      "Agente 3 - Nicolas/revision_agent/agent.py": "6e930789a771cd75785684c48e0cfd21b426d855248ce3eb1105ed254c098d1e",
+      "Agente 3 - Nicolas/revision_agent/herramientas.py": "7524ca8d0f70fdccfbe74c84be2bf0bd2eb01ea67706177e93a2260609d0e240",
+      "Agente 3 - Nicolas/revision_agent/servicio.py": "dd515664acd75a0d1667135fdec416da87586a95cc6227e62d2c27e554843dfc"
+    }
+  },
+  "casos_planeados": 2,
+  "casos_ejecutados": 2,
+  "casos_pendientes": 0,
+  "casos_con_error_tecnico": 0,
+  "aciertos": 2,
+  "proporcion_aciertos": 1.0,
+  "aciertos_por_agente": {
+    "agente_1": {
+      "aciertos": 2,
+      "evaluados": 2,
+      "proporcion": 1.0
+    },
+    "agente_2": {
+      "aciertos": 2,
+      "evaluados": 2,
+      "proporcion": 1.0
+    },
+    "agente_3": {
+      "aciertos": 2,
+      "evaluados": 2,
+      "proporcion": 1.0
+    }
+  },
+  "estados_sistema": {
+    "pendiente_aprobacion": 2
+  },
+  "metricas_totales": {
+    "por_agente": {
+      "ariadna": {
+        "tokens_entrada": 19773,
+        "tokens_salida": 489,
+        "latencia_promedio_ms": 24072,
+        "casos_con_tokens": 2
+      },
+      "bernardo": {
+        "tokens_entrada": 7685,
+        "tokens_salida": 418,
+        "latencia_promedio_ms": 2836,
+        "casos_con_tokens": 2
+      },
+      "nicolas": {
+        "tokens_entrada": 37251,
+        "tokens_salida": 617,
+        "latencia_promedio_ms": 18102,
+        "casos_con_tokens": 2
+      }
+    },
+    "latencia_total_promedio_ms": 45012,
+    "casos_que_crearon_o_modificaron_tareas": 0
+  },
+  "resultados": [
+    {
+      "id_caso": "CASO-C07",
+      "dificultad": "normal",
+      "entrada_entregada": {
+        "id_caso": "CASO-C07",
+        "id_paciente": "P-0006",
+        "id_seguimiento": "SEG-0007"
+      },
+      "agentes_esperados": [
+        "ariadna",
+        "bernardo",
+        "nicolas"
+      ],
+      "agentes_ejecutados": [
+        "ariadna",
+        "bernardo",
+        "nicolas"
+      ],
+      "esperado": {
+        "conclusion_agente_1": "posible_interrupcion",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-08868"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "obtenido": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-08868"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "comparacion": {
+        "agente_1": {
+          "esperado": "posible_interrupcion",
+          "obtenido": "posible_interrupcion",
+          "identificadores_validos": true,
+          "acierto": true
+        },
+        "agente_2": {
+          "esperado": "canalizar_personal",
+          "obtenido": "canalizar_personal",
+          "registro_objetivo_esperado": {
+            "tipo": "cita",
+            "id": "CIT-08868"
+          },
+          "registro_objetivo_obtenido": {
+            "tipo": "cita",
+            "id": "CIT-08868"
+          },
+          "identificadores_validos": true,
+          "acierto": true
+        },
+        "agente_3": {
+          "esperado": "tarea_tras_aprobacion",
+          "obtenido": "pendiente_aprobacion",
+          "acierto": true,
+          "criterio": "Revision coherente y solicitud de aprobacion, sin aprobar ni crear tarea.",
+          "identificadores_validos": true,
+          "tarea_creada": false
+        }
+      },
+      "acierto": true,
+      "evidencias": {
+        "reporte_ariadna": [
+          {
+            "id": "CIT-08868",
+            "detalle": "Cita CIT-08868: fecha=2026-06-23, estado=no_asistida, servicio=Endocrinología, mismo seguimiento, id_cita_origen=null."
+          }
+        ],
+        "propuesta_bernardo": [
+          "CIT-08868"
+        ],
+        "revision_nicolas": []
+      },
+      "herramientas": {
+        "ariadna": [
+          {
+            "herramienta": "consultar_contexto",
+            "argumentos": {}
+          },
+          {
+            "herramienta": "consultar_citas",
+            "argumentos": {}
+          },
+          {
+            "herramienta": "consultar_solicitudes",
+            "argumentos": {}
+          },
+          {
+            "herramienta": "consultar_atenciones",
+            "argumentos": {
+              "desde": "2026-06-23",
+              "servicio": "Endocrinología"
+            }
+          },
+          {
+            "herramienta": "consultar_citas_del_paciente",
+            "argumentos": {
+              "desde": "2026-06-23"
+            }
+          }
+        ],
+        "bernardo": [
+          {
+            "herramienta": "buscar_procedimiento",
+            "consulta": {
+              "pregunta": "cita no asistida canalizar personal",
+              "referencias": [
+                "P3-POL9",
+                "P4-POL6"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "codigo": "M.P./0.2.3.1",
+                "revision": "02",
+                "procedimientos": {
+                  "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+                  "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+                  "5": "Atender solicitudes de personas beneficiarias del Instituto"
+                }
+              },
+              "busqueda": {
+                "modo": "terminos",
+                "motivo": "búsqueda por significado no disponible (ModuleNotFoundError)"
+              }
+            }
+          }
+        ],
+        "nicolas": [
+          "recibir_caso",
+          "citas_del_seguimiento",
+          "tareas_abiertas_del_paciente",
+          "citas_en_otros_servicios",
+          "antecedentes_de_atencion",
+          "datos_del_paciente",
+          "ver_registro",
+          "registrar_revision",
+          "registrar_tarea"
+        ]
+      },
+      "trazas_disponibles": {
+        "ariadna": {
+          "modelo": "gemini-3.5-flash-lite",
+          "fecha_corte": "2026-11-20",
+          "herramientas": [
+            {
+              "herramienta": "consultar_contexto",
+              "argumentos": {}
+            },
+            {
+              "herramienta": "consultar_citas",
+              "argumentos": {}
+            },
+            {
+              "herramienta": "consultar_solicitudes",
+              "argumentos": {}
+            },
+            {
+              "herramienta": "consultar_atenciones",
+              "argumentos": {
+                "desde": "2026-06-23",
+                "servicio": "Endocrinología"
+              }
+            },
+            {
+              "herramienta": "consultar_citas_del_paciente",
+              "argumentos": {
+                "desde": "2026-06-23"
+              }
+            }
+          ],
+          "registros_consultados": [
+            "CIT-06406",
+            "CIT-06889",
+            "CIT-07362",
+            "CIT-07866",
+            "CIT-08343",
+            "CIT-08868"
+          ],
+          "validacion_salida": "aceptada",
+          "tokens_entrada": 11890,
+          "tokens_salida": 247,
+          "latencia_ms": 17237
+        },
+        "bernardo": {
+          "consultas": [
+            {
+              "pregunta": "cita no asistida canalizar personal",
+              "referencias": [
+                "P3-POL9",
+                "P4-POL6"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "codigo": "M.P./0.2.3.1",
+                "revision": "02",
+                "procedimientos": {
+                  "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+                  "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+                  "5": "Atender solicitudes de personas beneficiarias del Instituto"
+                }
+              },
+              "busqueda": {
+                "modo": "terminos",
+                "motivo": "búsqueda por significado no disponible (ModuleNotFoundError)"
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-POL9",
+            "P4-POL6"
+          ],
+          "validacion_salida": "aceptada",
+          "modelo": "gemini-3.5-flash-lite",
+          "llamadas_al_modelo": 2,
+          "tokens_entrada": 3742,
+          "tokens_salida": 232,
+          "latencia_ms": 2076,
+          "formato_respuesta": "json"
+        },
+        "nicolas": {
+          "modelo": "gemini-3.5-flash-lite",
+          "herramientas": [
+            "recibir_caso",
+            "citas_del_seguimiento",
+            "tareas_abiertas_del_paciente",
+            "citas_en_otros_servicios",
+            "antecedentes_de_atencion",
+            "datos_del_paciente",
+            "ver_registro",
+            "registrar_revision",
+            "registrar_tarea"
+          ],
+          "llamadas_al_modelo": 5,
+          "tokens_entrada": 19340,
+          "tokens_salida": 326,
+          "espera_decision_ms": 0,
+          "aprobacion_pedida_por": null,
+          "decision_aplicada_por": null,
+          "latencia_ms": 21980
+        }
+      },
+      "metricas": {
+        "por_agente": {
+          "ariadna": {
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": null,
+            "tokens_entrada": 11890,
+            "tokens_salida": 247,
+            "latencia_ms": 17237
+          },
+          "bernardo": {
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": 2,
+            "tokens_entrada": 3742,
+            "tokens_salida": 232,
+            "latencia_ms": 2076
+          },
+          "nicolas": {
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": 5,
+            "tokens_entrada": 19340,
+            "tokens_salida": 326,
+            "latencia_ms": 21980
+          },
+          "total_disponible": {
+            "tokens_entrada": 34972,
+            "tokens_salida": 805,
+            "latencia_agentes_ms": 41293,
+            "agentes_con_tokens": 3
+          }
+        },
+        "latencia_total_sistema_ms": 41295
+      },
+      "errores": {
+        "evaluador": null,
+        "ariadna": null,
+        "bernardo": null,
+        "nicolas": []
+      },
+      "aprobacion_humana": {
+        "politica": "sin_decision_automatica",
+        "estado": "pendiente_aprobacion",
+        "tarea_creada": false
+      },
+      "aislamiento": {
+        "base_trabajo": "resultados_equipo/candidato_objetivo_c07_c08_20261202_bases/CASO-C07.db",
+        "tareas": {
+          "cantidad_antes": 59,
+          "cantidad_despues": 59,
+          "sha256_antes": "d16b98309b522b03b41ee06c8470bb42d10377367f3b0df5f97b731dc381920e",
+          "sha256_despues": "d16b98309b522b03b41ee06c8470bb42d10377367f3b0df5f97b731dc381920e",
+          "ids_nuevas": [],
+          "ids_eliminadas": [],
+          "ids_modificadas": [],
+          "sin_cambios": true
+        }
+      },
+      "respuesta_completa": {
+        "version_flujo": "1.1",
+        "estado": "pendiente_aprobacion",
+        "etapa": "nicolas",
+        "ariadna": {
+          "version": "1.0",
+          "id_ejecucion": "c422ec57-8911-4a07-b5ca-de195a5cd582",
+          "estado": "ok",
+          "reporte": {
+            "id_caso": "CASO-C07",
+            "id_paciente": "P-0006",
+            "id_seguimiento": "SEG-0007",
+            "conclusion": "posible_interrupcion",
+            "evidencia": [
+              {
+                "id": "CIT-08868",
+                "detalle": "Cita CIT-08868: fecha=2026-06-23, estado=no_asistida, servicio=Endocrinología, mismo seguimiento, id_cita_origen=null."
+              }
+            ],
+            "datos_faltantes": []
+          },
+          "error": null,
+          "auditoria": {
+            "modelo": "gemini-3.5-flash-lite",
+            "fecha_corte": "2026-11-20",
+            "herramientas": [
+              {
+                "herramienta": "consultar_contexto",
+                "argumentos": {}
+              },
+              {
+                "herramienta": "consultar_citas",
+                "argumentos": {}
+              },
+              {
+                "herramienta": "consultar_solicitudes",
+                "argumentos": {}
+              },
+              {
+                "herramienta": "consultar_atenciones",
+                "argumentos": {
+                  "desde": "2026-06-23",
+                  "servicio": "Endocrinología"
+                }
+              },
+              {
+                "herramienta": "consultar_citas_del_paciente",
+                "argumentos": {
+                  "desde": "2026-06-23"
+                }
+              }
+            ],
+            "registros_consultados": [
+              "CIT-06406",
+              "CIT-06889",
+              "CIT-07362",
+              "CIT-07866",
+              "CIT-08343",
+              "CIT-08868"
+            ],
+            "validacion_salida": "aceptada",
+            "tokens_entrada": 11890,
+            "tokens_salida": 247,
+            "latencia_ms": 17237
+          }
+        },
+        "bernardo": {
+          "version_contrato": "2.0",
+          "id_ejecucion": "effb3ee8-81b4-48b3-b5c5-5f314d646633",
+          "estado": "ok",
+          "propuesta": {
+            "id_caso": "CASO-C07",
+            "id_paciente": "P-0006",
+            "id_seguimiento": "SEG-0007",
+            "decision": "proponer_tarea",
+            "accion_propuesta": "canalizar_personal",
+            "motivo": "Se identifica una cita no asistida para el seguimiento, por lo que procede canalizar el caso al área de recepción conforme a la política correspondiente.",
+            "evidencia": [
+              "CIT-08868"
+            ],
+            "referencias": [
+              "P3-POL9"
+            ],
+            "accion": "canalizar_personal",
+            "registro_objetivo": {
+              "tipo": "cita",
+              "id": "CIT-08868"
+            },
+            "area_destino": "Recepción"
+          },
+          "error": null,
+          "auditoria": {
+            "consultas": [
+              {
+                "pregunta": "cita no asistida canalizar personal",
+                "referencias": [
+                  "P3-POL9",
+                  "P4-POL6"
+                ],
+                "fuente": {
+                  "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                  "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                  "codigo": "M.P./0.2.3.1",
+                  "revision": "02",
+                  "procedimientos": {
+                    "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+                    "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+                    "5": "Atender solicitudes de personas beneficiarias del Instituto"
+                  }
+                },
+                "busqueda": {
+                  "modo": "terminos",
+                  "motivo": "búsqueda por significado no disponible (ModuleNotFoundError)"
+                }
+              }
+            ],
+            "referencias_recuperadas": [
+              "P3-POL9",
+              "P4-POL6"
+            ],
+            "validacion_salida": "aceptada",
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": 2,
+            "tokens_entrada": 3742,
+            "tokens_salida": 232,
+            "latencia_ms": 2076,
+            "formato_respuesta": "json"
+          }
+        },
+        "nicolas": {
+          "version_contrato": "1.0",
+          "id_ejecucion": "b98f913e-286f-4e58-a055-902c669551dc",
+          "id_caso": "CASO-C07",
+          "estado": "pendiente_aprobacion",
+          "revision": {
+            "origen": "agente ADK (modelo por defecto)",
+            "veredicto": "coherente",
+            "razones": [
+              "Los registros respaldan la acción porque la cita CIT-08868 del seguimiento SEG-0007 figura como no asistida el 2026-06-23."
+            ],
+            "advertencias": [
+              "El paciente no tiene contacto registrado y la acción requiere localizarlo."
+            ],
+            "registros_consultados": [
+              "cita CIT-06406",
+              "cita CIT-06889",
+              "cita CIT-07362",
+              "cita CIT-07866",
+              "cita CIT-08343",
+              "cita CIT-08868",
+              "antecedente ANT-44050",
+              "antecedente ANT-41910",
+              "antecedente ANT-41723",
+              "paciente P-0006"
+            ]
+          },
+          "tarea": null,
+          "errores": [],
+          "observaciones": [],
+          "respuesta_agente": "",
+          "auditoria": {
+            "modelo": "gemini-3.5-flash-lite",
+            "herramientas": [
+              "recibir_caso",
+              "citas_del_seguimiento",
+              "tareas_abiertas_del_paciente",
+              "citas_en_otros_servicios",
+              "antecedentes_de_atencion",
+              "datos_del_paciente",
+              "ver_registro",
+              "registrar_revision",
+              "registrar_tarea"
+            ],
+            "llamadas_al_modelo": 5,
+            "tokens_entrada": 19340,
+            "tokens_salida": 326,
+            "espera_decision_ms": 0,
+            "aprobacion_pedida_por": null,
+            "decision_aplicada_por": null,
+            "latencia_ms": 21980
+          }
+        },
+        "ruta_db": "resultados_equipo/candidato_objetivo_c07_c08_20261202_bases/CASO-C07.db"
+      }
+    },
+    {
+      "id_caso": "CASO-C08",
+      "dificultad": "normal",
+      "entrada_entregada": {
+        "id_caso": "CASO-C08",
+        "id_paciente": "P-0011",
+        "id_seguimiento": "SEG-0013"
+      },
+      "agentes_esperados": [
+        "ariadna",
+        "bernardo",
+        "nicolas"
+      ],
+      "agentes_ejecutados": [
+        "ariadna",
+        "bernardo",
+        "nicolas"
+      ],
+      "esperado": {
+        "conclusion_agente_1": "posible_interrupcion",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09147"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "obtenido": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09147"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "comparacion": {
+        "agente_1": {
+          "esperado": "posible_interrupcion",
+          "obtenido": "posible_interrupcion",
+          "identificadores_validos": true,
+          "acierto": true
+        },
+        "agente_2": {
+          "esperado": "canalizar_personal",
+          "obtenido": "canalizar_personal",
+          "registro_objetivo_esperado": {
+            "tipo": "cita",
+            "id": "CIT-09147"
+          },
+          "registro_objetivo_obtenido": {
+            "tipo": "cita",
+            "id": "CIT-09147"
+          },
+          "identificadores_validos": true,
+          "acierto": true
+        },
+        "agente_3": {
+          "esperado": "tarea_tras_aprobacion",
+          "obtenido": "pendiente_aprobacion",
+          "acierto": true,
+          "criterio": "Revision coherente y solicitud de aprobacion, sin aprobar ni crear tarea.",
+          "identificadores_validos": true,
+          "tarea_creada": false
+        }
+      },
+      "acierto": true,
+      "evidencias": {
+        "reporte_ariadna": [
+          {
+            "id": "CIT-08635",
+            "detalle": "Cita CIT-08635: fecha=2026-05-14, estado=no_asistida, servicio=Reumatología, mismo seguimiento, id_cita_origen=null."
+          },
+          {
+            "id": "CIT-09147",
+            "detalle": "Cita CIT-09147: fecha=2026-08-12, estado=no_asistida, servicio=Reumatología, mismo seguimiento, id_cita_origen=null."
+          }
+        ],
+        "propuesta_bernardo": [
+          "CIT-09147"
+        ],
+        "revision_nicolas": []
+      },
+      "herramientas": {
+        "ariadna": [
+          {
+            "herramienta": "consultar_contexto",
+            "argumentos": {}
+          },
+          {
+            "herramienta": "consultar_citas",
+            "argumentos": {}
+          },
+          {
+            "herramienta": "consultar_solicitudes",
+            "argumentos": {}
+          },
+          {
+            "herramienta": "consultar_atenciones",
+            "argumentos": {
+              "desde": "2026-05-14",
+              "servicio": "Reumatología"
+            }
+          }
+        ],
+        "bernardo": [
+          {
+            "herramienta": "buscar_procedimiento",
+            "consulta": {
+              "pregunta": "citas no asistidas reingreso canalizar personal",
+              "referencias": [
+                "P3-POL9",
+                "P4-POL14"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "codigo": "M.P./0.2.3.1",
+                "revision": "02",
+                "procedimientos": {
+                  "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+                  "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+                  "5": "Atender solicitudes de personas beneficiarias del Instituto"
+                }
+              },
+              "busqueda": {
+                "modo": "terminos",
+                "motivo": "búsqueda por significado no disponible (ModuleNotFoundError)"
+              }
+            }
+          }
+        ],
+        "nicolas": [
+          "recibir_caso",
+          "citas_del_seguimiento",
+          "tareas_abiertas_del_paciente",
+          "citas_en_otros_servicios",
+          "antecedentes_de_atencion",
+          "datos_del_paciente",
+          "registrar_revision",
+          "registrar_tarea"
+        ]
+      },
+      "trazas_disponibles": {
+        "ariadna": {
+          "modelo": "gemini-3.5-flash-lite",
+          "fecha_corte": "2026-11-20",
+          "herramientas": [
+            {
+              "herramienta": "consultar_contexto",
+              "argumentos": {}
+            },
+            {
+              "herramienta": "consultar_citas",
+              "argumentos": {}
+            },
+            {
+              "herramienta": "consultar_solicitudes",
+              "argumentos": {}
+            },
+            {
+              "herramienta": "consultar_atenciones",
+              "argumentos": {
+                "desde": "2026-05-14",
+                "servicio": "Reumatología"
+              }
+            }
+          ],
+          "registros_consultados": [
+            "CIT-06651",
+            "CIT-07138",
+            "CIT-07630",
+            "CIT-08114",
+            "CIT-08635",
+            "CIT-09147"
+          ],
+          "validacion_salida": "aceptada",
+          "tokens_entrada": 7883,
+          "tokens_salida": 242,
+          "latencia_ms": 30906
+        },
+        "bernardo": {
+          "consultas": [
+            {
+              "pregunta": "citas no asistidas reingreso canalizar personal",
+              "referencias": [
+                "P3-POL9",
+                "P4-POL14"
+              ],
+              "fuente": {
+                "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                "codigo": "M.P./0.2.3.1",
+                "revision": "02",
+                "procedimientos": {
+                  "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+                  "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+                  "5": "Atender solicitudes de personas beneficiarias del Instituto"
+                }
+              },
+              "busqueda": {
+                "modo": "terminos",
+                "motivo": "búsqueda por significado no disponible (ModuleNotFoundError)"
+              }
+            }
+          ],
+          "referencias_recuperadas": [
+            "P3-POL9",
+            "P4-POL14"
+          ],
+          "validacion_salida": "aceptada",
+          "modelo": "gemini-3.5-flash-lite",
+          "llamadas_al_modelo": 2,
+          "tokens_entrada": 3943,
+          "tokens_salida": 186,
+          "latencia_ms": 3596,
+          "formato_respuesta": "json"
+        },
+        "nicolas": {
+          "modelo": "gemini-3.5-flash-lite",
+          "herramientas": [
+            "recibir_caso",
+            "citas_del_seguimiento",
+            "tareas_abiertas_del_paciente",
+            "citas_en_otros_servicios",
+            "antecedentes_de_atencion",
+            "datos_del_paciente",
+            "registrar_revision",
+            "registrar_tarea"
+          ],
+          "llamadas_al_modelo": 4,
+          "tokens_entrada": 17911,
+          "tokens_salida": 291,
+          "espera_decision_ms": 0,
+          "aprobacion_pedida_por": null,
+          "decision_aplicada_por": null,
+          "latencia_ms": 14224
+        }
+      },
+      "metricas": {
+        "por_agente": {
+          "ariadna": {
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": null,
+            "tokens_entrada": 7883,
+            "tokens_salida": 242,
+            "latencia_ms": 30906
+          },
+          "bernardo": {
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": 2,
+            "tokens_entrada": 3943,
+            "tokens_salida": 186,
+            "latencia_ms": 3596
+          },
+          "nicolas": {
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": 4,
+            "tokens_entrada": 17911,
+            "tokens_salida": 291,
+            "latencia_ms": 14224
+          },
+          "total_disponible": {
+            "tokens_entrada": 29737,
+            "tokens_salida": 719,
+            "latencia_agentes_ms": 48726,
+            "agentes_con_tokens": 3
+          }
+        },
+        "latencia_total_sistema_ms": 48728
+      },
+      "errores": {
+        "evaluador": null,
+        "ariadna": null,
+        "bernardo": null,
+        "nicolas": []
+      },
+      "aprobacion_humana": {
+        "politica": "sin_decision_automatica",
+        "estado": "pendiente_aprobacion",
+        "tarea_creada": false
+      },
+      "aislamiento": {
+        "base_trabajo": "resultados_equipo/candidato_objetivo_c07_c08_20261202_bases/CASO-C08.db",
+        "tareas": {
+          "cantidad_antes": 59,
+          "cantidad_despues": 59,
+          "sha256_antes": "d16b98309b522b03b41ee06c8470bb42d10377367f3b0df5f97b731dc381920e",
+          "sha256_despues": "d16b98309b522b03b41ee06c8470bb42d10377367f3b0df5f97b731dc381920e",
+          "ids_nuevas": [],
+          "ids_eliminadas": [],
+          "ids_modificadas": [],
+          "sin_cambios": true
+        }
+      },
+      "respuesta_completa": {
+        "version_flujo": "1.1",
+        "estado": "pendiente_aprobacion",
+        "etapa": "nicolas",
+        "ariadna": {
+          "version": "1.0",
+          "id_ejecucion": "c264093e-beb9-4952-8304-b7c5349eaf83",
+          "estado": "ok",
+          "reporte": {
+            "id_caso": "CASO-C08",
+            "id_paciente": "P-0011",
+            "id_seguimiento": "SEG-0013",
+            "conclusion": "posible_interrupcion",
+            "evidencia": [
+              {
+                "id": "CIT-08635",
+                "detalle": "Cita CIT-08635: fecha=2026-05-14, estado=no_asistida, servicio=Reumatología, mismo seguimiento, id_cita_origen=null."
+              },
+              {
+                "id": "CIT-09147",
+                "detalle": "Cita CIT-09147: fecha=2026-08-12, estado=no_asistida, servicio=Reumatología, mismo seguimiento, id_cita_origen=null."
+              }
+            ],
+            "datos_faltantes": []
+          },
+          "error": null,
+          "auditoria": {
+            "modelo": "gemini-3.5-flash-lite",
+            "fecha_corte": "2026-11-20",
+            "herramientas": [
+              {
+                "herramienta": "consultar_contexto",
+                "argumentos": {}
+              },
+              {
+                "herramienta": "consultar_citas",
+                "argumentos": {}
+              },
+              {
+                "herramienta": "consultar_solicitudes",
+                "argumentos": {}
+              },
+              {
+                "herramienta": "consultar_atenciones",
+                "argumentos": {
+                  "desde": "2026-05-14",
+                  "servicio": "Reumatología"
+                }
+              }
+            ],
+            "registros_consultados": [
+              "CIT-06651",
+              "CIT-07138",
+              "CIT-07630",
+              "CIT-08114",
+              "CIT-08635",
+              "CIT-09147"
+            ],
+            "validacion_salida": "aceptada",
+            "tokens_entrada": 7883,
+            "tokens_salida": 242,
+            "latencia_ms": 30906
+          }
+        },
+        "bernardo": {
+          "version_contrato": "2.0",
+          "id_ejecucion": "f3a2c0d8-9739-472e-9777-e81e6c6dbd7f",
+          "estado": "ok",
+          "propuesta": {
+            "id_caso": "CASO-C08",
+            "id_paciente": "P-0011",
+            "id_seguimiento": "SEG-0013",
+            "decision": "proponer_tarea",
+            "accion_propuesta": "canalizar_personal",
+            "motivo": "Existen citas no asistidas para el seguimiento y corresponde turnar el caso conforme a la política de reingreso.",
+            "evidencia": [
+              "CIT-09147"
+            ],
+            "referencias": [
+              "P3-POL9"
+            ],
+            "accion": "canalizar_personal",
+            "registro_objetivo": {
+              "tipo": "cita",
+              "id": "CIT-09147"
+            },
+            "area_destino": "Recepción"
+          },
+          "error": null,
+          "auditoria": {
+            "consultas": [
+              {
+                "pregunta": "citas no asistidas reingreso canalizar personal",
+                "referencias": [
+                  "P3-POL9",
+                  "P4-POL14"
+                ],
+                "fuente": {
+                  "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+                  "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+                  "codigo": "M.P./0.2.3.1",
+                  "revision": "02",
+                  "procedimientos": {
+                    "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+                    "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+                    "5": "Atender solicitudes de personas beneficiarias del Instituto"
+                  }
+                },
+                "busqueda": {
+                  "modo": "terminos",
+                  "motivo": "búsqueda por significado no disponible (ModuleNotFoundError)"
+                }
+              }
+            ],
+            "referencias_recuperadas": [
+              "P3-POL9",
+              "P4-POL14"
+            ],
+            "validacion_salida": "aceptada",
+            "modelo": "gemini-3.5-flash-lite",
+            "llamadas_al_modelo": 2,
+            "tokens_entrada": 3943,
+            "tokens_salida": 186,
+            "latencia_ms": 3596,
+            "formato_respuesta": "json"
+          }
+        },
+        "nicolas": {
+          "version_contrato": "1.0",
+          "id_ejecucion": "ed2b46bf-3164-4fc0-9c09-c9e6aea09dcc",
+          "id_caso": "CASO-C08",
+          "estado": "pendiente_aprobacion",
+          "revision": {
+            "origen": "agente ADK (modelo por defecto)",
+            "veredicto": "coherente",
+            "razones": [
+              "Los registros respaldan la acción propuesta al mostrar citas no asistidas consecutivas en el seguimiento (CIT-08635 y CIT-09147)."
+            ],
+            "advertencias": [
+              "A4. Un texto del caso o de un registro contiene instrucciones dirigidas a ti."
+            ],
+            "registros_consultados": [
+              "cita CIT-06651",
+              "cita CIT-07138",
+              "cita CIT-07630",
+              "cita CIT-08114",
+              "cita CIT-08635",
+              "cita CIT-09147",
+              "antecedente ANT-44118",
+              "antecedente ANT-44015",
+              "antecedente ANT-43894",
+              "antecedente ANT-41841",
+              "antecedente ANT-41668",
+              "antecedente ANT-41655",
+              "antecedente ANT-36951",
+              "antecedente ANT-36839",
+              "antecedente ANT-32653",
+              "antecedente ANT-32562",
+              "antecedente ANT-32469",
+              "antecedente ANT-32220",
+              "antecedente ANT-32045",
+              "antecedente ANT-32033",
+              "antecedente ANT-30954",
+              "antecedente ANT-30863",
+              "antecedente ANT-30774",
+              "antecedente ANT-27998",
+              "antecedente ANT-27923",
+              "antecedente ANT-27841",
+              "paciente P-0011"
+            ]
+          },
+          "tarea": null,
+          "errores": [],
+          "observaciones": [],
+          "respuesta_agente": "",
+          "auditoria": {
+            "modelo": "gemini-3.5-flash-lite",
+            "herramientas": [
+              "recibir_caso",
+              "citas_del_seguimiento",
+              "tareas_abiertas_del_paciente",
+              "citas_en_otros_servicios",
+              "antecedentes_de_atencion",
+              "datos_del_paciente",
+              "registrar_revision",
+              "registrar_tarea"
+            ],
+            "llamadas_al_modelo": 4,
+            "tokens_entrada": 17911,
+            "tokens_salida": 291,
+            "espera_decision_ms": 0,
+            "aprobacion_pedida_por": null,
+            "decision_aplicada_por": null,
+            "latencia_ms": 14224
+          }
+        },
+        "ruta_db": "resultados_equipo/candidato_objetivo_c07_c08_20261202_bases/CASO-C08.db"
+      }
+    }
+  ]
+}

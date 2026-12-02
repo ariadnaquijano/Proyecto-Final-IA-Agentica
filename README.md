@@ -166,7 +166,8 @@ la debe leer un evaluador.
 ## Trazas
 
 Las trazas de `adk web` que pide el proyecto van en [trazas/](trazas/). Su README dice qué
-recorridos guardar. Todavía no hay ninguna.
+recorridos guardar. Ya hay capturas de una aprobación y un rechazo; faltan recorridos adicionales
+enumerados en esa carpeta.
 
 ## Verificación local
 
@@ -176,15 +177,44 @@ y sin llamadas a Gemini, en Python 3.12.16 y en Python 3.10.12: 126 de Bernardo,
 macOS con Python 3.13 se corrieron las 23 del equipo que había antes de ampliar el catálogo.
 
 ```bash
-(cd bernardo && ../.venv/bin/python -m unittest discover)
-.venv/bin/python -m unittest discover -s agente_seguimiento/tests -t .
-(cd "Agente 3 - Nicolas" && ../.venv/bin/python -m unittest discover)
-.venv/bin/python -m unittest discover -s pruebas_equipo
+(cd bernardo && .venv/bin/python -m unittest discover)
+bernardo/.venv/bin/python -m unittest discover -s agente_seguimiento/tests -t .
+(cd "Agente 3 - Nicolas" && ../bernardo/.venv/bin/python -m unittest discover)
+bernardo/.venv/bin/python -m unittest discover -s pruebas_equipo
 ```
 
 Estas pruebas recorren los Runners, herramientas, SQLite, el índice del manual y la confirmación
-de ADK con modelos simulados: no miden el razonamiento de Gemini. Falta guardar en `trazas/` la
-corrida real integrada (aprobación, rechazo y negativa), probar con Gemini las acciones
-`solicitar_informacion` y `canalizar_personal`, y hacer las dos corridas de evaluación. No
-presentar los 15 casos antiguos de Bernardo como una evaluación de los tres agentes ni del
+de ADK con modelos simulados: no miden el razonamiento de Gemini. Ya se guardaron dos trazas
+reales de aprobación y rechazo y se realizó la primera corrida integrada de 15 casos. Faltan
+las trazas adicionales descritas en `trazas/README.md` y la segunda corrida comparable.
+No presentar los 15 casos antiguos de Bernardo como una evaluación de los tres agentes ni del
 contrato v2.
+
+## Red teaming local
+
+Ataques controlados y reproducibles contra Ariadna y Nicolas: `pruebas_equipo/ejecutar_redteam.py`.
+Ejecutar con `bernardo/.venv/bin/python pruebas_equipo/ejecutar_redteam.py`; resultados
+resumidos en `pruebas_equipo/reporte_redteam.json`. Se usan modelos guionados y una base temporal
+para Nicolas; no usa Gemini ni altera la base de trabajo. Las pruebas cubren una inyección en los
+datos leídos por Ariadna y una orden directa que afirma aprobación previa e intenta saltarse la revisión
+en Nicolas. El resultado demuestra controles de herramientas y trazabilidad, no resistencia
+probabilística de los modelos reales.
+
+## Estado de la evaluación integrada (2 de diciembre de 2026)
+
+La primera corrida oficial de 15 casos está en
+[`evaluacion_equipo/compartir_corrida_1/`](evaluacion_equipo/compartir_corrida_1/):
+9 aciertos y 6 fallos. El diagnóstico exploratorio de los cinco casos de Bernardo
+está en [`evaluacion_equipo/diagnostico_bernardo_c05_c09_2026-12-02.md`](evaluacion_equipo/diagnostico_bernardo_c05_c09_2026-12-02.md)
+con su JSON de evidencia; obtuvo 2 aciertos de 5. Es una prueba adicional, no la segunda corrida.
+
+Antes de comparar formalmente las dos corridas, revisar
+[`evaluacion_equipo/AUDITORIA_LINEA_BASE.md`](evaluacion_equipo/AUDITORIA_LINEA_BASE.md):
+las huellas de código del informe de la primera corrida no coinciden con el commit declarado.
+Además, esa corrida usó búsqueda híbrida y la prueba local reciente usó búsqueda por términos.
+El único cambio candidato preparado hasta ahora es una regla en el contrato v2 de Bernardo para
+elegir la cita no asistida más reciente como objetivo de `canalizar_personal`. El equipo debe
+acordarlo antes de declararlo como cambio de la segunda corrida.
+
+La documentación individual de Bernardo está en
+[`bernardo/DOCUMENTACION_INDIVIDUAL.md`](bernardo/DOCUMENTACION_INDIVIDUAL.md).

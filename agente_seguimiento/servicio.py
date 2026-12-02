@@ -191,7 +191,7 @@ async def investigar_caso(
                 "codigo": "salida_rechazada",
                 "mensaje": traza.get("temp:motivo_control") or "Salida no validada",
             }
-    except TimeoutError:
+    except (TimeoutError, asyncio.TimeoutError):  # distintos hasta Python 3.10
         resultado["estado"] = "error_ejecucion"
         resultado["error"] = {
             "codigo": "tiempo_agotado",

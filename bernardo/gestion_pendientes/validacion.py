@@ -6,6 +6,8 @@ from .manual import MANUAL
 
 IDENTIFICADORES = ("id_caso", "id_paciente", "id_seguimiento")
 DECISIONES = {"proponer_tarea", "cerrar_sin_pendiente", "revision_humana"}
+# Acciones de la propuesta del proyecto. Coinciden con las que acepta el agente 3.
+ACCIONES = ("verificar_cita", "solicitar_informacion", "canalizar_personal")
 
 
 def cargar_json(texto):
@@ -103,11 +105,19 @@ def validar_integrada(reporte, propuesta):
         if any(propuesta[k] is not None for k in ("accion", "registro_objetivo", "area_destino")):
             raise ValueError("Sin tarea los campos estructurados deben ser null")
         return
-    # El corpus actual fundamenta verificar solicitudes y citas. No inventar otras reglas.
-    if propuesta["accion"] != "verificar_cita" or "P3-A3" not in propuesta["referencias"]:
-        raise ValueError("La acción debe ser verificar_cita con fundamento P3-A3")
-    if propuesta["area_destino"] is not None:
-        raise ValueError("La verificación no requiere area_destino")
+    # Una acción solo se admite si la respalda un apartado citado (campo "acciones" de manual.json).
+    # Para habilitar otra acción basta agregar al catálogo un apartado verificado que la respalde.
+    accion = propuesta["accion"]
+    if not isinstance(accion, str) or accion not in ACCIONES:
+        raise ValueError(f"La acción debe ser una de: {', '.join(ACCIONES)}")
+    respaldo = {f["id"] for f in MANUAL["fragmentos"] if accion in f.get("acciones", [])}
+    if not respaldo & set(propuesta["referencias"]):
+        raise ValueError(f"Ningún apartado citado respalda {accion}. La respaldan: "
+                         f"{', '.join(sorted(respaldo)) or 'ninguno en el catálogo actual'}")
+    if accion == "canalizar_personal":
+        _texto(propuesta["area_destino"], "area_destino")
+    elif propuesta["area_destino"] is not None:
+        raise ValueError("Solo canalizar_personal lleva area_destino")
     objetivo = propuesta["registro_objetivo"]
     _campos(objetivo, ("tipo", "id"), "registro_objetivo", exactos=True)
     if objetivo["tipo"] == "seguimiento":

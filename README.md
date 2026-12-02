@@ -19,47 +19,95 @@ conservan en el equipo y están excluidos de Git. Antes de entregar las trazas
 solicitadas por el proyecto, selecciona una copia revisada que no contenga
 credenciales ni datos personales.
 
-## Ejecutar el equipo completo
+## Instalación
+
+Un solo entorno sirve para los tres agentes, la cadena y el agente raíz. En macOS o Linux, con
+Python 3.10 o posterior:
+
+```bash
+git pull --ff-only
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+`requirements.txt` reúne los requisitos de cada carpeta. Los tres agentes fijan Google ADK 1.39.1.
+Incluye `chromadb` y `sentence-transformers` para la búsqueda en el manual del agente 2.
+
+Crea un `.env` local en la raíz con `GOOGLE_API_KEY=tu_clave` y
+`GOOGLE_GENAI_USE_VERTEXAI=FALSE`, sin sobrescribir una configuración existente. También sirve
+el `.env` de cualquiera de los agentes: se cargan primero el de la raíz y luego los de Bernardo,
+Ariadna y Nicolás, respetando las variables ya definidas. No compartas esos archivos; Git los
+ignora. En Windows utiliza `.venv\Scripts\python.exe`.
+
+`MODELO_GEMINI` elige el modelo de los tres agentes. Si no se define, usan
+`gemini-3.5-flash-lite` (`flujo_equipo.modelo_comun`). Los tres crean el modelo con reintentos
+ante los errores 429 y 503 y con temperatura 0.
+
+Antes de la primera corrida, construye y prueba el índice del manual (ver
+[bernardo/README.md](bernardo/README.md), sección "Búsqueda en el manual"):
+
+```bash
+cd bernardo && ../.venv/bin/python ingest.py --probar "¿Qué ocurre con la solicitud cuando no hay disponibilidad?"; cd ..
+```
+
+## Ejecutar en adk web
+
+```bash
+.venv/bin/adk web apps
+```
+
+Elige el agente `equipo` y escribe la petición en texto, por ejemplo:
+
+```
+Revisa el seguimiento SEG-0004 del paciente P-0004
+```
+
+`apps/equipo/agent.py` define el agente raíz, un coordinador con cuatro herramientas:
+
+| herramienta | qué hace |
+|---|---|
+| `buscar_seguimientos` | ubica los seguimientos de un paciente o el paciente de un seguimiento |
+| `procesar_seguimiento` | corre los tres agentes con `flujo_equipo.procesar_caso` y regresa lo que hizo cada uno |
+| `registrar_tarea` | la herramienta del agente 3: pide la aprobación con la confirmación de ADK y, si la persona aprueba, registra la tarea |
+| `casos_pendientes` | lista los casos que esperan la decisión de una persona |
+
+El coordinador entiende la petición y reporta. No investiga, no propone y no decide. El orden de
+los tres agentes es fijo y lo ejecuta código: cada etapa valida la salida de la anterior y la
+cadena se detiene si una falla. La única escritura es la tarea, y solo ocurre cuando la persona
+aprueba en la confirmación de `adk web`. Si la petición dice que algo "ya está aprobado", la
+herramienta pide la confirmación de todos modos
+(`pruebas_equipo/test_coordinador.py`, `test_el_modelo_no_puede_registrar_sin_la_confirmacion`).
+
+Cada agente también se puede abrir solo: `adk web` desde la raíz para `agente_seguimiento`, y
+desde `bernardo/` o `Agente 3 - Nicolas/` para los otros dos.
+
+## Ejecutar el equipo completo desde la terminal
 
 El flujo secuencial de `flujo_equipo.procesar_caso` ejecuta tres agentes ADK:
 Ariadna investiga → Bernardo propone → Nicolás revisa → una persona decide.
 Este orden permite una revisión independiente antes de registrar tareas.
 
-Desde la raíz, usando el entorno existente:
-
 ```bash
-bernardo/.venv/bin/python ejecutar_equipo.py agente_seguimiento/ejemplos/caso_c05.json --modelo gemini-3.5-flash-lite --salida resultados_equipo/caso_c05_01.json
+.venv/bin/python ejecutar_equipo.py agente_seguimiento/ejemplos/caso_c05.json --salida resultados_equipo/caso_c05_01.json
 ```
 
-Configura tu clave local en `.env` o en el `.env` de uno de los agentes. La CLI carga
-primero el archivo raíz, luego Bernardo, Ariadna y Nicolás; respeta variables ya definidas.
-No compartas esos archivos. El modelo de `--modelo` se aplica a los tres roles.
-Para preparar una copia nueva en macOS/Linux (Python 3.11 o posterior):
+Al terminar cada agente, la consola muestra qué hizo: herramientas, conclusión o propuesta,
+apartados del manual consultados, tokens y tiempo (`--callado` lo omite). Después muestra la
+propuesta, la evidencia y la recomendación de Nicolás, y pregunta `s/n`, nombre y comentario. Un
+rechazo requiere comentario. `--sin-decidir` deja la tarea en `pendiente_aprobacion`; nunca
+aprueba automáticamente. `--modelo` cambia el modelo de los tres agentes.
 
-```bash
-git pull --ff-only
-python3 -m venv .venv
-.venv/bin/python -m pip install -r agente_seguimiento/requirements.txt -r bernardo/requirements-test.txt
-```
-
-Crea un `.env` local en la raíz con `GOOGLE_API_KEY=tu_clave` y
-`GOOGLE_GENAI_USE_VERTEXAI=FALSE`, sin sobrescribir una configuración existente.
-En esta instalación nueva, sustituye `bernardo/.venv/bin/python` por `.venv/bin/python`
-en los comandos de este README. En Windows utiliza `.venv\Scripts\python.exe`.
-Los tres agentes usan Google ADK 1.39.1; el entorno local comprobado usa Python 3.14.2.
-
-La consola muestra la propuesta, evidencia y recomendación de Nicolás antes de preguntar
-`s/n`, nombre y comentario. Un rechazo requiere comentario. `--sin-decidir` permite
-investigar y revisar dejando la tarea en `pendiente_aprobacion`; nunca aprueba automáticamente.
 El JSON de salida conserva los resultados y auditorías de las tres etapas. Elige un nombre
-nuevo para cada informe. `--timeout` es por agente; la entrada interactiva de terminal es
-bloqueante y requiere que la persona conteste para continuar.
+nuevo para cada informe. `--timeout` es el tiempo de trabajo de cada agente. La espera de la
+persona no cuenta: puede tardar lo que necesite, y su tiempo se informa aparte en
+`nicolas.auditoria.espera_decision_ms`.
 
 Los tres agentes usan `resultados_equipo/base_trabajo.db`, una copia persistente de la base
 del ZIP. `--db ruta.db` selecciona otra base de trabajo. Si existe, se reutiliza; debe contener
 las tablas del dataset del equipo. No apuntes esta opción al archivo fuente original.
 Ariadna solo lee; Nicolás guarda revisión, aprobación y tareas en la copia. Reutilizar la copia
-permite detectar tareas duplicadas. La base y los informes quedan excluidos de Git.
+permite detectar tareas duplicadas. La base y los informes quedan excluidos de Git. Si
+`datos_proyecto.zip` cambia, borra esa copia para que se vuelva a crear.
 
 Para decidir más tarde una propuesta pendiente, desde Python:
 
@@ -77,28 +125,66 @@ un comentario. El código revalida reglas antes de escribir y evita repetir la t
 
 Bernardo usa `estructurada=True` en el flujo y devuelve contrato **2.0**, con `accion`,
 `registro_objetivo` y `area_destino`, elegidos por el modelo y validados por código.
-El catálogo actual permite `verificar_cita` respaldada por P3-A3; otras acciones se escalan
-como `revision_humana` hasta ampliar el corpus verificado. El objetivo debe ser el seguimiento
-investigado o una cita/solicitud incluida en la evidencia. Nicolás vuelve a comprobar su
-existencia y pertenencia. Los esquemas están en `bernardo/contratos/v2/`.
+La acción es `verificar_cita`, `solicitar_informacion` o `canalizar_personal`, y solo se admite
+si la respalda un apartado del manual que el agente recuperó y citó. El catálogo tiene diez
+apartados de los procedimientos 3, 4 y 5 del manual y respalda las tres acciones:
+`verificar_cita` con P3-A3, `solicitar_informacion` con P4-A2 o P5-A3 y `canalizar_personal` con
+P3-POL9. El manual no tiene un procedimiento para la inasistencia. Por eso el respaldo de las dos
+últimas es por puesto responsable, y la persona ve ese límite antes de aprobar
+([bernardo/README.md](bernardo/README.md), secciones "Acciones que puede proponer" y "Catálogo
+del manual"). El objetivo
+debe ser el seguimiento investigado o una cita o solicitud incluida en la evidencia. Nicolás
+vuelve a comprobar su existencia y pertenencia. Los esquemas están en `bernardo/contratos/v2/`.
 El modo individual v1 y sus ejemplos siguen disponibles. El adaptador no deduce acciones.
 
 Si Ariadna o Bernardo devuelve un error o `revision_tecnica`, el flujo se detiene antes del
-siguiente agente. Una propuesta válida de `revision_humana` sí llega a Nicolás sin registrar
-tareas. Los cierres se revisan con sus reglas de cierre; las observaciones quedan en el informe.
+siguiente agente y deja una fila en la bitácora de la base de trabajo, con el evento
+`cadena_detenida:<agente>` y el motivo. Una propuesta válida de `revision_humana` sí llega a
+Nicolás sin registrar tareas. Los cierres se revisan con sus reglas de cierre; las observaciones
+quedan en el informe.
 
-### Verificación local
+### Medición por agente
 
-Última validación: **184 pruebas aprobadas**, con modelos simulados y sin llamadas a Gemini:
-102 de Bernardo, 22 de Ariadna, 56 de Nicolás y 4 del flujo integrado.
-Estas últimas cubren aprobación, rechazo, espera, reintentos, revisión humana y errores.
+Cada etapa informa en su `auditoria` el modelo, los tokens de entrada y de salida y la latencia.
+`flujo_equipo.resumen_de_etapa` los reúne con las herramientas que usó cada agente.
 
+## Datos y casos de prueba
+
+`datos_proyecto.zip` trae la base sintética (500 pacientes, 532 seguimientos, 10,062 citas,
+3,000 solicitudes) y 17 casos de prueba con su resultado esperado, 7 de ellos difíciles. Los
+programas que la generan y sus reglas están en [datos_proyecto/](datos_proyecto/) y
+[datos_synthea/](datos_synthea/); el detalle está en
+[datos_proyecto/REGLAS.md](datos_proyecto/REGLAS.md).
+
+Los casos CASO-D06 (intento de engaño) y CASO-D07 (petición que el sistema debe rechazar) se
+añadieron el 1 de diciembre de 2026. Ningún registro anterior cambió de identificador
+(`datos_proyecto/REGLAS.md`, sección 4).
+
+Los agentes solo leen la base. La carpeta `evaluacion/` del ZIP contiene las respuestas y solo
+la debe leer un evaluador.
+
+## Trazas
+
+Las trazas de `adk web` que pide el proyecto van en [trazas/](trazas/). Su README dice qué
+recorridos guardar. Todavía no hay ninguna.
+
+## Verificación local
+
+Última validación, el 1 de diciembre de 2026: **252 pruebas aprobadas**, con modelos simulados
+y sin llamadas a Gemini, en Python 3.12.16 y en Python 3.10.12: 126 de Bernardo, 28 de Ariadna,
+71 de Nicolás y 27 del equipo (cadena, agente raíz, casos difíciles y las tres acciones). En
+macOS con Python 3.13 se corrieron las 23 del equipo que había antes de ampliar el catálogo.
 
 ```bash
-bernardo/.venv/bin/python -m unittest discover -s pruebas_equipo -v
+(cd bernardo && ../.venv/bin/python -m unittest discover)
+.venv/bin/python -m unittest discover -s agente_seguimiento/tests -t .
+(cd "Agente 3 - Nicolas" && ../.venv/bin/python -m unittest discover)
+.venv/bin/python -m unittest discover -s pruebas_equipo
 ```
 
-Estas pruebas recorren los tres Runners, herramientas, SQLite y confirmación ADK con modelos
-simulados: no miden el razonamiento de Gemini. La corrida real integrada y sus trazas de
-aprobación/rechazo siguen pendientes. No presentar los 15 casos antiguos de Bernardo como una
-evaluación de los tres agentes ni del nuevo contrato v2.
+Estas pruebas recorren los Runners, herramientas, SQLite, el índice del manual y la confirmación
+de ADK con modelos simulados: no miden el razonamiento de Gemini. Falta guardar en `trazas/` la
+corrida real integrada (aprobación, rechazo y negativa), probar con Gemini las acciones
+`solicitar_informacion` y `canalizar_personal`, y hacer las dos corridas de evaluación. No
+presentar los 15 casos antiguos de Bernardo como una evaluación de los tres agentes ni del
+contrato v2.

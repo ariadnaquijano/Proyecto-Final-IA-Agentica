@@ -1,4 +1,4 @@
-"""Evalua el Agente 1 con los 15 casos; la verdad nunca se envia al modelo."""
+"""Evalua el Agente 1 con los casos de prueba; la verdad nunca se envia al modelo."""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def _modelo_configurado(modelo) -> str:
     return (
         getattr(modelo, "model", modelo)
         or os.getenv("MODELO_GEMINI", "").strip()
-        or "gemini-3.8-flash"
+        or "gemini-3.5-flash-lite"
     )
 
 
@@ -143,6 +143,12 @@ def _fila_resultado(esperado: dict, ejecucion: dict) -> dict:
     auditoria = ejecucion.get("auditoria") or {}
     herramientas = auditoria.get("herramientas") or []
     conclusion = reporte.get("conclusion")
+    if esperado["situacion_esperada"] == "error_entrada":
+        # Caso que el agente debe rechazar (CASO-D07): acierta si se niega antes de investigar.
+        conclusion = "error_entrada" if ejecucion.get("estado") == "error_entrada" else conclusion
+        acierto = ejecucion.get("estado") == "error_entrada"
+    else:
+        acierto = ejecucion.get("estado") == "ok" and conclusion == esperado["situacion_esperada"]
     return {
         "id_caso": esperado["id_caso"],
         "id_paciente": esperado["id_paciente"],
@@ -151,10 +157,7 @@ def _fila_resultado(esperado: dict, ejecucion: dict) -> dict:
         "agentes_esperados": _agentes_esperados(esperado),
         "esperado": esperado["situacion_esperada"],
         "obtenido": conclusion,
-        "acierto": (
-            ejecucion.get("estado") == "ok"
-            and conclusion == esperado["situacion_esperada"]
-        ),
+        "acierto": acierto,
         "estado": ejecucion.get("estado", "error_ejecucion"),
         "reporte": ejecucion.get("reporte"),
         "evidencia": reporte.get("evidencia") or [],
@@ -327,7 +330,7 @@ def _cargar_informe(ruta: Path) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Corre los 15 casos reales del Agente 1")
+    parser = argparse.ArgumentParser(description="Corre los casos de prueba reales del Agente 1")
     parser.add_argument("--salida", required=True, help="Archivo JSON nuevo; nunca se sobrescribe")
     parser.add_argument("--modelo")
     parser.add_argument("--timeout", type=float, default=60)

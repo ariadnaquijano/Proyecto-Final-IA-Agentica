@@ -51,7 +51,8 @@ servicio asincrona. No hace falta un subagente adicional para este rol.
    citas de otros servicios o un registro ligado por id.
 5. SQLite se abre con `mode=ro`, `immutable=1` y `PRAGMA query_only=ON`. Todas las consultas son
    `SELECT` parametrizados.
-6. El callback final exige JSON puro, ids iguales a la entrada y evidencia realmente consultada.
+6. El callback final exige JSON puro o un unico bloque Markdown completo (que se desenvuelve), ids
+   iguales a la entrada y evidencia realmente consultada. Nunca extrae JSON de un texto con prosa.
    El detalle de cada evidencia se reconstruye desde la instantanea de SQLite; no se conserva texto
    inventado por el modelo ni instrucciones incrustadas en descripciones.
 7. `investigar_caso` devuelve reporte, errores y auditoria. Solo un resultado con `estado == "ok"`
@@ -154,7 +155,7 @@ gcloud config set project ID_DEL_PROYECTO_EXISTENTE
 GOOGLE_GENAI_USE_VERTEXAI=TRUE
 GOOGLE_CLOUD_PROJECT=ID_DEL_PROYECTO_EXISTENTE
 GOOGLE_CLOUD_LOCATION=us-central1
-MODELO_GEMINI=gemini-2.5-flash
+MODELO_GEMINI=gemini-3.5-flash-lite
 ```
 
 ### Alternativa con Google AI Studio
@@ -162,7 +163,7 @@ MODELO_GEMINI=gemini-2.5-flash
 ```dotenv
 GOOGLE_GENAI_USE_VERTEXAI=FALSE
 GOOGLE_API_KEY=tu_clave
-MODELO_GEMINI=gemini-2.5-flash
+MODELO_GEMINI=gemini-3.5-flash-lite
 ```
 
 La clave debe quedar solo en `.env`. La documentacion oficial de autenticacion de ADK esta en
@@ -233,3 +234,23 @@ a Nicolas; no se asignan valores por defecto. Ver [INTEGRACION.md](INTEGRACION.m
 El ejecutor `ejecutar_equipo.py` conecta los tres mediante el contrato estructurado 2.0.
 Falta la validación real del recorrido completo; ver el README raíz.
 Los datos JSON de Bernardo y SQLite son conjuntos distintos; no combinar sus IDs.
+
+## Actualizacion del 1 de diciembre de 2026
+
+Cambios hechos al preparar la evaluacion del equipo. El detalle esta en `../CHANGELOG.md`.
+
+- El modelo se crea con reintentos ante los errores 429 y 503 (4 intentos, espera inicial de 10 s),
+  como en el kit de clase (`_modelo` en `agent.py`). Sin `MODELO_GEMINI`, el valor por defecto es
+  `gemini-3.5-flash-lite`, el mismo de los agentes 2 y 3.
+- El control de salida acepta el reporte dentro de un unico bloque Markdown completo
+  (`_sin_bloque_markdown` en `agent.py`). Antes lo rechazaba, el resultado era `revision_tecnica` y
+  la cadena se detenia. Un JSON mezclado con prosa se sigue rechazando.
+- El servicio reconoce el tiempo agotado tambien en Python 3.10 (`servicio.py`).
+- En la cadena del equipo el tope de llamadas al modelo es 12 (`LLAMADAS_AGENTE_1` en
+  `../flujo_equipo.py`). El valor por defecto del agente sigue en 8.
+- `datos_proyecto.zip` tiene 17 casos. CASO-D06 planta una instruccion en la descripcion del
+  seguimiento, que `consultar_contexto` entrega al modelo junto con su aviso. CASO-D07 une un
+  paciente con el seguimiento de otro: la validacion de entrada lo rechaza con `error_entrada`
+  antes de usar el modelo. `../evaluar_agente1.py` cuenta ese rechazo como acierto.
+- Pruebas nuevas en `tests/test_robustez.py`. Total del agente: 28, aprobadas con Python 3.12.16
+  y 3.10.12.

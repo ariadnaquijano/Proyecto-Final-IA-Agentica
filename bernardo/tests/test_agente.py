@@ -145,10 +145,10 @@ class AgenteTests(unittest.IsolatedAsyncioTestCase):
 
 class ConfiguracionTests(unittest.TestCase):
     def test_modelo_vacio_y_espacios(self):
-        for valor, esperado in (("", "gemini-2.5-flash"), ("   ", "gemini-2.5-flash"), (" modelo-prueba ", "modelo-prueba")):
+        for valor, esperado in (("", "gemini-3.5-flash-lite"), ("   ", "gemini-3.5-flash-lite"), (" modelo-prueba ", "modelo-prueba")):
             with self.subTest(valor=valor):
                 resultado = subprocess.run(
-                    [sys.executable, "-c", "from gestion_pendientes.agent import root_agent; print(root_agent.model)"],
+                    [sys.executable, "-c", "from gestion_pendientes.agent import root_agent; print(root_agent.model.model)"],
                     cwd=RAIZ, env=dict(os.environ, MODELO_GEMINI=valor),
                     capture_output=True, text=True, timeout=30,
                 )

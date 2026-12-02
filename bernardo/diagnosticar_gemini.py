@@ -53,7 +53,7 @@ async def probar_api(cliente, modelo, *, timeout=30):
 async def diagnosticar(*, modelo=None, timeout=30):
     if not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("--timeout debe ser positivo y finito")
-    elegido = modelo or os.getenv("MODELO_GEMINI", "").strip() or "gemini-2.5-flash"
+    elegido = modelo or os.getenv("MODELO_GEMINI", "").strip() or "gemini-3.5-flash-lite"
     clave = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
     informe = {
         "modelo": elegido, "sdk_google_genai": version("google-genai"),

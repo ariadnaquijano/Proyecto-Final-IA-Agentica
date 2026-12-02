@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 
 from google.adk.agents import Agent
 from google.adk.agents.callback_context import CallbackContext
+from google.adk.models.google_llm import Gemini
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 
@@ -30,6 +32,36 @@ from .validacion import (
     validar_caso,
     validar_y_normalizar_reporte,
 )
+
+
+MODELO_POR_DEFECTO = "gemini-3.5-flash-lite"  # el mismo valor en los tres agentes del equipo
+
+
+def _modelo(modelo=None):
+    """Un nombre se convierte en Gemini con reintentos ante 429 (cuota) y 503 (saturacion),
+    como en el kit de clase. Una instancia BaseLlm (pruebas) se usa tal cual."""
+    if modelo is not None and not isinstance(modelo, str):
+        return modelo
+    nombre = (modelo or "").strip() or os.getenv("MODELO_GEMINI", "").strip() or MODELO_POR_DEFECTO
+    return Gemini(
+        model=nombre,
+        retry_options=types.HttpRetryOptions(
+            attempts=4, initial_delay=10, max_delay=60, http_status_codes=[429, 503]
+        ),
+    )
+
+
+def _sin_bloque_markdown(texto: str) -> str:
+    """Quita el envoltorio de un unico bloque Markdown completo; nunca extrae JSON de prosa."""
+    limpio = texto.strip()
+    if not limpio.startswith("```"):
+        return texto
+    bloque = re.fullmatch(
+        r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", limpio, re.IGNORECASE | re.DOTALL
+    )
+    if bloque is None:
+        raise ValueError("Se esperaba un unico bloque JSON completo, sin texto adicional")
+    return bloque.group(1)
 
 
 def _contenido_json(objeto: dict) -> types.Content:
@@ -104,10 +136,10 @@ def comprobar_reporte(callback_context: CallbackContext, llm_response: LlmRespon
         texto = _texto(contenido)
         if not texto.strip():
             raise ValueError("Respuesta final sin texto JSON")
-        if texto.lstrip().startswith("```"):
-            raise ValueError("La respuesta debe ser JSON puro, sin bloque Markdown")
+        # Gemini a veces envuelve el JSON en un bloque Markdown. El contenido pasa por las
+        # mismas comprobaciones y a Bernardo siempre le llega JSON puro.
         reporte = validar_y_normalizar_reporte(
-            cargar_json(texto),
+            cargar_json(_sin_bloque_markdown(texto)),
             caso,
             dict(callback_context.state.get(CLAVE_CONSULTADOS) or {}),
         )
@@ -124,9 +156,7 @@ def crear_agente(modelo=None) -> Agent:
     """Crea una instancia aislada; permite inyectar un BaseLlm en pruebas."""
     return Agent(
         name="agente_seguimiento",
-        model=modelo if modelo is not None else (
-            os.getenv("MODELO_GEMINI", "").strip() or "gemini-3.8-flash"
-        ),
+        model=_modelo(modelo),
         description=(
             "Investiga registros sinteticos de seguimiento y entrega a Bernardo un reporte "
             "estructurado, trazable y de solo lectura."

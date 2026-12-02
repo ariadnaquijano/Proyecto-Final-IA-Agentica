@@ -16,6 +16,7 @@ import warnings
 from pathlib import Path
 
 from revision import adaptador, db, flujo
+from revision_agent import herramientas
 from tests.apoyo import REVISION_DE_PRUEBA, cargar_registros, caso
 from tests.test_agente_adk import ModeloGuion
 
@@ -77,9 +78,36 @@ class Adaptador(Base):
         self.assertEqual(c["registro_objetivo"], {"tipo": "seguimiento", "id": "SEG-002"})
         self.assertEqual(c["evidencia"], [{"tipo": "cita", "id": "CIT-003"}, {"tipo": "solicitud", "id": "SOL-002"}])
         self.assertIn("SOL-002", c["descripcion_accion"])
-        self.assertEqual(c["referencia_manual"]["seccion"], "Procedimiento 3: P3-A3 (actividad 3)")
+        self.assertEqual(c["referencia_manual"]["seccion"], "P3-A3 (procedimiento 3, actividad 3)")
+        self.assertEqual(c["referencia_manual"]["notas"], [])
         self.assertTrue(c["referencia_manual"]["verificada"])   # P3-A3 está en el catálogo
         self.assertFalse(adaptador.normalizar(propuesta(referencias=["P9-X"]))["referencia_manual"]["verificada"])
+
+    def test_ubica_cada_apartado_y_conserva_las_notas_del_catalogo(self):
+        # Catálogo con apartados de varios procedimientos, como el de Bernardo desde el 2026-12-01.
+        (Path(self.tmp.name) / "manual.json").write_text(json.dumps({"documento": "Manual de prueba", "fragmentos": [
+            {"id": "P3-A3", "procedimiento": 3, "seccion": "4.0", "hoja": 4, "actividad": 3},
+            {"id": "P3-POL9", "procedimiento": 3, "seccion": "3.0", "hoja": 3, "politica": 9,
+             "nota": "Solo dice qué puesto programa el regreso."},
+            {"id": "P4-G73", "procedimiento": 4, "seccion": "7.0", "hoja": 7, "glosario": "7.3"}]}), encoding="utf-8")
+        ref = adaptador.normalizar(propuesta(referencias=["P3-POL9", "P4-G73", "P3-A3"]))["referencia_manual"]
+        self.assertEqual(ref["seccion"], "P3-POL9 (procedimiento 3, política 9, hoja 3); "
+                                         "P4-G73 (procedimiento 4, glosario 7.3, hoja 7); "
+                                         "P3-A3 (procedimiento 3, actividad 3, hoja 4)")
+        self.assertEqual(ref["notas"], ["P3-POL9: Solo dice qué puesto programa el regreso."])
+        self.assertTrue(ref["verificada"])
+        # Una referencia que no es texto no rompe el adaptador: queda sin verificar.
+        self.assertFalse(adaptador.normalizar(propuesta(referencias=[["P3-A3"]]))["referencia_manual"]["verificada"])
+
+    def test_la_persona_ve_el_apartado_citado_y_su_alcance_antes_de_aprobar(self):
+        (Path(self.tmp.name) / "manual.json").write_text(json.dumps({"documento": "Manual de prueba", "fragmentos": [
+            {"id": "P3-A3", "procedimiento": 3, "seccion": "4.0", "hoja": 4, "actividad": 3,
+             "nota": "Comentario de prueba sobre el alcance."}]}), encoding="utf-8")
+        self.assertEqual(self.recibir(sobre())["resultado"], "pendiente_aprobacion")
+        texto, errores = herramientas.solicitud_de_aprobacion(self.conn, "CASO-B01")
+        self.assertEqual(errores, [])
+        self.assertIn("Apartado del manual que cita el agente 2: P3-A3 (procedimiento 3, actividad 3, hoja 4)", texto)
+        self.assertIn("  ! Alcance del apartado citado P3-A3: Comentario de prueba sobre el alcance.", texto)
 
     def test_no_inventa_accion_ni_objetivo_del_contrato_v1(self):
         for campo in ("accion", "registro_objetivo"):

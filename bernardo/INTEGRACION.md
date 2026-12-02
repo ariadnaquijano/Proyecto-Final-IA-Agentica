@@ -81,15 +81,16 @@ Opciones de la función:
 
 | Parámetro | Valor predeterminado | Propósito |
 |---|---|---|
-| `modelo` | `MODELO_GEMINI`, o `gemini-2.5-flash` | Nombre del modelo. También acepta un `BaseLlm` para pruebas. |
+| `modelo` | `MODELO_GEMINI`, o `gemini-3.5-flash-lite` | Nombre del modelo. También acepta un `BaseLlm` para pruebas. |
 | `tiempo_limite` | 60 segundos | Tiempo máximo de ejecución; el cierre de recursos puede añadir hasta cinco segundos. |
 | `max_llm_calls` | 6 | Límite de llamadas para evitar ciclos de herramientas indefinidos. |
 
 Cada petición crea una sesión en memoria independiente y cierra su Runner. No
 reutiliza el historial de otro paciente ni escribe en la base `.adk` existente.
 La función no carga `.env` automáticamente, no modifica credenciales y no reintenta
-peticiones completas. El SDK del proveedor puede aplicar sus propios reintentos
-dentro del tiempo límite. La instancia global `root_agent` sigue disponible para
+peticiones completas. Cada llamada al modelo sí se reintenta ante los errores 429 y 503
+(4 intentos, espera inicial de 10 s), dentro del tiempo límite. El índice vectorial del manual
+se carga antes de empezar a contar ese tiempo. La instancia global `root_agent` sigue disponible para
 `adk run gestion_pendientes`.
 
 ## Resultado y entrega a Nicolás
@@ -103,7 +104,7 @@ dentro del tiempo límite. La instancia global `root_agent` sigue disponible par
 | `estado` | `ok`, `revision_tecnica`, `error_entrada` o `error_ejecucion`. |
 | `propuesta` | Objeto del contrato original de ocho campos, o `null`. |
 | `error` | Código y mensaje de error, o `null`. |
-| `auditoria` | Consultas, referencias recuperadas y resultado del control de salida. |
+| `auditoria` | Consultas (con el modo de búsqueda), referencias recuperadas y resultado del control de salida. También `modelo`, `llamadas_al_modelo`, `tokens_entrada`, `tokens_salida` (`null` si el modelo no informa uso) y `latencia_ms`. |
 
 Interpretación obligatoria del estado:
 
@@ -219,5 +220,12 @@ Las ejecuciones nuevas conservan el código de forma segura.
 valida la salida con `validar_integrada` y entrega `version_contrato: "2.0"`.
 Los esquemas están en `contratos/v2/`. El modo predeterminado conserva v1.
 `../ejecutar_equipo.py` conecta los tres agentes sobre la misma base de trabajo,
-con aprobación humana de Nicolás. Las acciones fuera del corpus actual se escalan.
-Ver el README raíz para ejecución y límites de la verificación local.
+con aprobación humana de Nicolás. Ver el README raíz para ejecución y límites de la verificación local.
+
+En v2, `accion` es `verificar_cita`, `solicitar_informacion` o `canalizar_personal`, y
+`area_destino` es texto solo con `canalizar_personal`. El validador exige que un apartado citado
+respalde la acción (campo `acciones` de `manual.json`). Desde el 1 de diciembre de 2026 el
+catálogo respalda las tres: `verificar_cita` con P3-A3, `solicitar_informacion` con P4-A2 o P5-A3
+y `canalizar_personal` con P3-POL9. Una propuesta que no cita el apartado que respalda su acción
+se rechaza; si ningún apartado recuperado la respalda, el agente debe escalar con
+`revision_humana` (README, sección "Acciones que puede proponer").

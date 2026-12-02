@@ -81,6 +81,8 @@ def registrar_busqueda(tool, args, tool_context, tool_response):
             "pregunta": args.get("pregunta", ""),
             "referencias": [f["id"] for f in tool_response["coincidencias"]],
             "fuente": tool_response.get("fuente", {}),
+            # "hibrida" (términos y embeddings) o "terminos" con el motivo, si falló el índice.
+            "busqueda": tool_response.get("busqueda", {}),
         })
         tool_context.state["temp:consultas"] = consultas
     return None

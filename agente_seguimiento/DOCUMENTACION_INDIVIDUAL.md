@@ -68,7 +68,7 @@ El registro reproducible de comandos y resultados esta en `RESULTADOS_PRUEBAS.md
 
 ## Costo
 
-Modelo configurado: `gemini-2.5-flash`. No hay tokens ni latencia de Gemini medidos. Los modelos
+Modelo configurado: `gemini-3.5-flash-lite` (valor por defecto desde el 1 de diciembre de 2026). No hay tokens ni latencia de Gemini medidos. Los modelos
 simulados no producen metadatos de uso, por lo que sus tokens quedan como `null`; su tiempo local no
 debe usarse como costo. `evaluar_agente1.py` registrara tokens de entrada, salida y latencia por caso
 cuando se ejecute con Gemini.

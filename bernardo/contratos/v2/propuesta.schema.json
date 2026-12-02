@@ -70,11 +70,17 @@
     "accion": {
       "enum": [
         "verificar_cita",
+        "solicitar_informacion",
+        "canalizar_personal",
         null
       ]
     },
     "area_destino": {
-      "type": "null"
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
     },
     "registro_objetivo": {
       "oneOf": [
@@ -165,15 +171,14 @@
       "then": {
         "properties": {
           "accion": {
-            "const": "verificar_cita"
+            "enum": [
+              "verificar_cita",
+              "solicitar_informacion",
+              "canalizar_personal"
+            ]
           },
           "registro_objetivo": {
             "type": "object"
-          },
-          "referencias": {
-            "contains": {
-              "const": "P3-A3"
-            }
           }
         }
       },
@@ -183,6 +188,34 @@
             "type": "null"
           },
           "registro_objetivo": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "accion": {
+            "const": "canalizar_personal"
+          }
+        },
+        "required": [
+          "accion"
+        ]
+      },
+      "then": {
+        "properties": {
+          "area_destino": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "area_destino": {
             "type": "null"
           }
         }

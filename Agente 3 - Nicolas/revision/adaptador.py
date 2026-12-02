@@ -47,21 +47,39 @@ def _manual():
         return None
 
 
+def _ubicacion(fragmento, manual) -> str:
+    """Dónde está el apartado en el manual: procedimiento, política o actividad, y hoja."""
+    partes = []
+    procedimiento = fragmento.get("procedimiento") or manual.get("procedimiento")
+    if procedimiento:
+        partes.append(f"procedimiento {procedimiento}")
+    for campo, nombre in (("politica", "política"), ("actividad", "actividad"), ("glosario", "glosario")):
+        if campo in fragmento:
+            partes.append(f"{nombre} {fragmento[campo]}")
+            break
+    if fragmento.get("hoja"):
+        partes.append(f"hoja {fragmento['hoja']}")
+    return ", ".join(partes)
+
+
 def _referencia_manual(referencias):
     if not isinstance(referencias, list) or not referencias:
         return None
     manual = _manual() or {}
     fragmentos = {f.get("id"): f for f in manual.get("fragmentos", []) if isinstance(f, dict)}
-    partes, todas_del_catalogo = [], True
+    partes, notas, todas_del_catalogo = [], [], True
     for ref in referencias:
-        f = fragmentos.get(ref)
+        f = fragmentos.get(ref) if isinstance(ref, str) else None
         todas_del_catalogo = todas_del_catalogo and f is not None
-        partes.append(f"{ref} (actividad {f['actividad']})" if f and "actividad" in f else str(ref))
-    seccion = ", ".join(partes)
-    if manual.get("procedimiento"):
-        seccion = f"Procedimiento {manual['procedimiento']}: {seccion}"
+        ubicacion = _ubicacion(f, manual) if f else ""
+        partes.append(f"{ref} ({ubicacion})" if ubicacion else str(ref))
+        if f and isinstance(f.get("nota"), str) and f["nota"].strip():
+            notas.append(f"{ref}: {f['nota'].strip()}")
     return {"documento": manual.get("documento") or "Manual de Procedimientos de Consulta Externa (INCMNSZ)",
-            "seccion": seccion, "fragmentos": list(referencias),
+            "seccion": "; ".join(partes), "fragmentos": list(referencias),
+            # Comentarios del catálogo sobre el alcance de cada apartado citado. Salen de manual.json,
+            # no del modelo, y la persona los ve antes de aprobar.
+            "notas": notas,
             # El README del agente 2 indica que manual.json contiene síntesis verificadas del manual
             # de 2023. Una referencia fuera de ese catálogo queda sin verificar.
             "verificada": todas_del_catalogo}
@@ -89,7 +107,7 @@ def normalizar(datos):
         if datos.get("version_contrato") not in (VERSION_CONTRATO, "2.0"):
             raise NoEsPropuesta(
                 f"El sobre del agente 2 trae version_contrato {datos.get('version_contrato')!r}; este agente "
-                f"lee la {VERSION_CONTRATO}. Hay que acordar el cambio antes de procesarlo.")
+                f"lee la {VERSION_CONTRATO} y la 2.0. Hay que acordar el cambio antes de procesarlo.")
         estado = datos.get("estado")
         if estado != "ok":
             error = datos.get("error") or {}

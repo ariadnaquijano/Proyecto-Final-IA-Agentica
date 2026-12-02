@@ -1,9 +1,13 @@
 import asyncio
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import AsyncMock, patch
+
+# El índice vectorial del manual usa vectores deterministas: sin descargar modelos ni usar la API.
+os.environ.setdefault("EMBEDDINGS", "prueba")
 
 import jsonschema
 from google.adk.models.base_llm import BaseLlm
@@ -11,7 +15,8 @@ from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 from pydantic import Field
 
-from flujo_equipo import procesar_caso, RAIZ
+import flujo_equipo
+from flujo_equipo import procesar_caso, resumen_de_etapa, RAIZ
 from revision import db, flujo
 
 
@@ -100,3 +105,80 @@ class FlujoTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(r['etapa'],'ariadna')
             self.assertIsNone(r['bernardo'])
             self.assertEqual(m['modelo_bernardo'].i,0)
+
+    async def test_una_cadena_detenida_queda_en_la_bitacora(self):
+        for cambios, opciones, etapa in (({'id_paciente': 'P-INEXISTENTE'}, {}, 'ariadna'),
+                                         ({}, {'defectuosa': True}, 'bernardo')):
+            with self.subTest(etapa=etapa), tempfile.TemporaryDirectory() as tmp:
+                ruta = Path(tmp)/'trabajo.db'
+                r = await procesar_caso({**CASO, **cambios}, ruta_db=ruta, **modelos(**opciones))
+                self.assertEqual(r['etapa'], etapa)
+                self.assertTrue(r['registrado_en_bitacora'])
+                c = db.conectar(ruta)
+                try:
+                    filas = [dict(f) for f in c.execute("SELECT * FROM bitacora WHERE evento LIKE 'cadena_detenida:%'")]
+                    self.assertFalse(any(t['id_caso'] == CASO['id_caso'] for t in flujo.tareas(c)))
+                finally:
+                    c.close()
+                self.assertEqual([(f['id_caso'], f['evento']) for f in filas], [(CASO['id_caso'], f'cadena_detenida:{etapa}')])
+                self.assertIn(r[etapa]['estado'], filas[0]['detalle'])
+
+    async def test_avisar_recibe_el_trabajo_de_cada_agente(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            vistos = []
+            r = await procesar_caso(CASO, ruta_db=Path(tmp)/'trabajo.db', **modelos(),
+                                    avisar=lambda etapa, parte: vistos.append((etapa, resumen_de_etapa(etapa, parte))))
+        self.assertEqual([etapa for etapa, _ in vistos], ['ariadna', 'bernardo', 'nicolas'])
+        uno, dos, tres = (resumen for _, resumen in vistos)
+        self.assertEqual(uno['herramientas'], ['consultar_contexto', 'consultar_citas', 'consultar_solicitudes'])
+        self.assertEqual((uno['conclusion'], uno['evidencia']), ('reprogramacion', ['CIT-09531', 'SOL-2955']))
+        self.assertEqual((dos['decision'], dos['accion'], dos['referencias']), ('proponer_tarea', 'verificar_cita', ['P3-A3']))
+        self.assertEqual(dos['consultas_al_manual'][0]['apartados'][0], 'P3-A3')
+        self.assertIn(dos['consultas_al_manual'][0]['busqueda'], ('hibrida', 'terminos'))
+        self.assertEqual((tres['estado'], tres['veredicto']), ('pendiente_aprobacion', 'coherente'))
+        self.assertIn('registrar_revision', tres['herramientas'])
+        self.assertEqual(r['estado'], 'pendiente_aprobacion')
+
+    async def test_un_aviso_que_falla_no_detiene_la_cadena(self):
+        def avisar(etapa, parte):
+            raise BrokenPipeError('la terminal se cerró')
+        with tempfile.TemporaryDirectory() as tmp:
+            r = await procesar_caso(CASO, ruta_db=Path(tmp)/'trabajo.db', avisar=avisar, **modelos())
+        self.assertEqual(r['estado'], 'pendiente_aprobacion')
+
+    async def test_sin_modelo_los_tres_agentes_usan_el_mismo(self):
+        bien = {'estado': 'ok', 'reporte': {}, 'propuesta': {}}
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.dict(os.environ, {'MODELO_GEMINI': ' modelo-del-equipo '}), \
+                patch.object(flujo_equipo, 'investigar_caso', AsyncMock(return_value=bien)) as uno, \
+                patch.object(flujo_equipo, 'procesar_reporte', AsyncMock(return_value=bien)) as dos, \
+                patch.object(flujo_equipo, 'revisar_propuesta', AsyncMock(return_value={'estado': 'revision_humana'})) as tres:
+            await procesar_caso(CASO, ruta_db=Path(tmp)/'trabajo.db')
+            await procesar_caso(CASO, ruta_db=Path(tmp)/'trabajo.db', modelo_bernardo='otro')
+        self.assertEqual([m.await_args_list[0].kwargs['modelo'] for m in (uno, dos, tres)], ['modelo-del-equipo'] * 3)
+        self.assertEqual([m.await_args_list[1].kwargs['modelo'] for m in (uno, dos, tres)],
+                         ['modelo-del-equipo', 'otro', 'modelo-del-equipo'])
+        self.assertEqual(uno.await_args.kwargs['max_llm_calls'], 12)
+        with patch.dict(os.environ, {'MODELO_GEMINI': ''}):
+            self.assertEqual(flujo_equipo.modelo_comun(), 'gemini-3.5-flash-lite')
+
+    async def test_la_consola_muestra_que_hizo_cada_agente(self):
+        import contextlib, io
+        import ejecutar_equipo
+        salida = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(salida):
+            await procesar_caso(CASO, ruta_db=Path(tmp)/'trabajo.db', avisar=ejecutar_equipo.mostrar,
+                                decidir=lambda info: {'aprobar': True, 'persona': 'Revisora de prueba', 'comentario': ''},
+                                **modelos())
+            await procesar_caso({**CASO, 'id_paciente': 'P-INEXISTENTE'}, ruta_db=Path(tmp)/'trabajo.db',
+                                avisar=ejecutar_equipo.mostrar, **modelos())
+        texto = salida.getvalue()
+        for esperado in ('== Agente 1. Revisión de seguimiento: ok ==', 'herramientas: consultar_contexto, consultar_citas, consultar_solicitudes',
+                         'conclusión: reprogramacion; evidencia: CIT-09531, SOL-2955',
+                         '== Agente 2. Gestión de pendientes: ok ==', '-> P3-A3',
+                         'decisión: proponer_tarea; acción: verificar_cita sobre solicitud SOL-2955',
+                         '== Agente 3. Revisión y automatización: aprobada ==', 'veredicto: coherente',
+                         'aprobada por Revisora de prueba', 'tokens: sin dato',
+                         '== Agente 1. Revisión de seguimiento: error_entrada ==', 'error: caso_invalido'):
+            self.assertIn(esperado, texto)
+

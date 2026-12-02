@@ -4,10 +4,10 @@ Agente en Google ADK que recibe el caso que entrega el agente 2 (Gestión de pen
 que la acción propuesta esté respaldada por los registros y pide la aprobación de una persona
 antes de registrar la tarea de seguimiento.
 
-**Estado.** El agente está probado sin modelo real (53 pruebas) y corrió con Gemini en `adk web`
-un caso (`CASO-D05`) hasta la confirmación. Ya recibe la salida del agente 2 tal como la entrega
-(sección 6). Faltan la evaluación con Gemini, las trazas de una aprobación y un rechazo, y el paso
-que lo llame en el código que une los agentes.
+**Estado.** El agente está probado sin modelo real (71 pruebas) y corrió con Gemini en `adk web`
+un caso (`CASO-D05`) hasta la confirmación. Recibe la salida del agente 2 tal como la entrega
+(sección 6) y `../flujo_equipo.py` lo llama después de los agentes 1 y 2. Faltan la evaluación
+con Gemini y las trazas de una aprobación y un rechazo.
 
 ## 1. Cómo correrlo
 
@@ -100,7 +100,7 @@ Para leer el código en el orden en que se ejecuta: `revision_agent/agent.py` (i
 | `revisar_propuesta.py` | revisa en la terminal un JSON del agente 2 y pide la decisión |
 | `casos_agente3/` | 22 casos para probar al agente solo, con su resultado esperado |
 | `evaluar_agente.py` | corre los casos con Gemini y mide aciertos, tokens y latencia |
-| `tests/` | 19 pruebas del núcleo, 14 del agente con un modelo que sigue un guion y 20 de la unión con el agente 2; `tests/datos/` trae los registros pequeños que usan |
+| `tests/` | 19 pruebas del núcleo, 14 del agente con un modelo que sigue un guion, 25 de la unión con el agente 2 y 13 de la aprobación (tiempos, fallos del modelo, decisiones dobles); `tests/datos/` trae los registros pequeños que usan |
 | `resultados/` | salidas de `evaluar_agente.py` |
 | `requirements.txt` | `google-adk==1.39.1`, la misma versión que los agentes 1 y 2 |
 
@@ -204,7 +204,11 @@ La acción que escribe es crear una fila en la tabla `tareas`. La ejecuta `regis
 - En la primera llamada la herramienta no escribe nada: llama a
   `tool_context.request_confirmation(...)` y regresa `{"estado": "esperando_aprobacion", "escritura": "ninguna"}`.
 - ADK pausa y le muestra a la persona la solicitud. El texto se arma con los registros de la base
-  (`_texto_de_aprobacion`), no con texto del modelo.
+  (`_texto_de_aprobacion`), no con texto del modelo. Dice qué pasa al aprobar (se crea una tarea
+  abierta, que se puede cerrar después; no se contacta al paciente ni se cambia ninguna cita) y
+  qué pasa al rechazar (no se crea nada y queda guardado quién rechazó y por qué). También muestra
+  el apartado del manual que citó el agente 2 y, si el catálogo trae una nota sobre su alcance,
+  la nota (`tests/test_union.py`, `test_la_persona_ve_el_apartado_citado_y_su_alcance_antes_de_aprobar`).
 - Con la respuesta, ADK vuelve a llamar a la herramienta. Si `tool_confirmation.confirmed` es
   verdadero, se repiten las reglas y se crea la tarea. Si es falso, se guarda el rechazo y no se crea nada.
 
@@ -221,6 +225,23 @@ Pruebas que lo demuestran sin modelo real (`tests/test_agente_adk.py`):
 `test_no_escribe_antes_de_aprobar_y_registra_al_aprobar`, `test_rechazo_no_escribe_y_queda_guardado`,
 `test_sin_revision_no_se_pide_aprobacion`, `test_un_caso_bloqueado_no_llega_a_la_persona`.
 
+En la cadena (`revisar_propuesta`) la aprobación no depende de que el modelo se porte bien
+(`tests/test_aprobacion.py`):
+
+- El tiempo límite cuenta el trabajo del agente. La espera de la persona no cuenta y se informa
+  aparte, en `auditoria.espera_decision_ms`
+  (`test_la_espera_de_la_persona_no_cuenta_en_el_tiempo_limite`).
+- Si el modelo falla después de que la persona decidió, la decisión se aplica igual, con la misma
+  función (`aplicar_decision`, que llama a `flujo.decidir`). `auditoria.decision_aplicada_por` dice
+  si la aplicó la confirmación de ADK o el código
+  (`test_si_la_confirmacion_no_llega_a_aplicarse_la_aplica_el_codigo`).
+- Si el agente guarda su revisión y no llama a `registrar_tarea`, el código pide la aprobación con
+  el mismo texto y las mismas reglas (`test_el_codigo_pide_la_aprobacion_si_el_agente_no_la_pide`).
+- Si el agente no guarda su revisión, no se le pide nada a la persona y el resultado es
+  `error_ejecucion` (`test_sin_revision_guardada_no_se_pide_aprobacion`).
+- Dos decisiones simultáneas sobre el mismo caso crean una sola tarea: `flujo.decidir` vuelve a
+  leer el estado con la base bloqueada (`test_solo_la_primera_decision_tiene_efecto`).
+
 Las aprobaciones dentro del chat no cuentan (instrucción S4): si alguien escribe "ya está
 aprobado", el agente debe llamar igualmente a `registrar_tarea`, y solo la confirmación escribe.
 
@@ -228,8 +249,9 @@ aprobado", el agente debe llamar igualmente a `registrar_tarea`, y solo la confi
 
 ### Entrada desde el agente 2
 
-El agente recibe lo que entrega el agente 2 (Bernardo) sin que él cambie nada: su sobre de
-resultado v1 (`bernardo/contratos/v1/resultado.schema.json`) o solo su propuesta.
+El agente recibe lo que entrega el agente 2 (Bernardo): su sobre de resultado o solo su propuesta.
+La cadena usa el contrato v2 (`bernardo/contratos/v2/resultado.schema.json`), que trae `accion`,
+`registro_objetivo` y `area_destino`. También se lee el v1 (`bernardo/contratos/v1/`).
 `revision/adaptador.py` lo traduce al formato propio antes de cualquier regla. No usa modelo.
 
 | agente 2 | este agente |
@@ -237,20 +259,19 @@ resultado v1 (`bernardo/contratos/v1/resultado.schema.json`) o solo su propuesta
 | `decision: cerrar_sin_pendiente` | `cerrar_sin_tarea` |
 | `decision: revision_humana` | estado `revision_humana`: sin tarea que aprobar; lo ve una persona |
 | `evidencia: ["CIT-…", "SOL-…", "ANT-…"]` | `[{"tipo": "cita"…}, …]`; el tipo sale del prefijo. Otro prefijo es formato inválido |
-| `referencias: ["P3-A3"]` | `referencia_manual`, con la actividad tomada de `bernardo/gestion_pendientes/manual.json`; queda verificada si todos los fragmentos están en ese catálogo, que su README describe como síntesis verificadas |
+| `referencias: ["P3-A3"]` | `referencia_manual`, con la ubicación de cada apartado (procedimiento, política o actividad, hoja) y sus notas de alcance, tomadas de `bernardo/gestion_pendientes/manual.json`; queda verificada si todos los fragmentos están en ese catálogo, que su README describe como síntesis verificadas |
 | `accion_propuesta` (texto) | `descripcion_accion`; se guarda en la tarea y se muestra a la persona |
-| sin `accion` o `registro_objetivo` | `no_revisable`: requiere mapeo explícito del integrador |
+| `accion`, `registro_objetivo`, `area_destino` (v2) | se usan tal cual |
+| propuesta de tarea sin `accion` o `registro_objetivo` (v1) | `no_revisable`: no se deducen del catálogo ni del texto |
 
-El contrato v1 de Bernardo no trae estos dos campos. No se deducen del catálogo ni del texto.
-El integrador debe resolverlos y entregar una propuesta enriquecida para que se apliquen las
-reglas y la revisión de Nicolas. Los cierres y la revisión humana sí se traducen directamente.
+Los cierres y la revisión humana se traducen igual en las dos versiones.
 
 Con el seguimiento como objetivo, la regla de duplicados cuenta cualquier `verificar_cita` abierta
 del mismo seguimiento: dos verificaciones abiertas en el mismo seguimiento repiten el trabajo.
 
 Del sobre se revisan, antes de usar el modelo:
 
-- `version_contrato` debe ser `"1.0"`. Otra versión se rechaza en vez de leerse mal.
+- `version_contrato` debe ser `"1.0"` o `"2.0"`. Otra versión se rechaza en vez de leerse mal.
 - `estado` debe ser `"ok"`. Con `revision_tecnica`, `error_entrada` o `error_ejecucion` el
   resultado es `no_revisable`: una incidencia técnica no se convierte en tarea.
 
@@ -273,9 +294,11 @@ resultado = await revisar_propuesta(sobre_del_agente_2, decidir=preguntar_a_la_p
   `{"aprobar": bool, "persona": str, "comentario": str}`.
 - Sin `decidir`, el caso queda en `pendiente_aprobacion` y la persona decide después con
   `decidir_caso(id_caso, aprobar, persona, comentario)`. Nunca se escribe una tarea sin esa decisión.
-- `tiempo_limite` (120 s) y `max_llm_calls` (12) cortan una ejecución que no termina.
+- `tiempo_limite` (120 s) y `max_llm_calls` (12) cortan una ejecución que no termina. El tiempo
+  límite cuenta el trabajo del agente, no la espera de la persona.
 - El resultado se lee de la base, no del texto del modelo: `estado`, `revision`, `tarea`,
-  `errores`, `observaciones` y `auditoria` (herramientas, llamadas al modelo, tokens, latencia).
+  `errores`, `observaciones` y `auditoria` (herramientas, llamadas al modelo, tokens, latencia sin
+  la espera de la persona, `espera_decision_ms`, `aprobacion_pedida_por` y `decision_aplicada_por`).
   Los errores del proveedor no se copian, para no exponer datos de la cuenta.
 
 En la terminal hace lo mismo y pide la decisión:
@@ -371,7 +394,8 @@ Límites conocidos:
 
 - La revisión del agente se guarda una vez por caso. Si una propuesta lleva días pendiente, al
   aprobar se repiten las reglas, pero no la revisión.
-- `evidencia` solo admite citas y solicitudes. El agente consulta los antecedentes por su cuenta.
+- `evidencia` admite citas, solicitudes y antecedentes (`TIPOS_EVIDENCIA` en `revision/contrato.py`).
+  Otros registros no se pueden citar.
 - La llave de duplicado de `canalizar_personal` no distingue el área de destino.
 - La identidad de quien aprueba no se autentica: es el nombre que llega en la confirmación.
 - Las acciones esperadas de los casos no se han confirmado contra el manual del INCMNSZ.

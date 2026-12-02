@@ -15,7 +15,10 @@ class ManualTests(unittest.TestCase):
         resultado = buscar_procedimiento("¿Qué ocurre con la solicitud cuando no hay disponibilidad?")
         self.assertEqual(resultado["coincidencias"][0]["id"], "P3-A3")
         self.assertEqual(len(resultado["coincidencias"]), 2)
-        self.assertEqual(resultado["fuente"]["procedimiento"], 3)
+        # Cada apartado dice dónde está en el manual; "fuente" identifica el documento.
+        self.assertEqual([resultado["coincidencias"][0][k] for k in ("procedimiento", "seccion", "hoja")], [3, "4.0", 4])
+        self.assertIn("Consulta Externa", resultado["fuente"]["documento"])
+        self.assertIn("3", resultado["fuente"]["procedimientos"])
 
     def test_acentos_y_mayusculas(self):
         self.assertEqual(buscar_procedimiento("REPROGRAMACIÓN"), buscar_procedimiento("reprogramacion"))

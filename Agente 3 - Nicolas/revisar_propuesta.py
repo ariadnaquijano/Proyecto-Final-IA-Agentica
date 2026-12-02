@@ -34,7 +34,7 @@ def main():
     ap.add_argument("archivo", help="JSON del agente 2, o - para leer de la entrada estándar")
     ap.add_argument("--sin-decidir", action="store_true", help="no pide la decisión; queda pendiente")
     ap.add_argument("--modelo", help="nombre del modelo de Gemini; por defecto AGENT_MODEL")
-    ap.add_argument("--timeout", type=float, default=300, help="segundos para toda la revisión")
+    ap.add_argument("--timeout", type=float, default=300, help="segundos de trabajo del agente; la espera de la decisión no cuenta")
     args = ap.parse_args()
 
     load_dotenv(RAIZ / "revision_agent" / ".env")

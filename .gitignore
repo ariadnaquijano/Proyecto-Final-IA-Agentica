@@ -157,9 +157,9 @@ tmp/
 .adk/
 agente_seguimiento/.env
 agente_seguimiento/resultados/*.json
-agente_seguimiento/trazas/
 bernardo/prueba_*.json
 bernardo/diagnostico_*.json
+bernardo/chroma_db/
 env/
 venv/
 ENV/
@@ -229,5 +229,14 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Base y trazas locales del flujo integrado
+# Base de trabajo e informes locales del flujo integrado. Las trazas que se entregan van en /trazas/.
 /resultados_equipo/
+
+# Datos generados: viven en datos_proyecto.zip. Los programas y las reglas sí se suben.
+/datos_proyecto/base/
+/datos_proyecto/csv/
+/datos_proyecto/evaluacion/
+/datos_proyecto/mapa_synthea.csv
+/datos_synthea/pacientes_synthea/
+/datos_synthea/salida/
+/datos_synthea/*.jar

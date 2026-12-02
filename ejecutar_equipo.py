@@ -23,14 +23,46 @@ def preguntar(info):
     return {"aprobar": respuesta == "s", "persona": persona, "comentario": comentario}
 
 
+def mostrar(etapa, r):
+    """Al terminar cada agente, dice qué hizo: herramientas, resultado, tokens y tiempo."""
+    from flujo_equipo import resumen_de_etapa
+    s = resumen_de_etapa(etapa, r)
+    lineas = [f"\n== Agente {s['agente']}: {s['estado']} =="]
+    if s.get("error"):
+        lineas.append(f"   error: {s['error'].get('codigo')}. {s['error'].get('mensaje', '')}")
+    if etapa == "ariadna":
+        lineas += [f"   herramientas: {', '.join(s['herramientas']) or 'ninguna'}",
+                   f"   conclusión: {s['conclusion']}; evidencia: {', '.join(s['evidencia']) or 'ninguna'}"]
+        if s["datos_faltantes"]:
+            lineas.append(f"   datos faltantes: {'; '.join(s['datos_faltantes'])}")
+    elif etapa == "bernardo":
+        for c in s["consultas_al_manual"]:
+            lineas.append(f"   manual ({c['busqueda'] or 'sin dato'}): «{c['pregunta']}» -> {', '.join(c['apartados']) or 'nada'}")
+        lineas.append(f"   decisión: {s['decision']}" + (f"; acción: {s['accion']} sobre "
+                      f"{s['registro_objetivo']['tipo']} {s['registro_objetivo']['id']}" if s.get("registro_objetivo") else ""))
+        if s.get("motivo"):
+            lineas.append(f"   motivo: {s['motivo']}")
+    else:
+        lineas.append(f"   herramientas: {', '.join(s['herramientas']) or 'ninguna'}")
+        if s.get("veredicto"):
+            lineas.append(f"   veredicto: {s['veredicto']}. {' '.join(s['razones'])}")
+        lineas += [f"   aviso: {t}" for t in s["advertencias"] + s["observaciones"] + s["errores"]]
+        if s.get("tarea"):
+            lineas.append(f"   tarea registrada: T-{s['tarea']['id_tarea']:04d}, aprobada por {s['tarea']['aprobada_por']}")
+    tokens = "sin dato" if s["tokens_entrada"] is None else f"{s['tokens_entrada']} de entrada, {s['tokens_salida']} de salida"
+    lineas.append(f"   modelo: {s['modelo']}; tokens: {tokens}; tiempo: {(s['latencia_ms'] or 0) / 1000:.1f} s")
+    print("\n".join(lineas), file=sys.stderr, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("caso", type=Path, help="JSON con id_caso, id_paciente e id_seguimiento")
-    parser.add_argument("--modelo", default="gemini-3.5-flash-lite")
+    parser.add_argument("--modelo", help="Modelo de los tres agentes; por defecto MODELO_GEMINI o gemini-3.5-flash-lite")
     parser.add_argument("--db", type=Path, help="Base de trabajo persistente, copiada del dataset si no existe")
-    parser.add_argument("--timeout", type=float, default=180, help="Límite por agente, incluida la aprobación")
+    parser.add_argument("--timeout", type=float, default=180, help="Segundos de trabajo por agente; la espera de la aprobación no cuenta")
     parser.add_argument("--sin-decidir", action="store_true", help="Deja la propuesta pendiente de aprobación")
     parser.add_argument("--salida", type=Path, required=True, help="Informe JSON nuevo con las tres etapas")
+    parser.add_argument("--callado", action="store_true", help="No muestra el avance de cada agente")
     args = parser.parse_args()
     if args.salida.exists():
         parser.error("El informe ya existe; elige otro nombre")
@@ -44,7 +76,8 @@ def main():
         resultado = asyncio.run(procesar_caso(
             caso, modelo_ariadna=args.modelo, modelo_bernardo=args.modelo, modelo_nicolas=args.modelo,
             ruta_db=args.db, tiempo_limite=args.timeout,
-            decidir=None if args.sin_decidir else preguntar))
+            decidir=None if args.sin_decidir else preguntar,
+            avisar=None if args.callado else mostrar))
         args.salida.parent.mkdir(parents=True, exist_ok=True)
         with args.salida.open("x", encoding="utf-8") as archivo:
             json.dump(resultado, archivo, ensure_ascii=False, indent=2)

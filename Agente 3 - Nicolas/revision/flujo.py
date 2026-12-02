@@ -150,18 +150,22 @@ def decidir(conn, id_caso, aprobar: bool, persona: str, comentario: str = "") ->
         return {"resultado": "falta_dato", "id_caso": id_caso,
                 "errores": ["aprobar debe ser un booleano explícito."]}
     persona, comentario = (persona or "").strip(), (comentario or "").strip()
-    fila = _caso(conn, id_caso)
-    if fila is None:
-        return {"resultado": "no_existe", "id_caso": id_caso}
 
-    # Decidir dos veces el mismo caso no repite el efecto.
-    if fila["estado"] == "aprobada":
-        return {"resultado": "ya_aprobada", "id_caso": id_caso, "tarea": _tarea_de(conn, id_caso)}
-    if fila["estado"] == "rechazada":
-        return {"resultado": "ya_rechazada", "id_caso": id_caso, "decidido_por": fila["decidido_por"]}
-    if fila["estado"] != "pendiente_aprobacion":
-        return {"resultado": "no_admite_decision", "id_caso": id_caso, "estado": fila["estado"]}
+    def si_no_esta_pendiente(fila):
+        # Decidir dos veces el mismo caso no repite el efecto.
+        if fila is None:
+            return {"resultado": "no_existe", "id_caso": id_caso}
+        if fila["estado"] == "aprobada":
+            return {"resultado": "ya_aprobada", "id_caso": id_caso, "tarea": _tarea_de(conn, id_caso)}
+        if fila["estado"] == "rechazada":
+            return {"resultado": "ya_rechazada", "id_caso": id_caso, "decidido_por": fila["decidido_por"]}
+        if fila["estado"] != "pendiente_aprobacion":
+            return {"resultado": "no_admite_decision", "id_caso": id_caso, "estado": fila["estado"]}
+        return None
 
+    respuesta = si_no_esta_pendiente(_caso(conn, id_caso))
+    if respuesta:
+        return respuesta
     if not persona:
         return {"resultado": "falta_dato", "id_caso": id_caso,
                 "errores": ["Se necesita el nombre de quien decide."]}
@@ -169,9 +173,16 @@ def decidir(conn, id_caso, aprobar: bool, persona: str, comentario: str = "") ->
         return {"resultado": "falta_dato", "id_caso": id_caso,
                 "errores": ["Un rechazo necesita el motivo."]}
 
-    caso = json.loads(fila["contenido_json"])
     conn.execute("BEGIN IMMEDIATE")
     try:
+        # Con la base ya bloqueada se vuelve a leer el estado: otra sesión (adk web, la terminal)
+        # pudo decidir el mismo caso mientras esta llegaba. Solo una decisión tiene efecto.
+        fila = _caso(conn, id_caso)
+        respuesta = si_no_esta_pendiente(fila)
+        if respuesta:
+            conn.execute("ROLLBACK")
+            return respuesta
+        caso = json.loads(fila["contenido_json"])
         if not aprobar:
             conn.execute("UPDATE casos SET estado = 'rechazada', decidido_por = ?, decidido_en = ?, "
                          "comentario = ? WHERE id_caso = ?", (persona, db.ahora(), comentario, id_caso))
@@ -235,6 +246,8 @@ def detalle(conn, id_caso) -> dict | None:
     ref = caso.get("referencia_manual")
     if ref and not ref["verificada"]:
         avisos.append("La referencia al manual está PENDIENTE DE VERIFICAR.")
+    for nota in (ref or {}).get("notas") or []:
+        avisos.append(f"Alcance del apartado citado {nota}")
 
     return {
         "caso": caso,

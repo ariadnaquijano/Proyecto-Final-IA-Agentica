@@ -38,6 +38,13 @@ atenciones. No se añadieron nuevas reglas normativas porque no fue posible veri
 nuevos apartados del PDF en este entorno. Si se amplían las acciones admitidas,
 deben añadirse fragmentos con fuente comprobada y nuevos criterios de aceptación.
 
+Actualización del 1 de diciembre de 2026: el catálogo tiene diez apartados de los
+procedimientos 3, 4 y 5, comparados con el PDF (sección "Catálogo del manual" del README
+del agente). Los resultados reales de esta carpeta se obtuvieron con el catálogo de tres
+apartados. Con el catálogo nuevo, las consultas de prueba de los 15 casos recuperan las
+mismas referencias (`evaluar_agente.py --modo contratos`: 15 de 15). La corrida real no
+se ha repetido.
+
 ## Dos modos distintos
 
 ```bash

@@ -239,6 +239,9 @@
               },
               "fuente": {
                 "type": "object"
+              },
+              "busqueda": {
+                "type": "object"
               }
             },
             "additionalProperties": false
@@ -267,6 +270,32 @@
             "json",
             "bloque_json"
           ]
+        },
+        "modelo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "llamadas_al_modelo": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_entrada": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tokens_salida": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "latencia_ms": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": false

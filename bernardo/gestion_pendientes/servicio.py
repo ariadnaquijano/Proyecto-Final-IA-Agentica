@@ -4,6 +4,7 @@ import asyncio
 from copy import deepcopy
 import json
 import math
+import time
 from uuid import uuid4
 
 from google.adk.agents.invocation_context import LlmCallsLimitExceededError
@@ -12,8 +13,9 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-from .agent import crear_agente
+from .agent import crear_agente, nombre_del_modelo
 from .errores import describir_error
+from .manual import preparar_indice
 from .validacion import cargar_json, validar, validar_reporte, validar_integrada
 
 VERSION_CONTRATO = "1.0"
@@ -49,6 +51,10 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
 
     runner = None
     traza = {}
+    # El índice vectorial se carga una vez por proceso y fuera del tiempo límite del caso.
+    preparar_indice()
+    inicio = time.perf_counter()
+    uso = {"llamadas": 0, "entrada": 0, "salida": 0}
 
     def capturar(contexto):
         # ADK elimina las claves temp: de los eventos públicos. Se copian dentro
@@ -64,6 +70,13 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
         controlar_herramienta = agente.after_tool_callback
 
         def observar_modelo(callback_context, llm_response):
+            # Se cuenta la respuesta original: el control de salida puede sustituirla.
+            consumo = getattr(llm_response, "usage_metadata", None)
+            if consumo is not None and not llm_response.partial:
+                uso["llamadas"] += 1
+                uso["entrada"] += consumo.prompt_token_count or 0
+                uso["salida"] += ((consumo.candidates_token_count or 0)
+                                  + (getattr(consumo, "thoughts_token_count", 0) or 0))
             respuesta = controlar_modelo(callback_context, llm_response)
             capturar(callback_context)
             return respuesta
@@ -104,7 +117,7 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
                 "codigo": "salida_rechazada",
                 "mensaje": traza.get("temp:motivo_control", "Respuesta inválida del modelo"),
             }
-    except TimeoutError:
+    except (TimeoutError, asyncio.TimeoutError):  # distintos hasta Python 3.10
         resultado["error"] = {"codigo": "tiempo_agotado", "mensaje": "El modelo superó el tiempo límite"}
     except LlmCallsLimitExceededError:
         resultado["error"] = {"codigo": "limite_llamadas", "mensaje": "Se agotó el límite de llamadas al modelo"}
@@ -124,6 +137,12 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
         "consultas": traza.get("temp:consultas", []),
         "referencias_recuperadas": traza.get("temp:referencias", []),
         "validacion_salida": traza.get("temp:validacion_salida", "pendiente"),
+        # Medición para el costo por agente. Sin datos de uso (modelos simulados) los tokens son null.
+        "modelo": nombre_del_modelo(modelo),
+        "llamadas_al_modelo": uso["llamadas"],
+        "tokens_entrada": uso["entrada"] if uso["llamadas"] else None,
+        "tokens_salida": uso["salida"] if uso["llamadas"] else None,
+        "latencia_ms": round((time.perf_counter() - inicio) * 1000),
     }
     if traza.get("temp:formato_respuesta") is not None:
         resultado["auditoria"]["formato_respuesta"] = traza["temp:formato_respuesta"]

@@ -15,6 +15,7 @@ from google.genai import types
 from pydantic import Field
 
 from gestion_pendientes.evaluacion import cargar_casos, comprobar_criterios, huella_reporte, recuperar_aciertos, version_agente
+from gestion_pendientes.agent import nombre_del_modelo
 from gestion_pendientes.servicio import procesar_reporte
 
 
@@ -47,7 +48,7 @@ async def evaluar(casos, *, modo="contratos", modelo=None, tiempo_limite=60, ant
         raise ValueError("La pausa debe ser un número finito mayor o igual a cero")
     if modo != "real" and (anterior is not None or pausa):
         raise ValueError("La reanudación y las pausas solo se usan en modo real")
-    nombre_modelo = (modelo if isinstance(modelo, str) else getattr(modelo, "model", None)) or os.getenv("MODELO_GEMINI", "").strip() or "gemini-2.5-flash"
+    nombre_modelo = nombre_del_modelo(modelo or None)
     if modo == "contratos":
         nombre_modelo = "simulacion_contrato"
     version = version_agente()

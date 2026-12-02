@@ -110,3 +110,12 @@ casos ni prueba la frontera Bernardo -> Nicolas.
   completa; tampoco se ha calculado un costo verificable.
 - Faltan las dos corridas de los 15 casos y las trazas de ADK Web.
 - Falta resolver el contrato Bernardo -> Nicolas y el conflicto de version de ADK.
+
+## Actualizacion del 1 de diciembre de 2026
+
+- El conflicto de version quedo resuelto: los tres agentes fijan `google-adk==1.39.1` en su
+  `requirements.txt`, y las pruebas del agente 3 que usan ADK ya corren en el mismo entorno.
+- El contrato Bernardo -> Nicolas es el v2 (`bernardo/contratos/v2/`), que usa `flujo_equipo.py`.
+- Pruebas del Agente 1: 28 ejecutadas, 28 aprobadas, con Python 3.12.16 y con Python 3.10.12.
+  Siguen sin usar Gemini.
+- Siguen pendientes las corridas de los casos con Gemini y las trazas de ADK Web.

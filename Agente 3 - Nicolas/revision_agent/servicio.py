@@ -11,6 +11,10 @@ El código que une los agentes llama a `revisar_propuesta` con lo que regresó e
   Si no se pasa, la revisión se detiene en "pendiente_aprobacion" y la persona decide después
   con `decidir_caso`. En ningún caso se escribe una tarea sin esa decisión.
 
+El tiempo límite cuenta el trabajo del agente, no la espera de la persona. Una vez que la persona
+decide, su decisión se aplica aunque el modelo falle después: lo normal es que la aplique la
+confirmación de ADK y, si esa vuelta no termina, la aplica el código con la misma función.
+
 El resultado sale de la base, no del texto del modelo: estado del caso, revisión del agente,
 tarea creada (si hubo), errores y auditoría (herramientas, tokens, latencia).
 """
@@ -28,7 +32,8 @@ from google.genai import types
 from revision import adaptador, db, flujo
 
 from .agent import AGENT_MODEL, crear_agente
-from .herramientas import LLAVE_CASO_PROPUESTO, LLAVE_RUTA_DB, ruta_base
+from .herramientas import (LLAVE_CASO_PROPUESTO, LLAVE_RUTA_DB, aplicar_decision, ruta_base,
+                           solicitud_de_aprobacion)
 
 VERSION = "1.0"
 CONFIRMACION = "adk_request_confirmation"
@@ -37,17 +42,25 @@ USUARIO = "cadena"
 MENSAJE = "Revisa el caso que dejó el agente anterior."
 
 
+class DecisionInvalida(ValueError):
+    """`decidir` no regresó una decisión utilizable. No se escribe nada."""
+
+
 def _resultado(id_caso, estado, inicio, **extra) -> dict:
     base = {"version_contrato": VERSION, "id_ejecucion": str(uuid.uuid4()), "id_caso": id_caso,
             "estado": estado, "revision": None, "tarea": None, "errores": [], "observaciones": [],
             "respuesta_agente": "",
             "auditoria": {"modelo": None, "herramientas": [], "llamadas_al_modelo": 0,
                           "tokens_entrada": 0, "tokens_salida": 0,
-                          "latencia_ms": round((time.perf_counter() - inicio) * 1000)}}
+                          "espera_decision_ms": 0, "aprobacion_pedida_por": None,
+                          "decision_aplicada_por": None, "latencia_ms": 0}}
     auditoria = extra.pop("auditoria", None)
     base.update(extra)
     if auditoria:
         base["auditoria"].update(auditoria)
+    # La latencia mide al agente. El tiempo que tardó la persona en decidir va aparte.
+    total = round((time.perf_counter() - inicio) * 1000)
+    base["auditoria"]["latencia_ms"] = max(0, total - base["auditoria"]["espera_decision_ms"])
     return base
 
 
@@ -60,7 +73,8 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
         decidir: cómo decide la persona (ver arriba). Sin ella, se queda en pendiente_aprobacion.
         modelo: nombre de Gemini o un modelo simulado (pruebas). Por defecto AGENT_MODEL.
         ruta_db: base de trabajo; por defecto la de REVISION_DB o base_trabajo.db.
-        tiempo_limite: segundos para toda la revisión, incluida la espera de `decidir`.
+        tiempo_limite: segundos para el trabajo del agente (modelo y herramientas). La espera de
+            `decidir` no cuenta: la persona puede tardar lo que necesite.
         max_llm_calls: tope de llamadas al modelo, para cortar ciclos.
 
     Returns:
@@ -86,59 +100,124 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
     runner = InMemoryRunner(agent=crear_agente(modelo), app_name=APP)
     auditoria = {"modelo": modelo if isinstance(modelo, str) else (AGENT_MODEL if modelo is None
                                                                     else type(modelo).__name__),
-                 "herramientas": [], "llamadas_al_modelo": 0, "tokens_entrada": 0, "tokens_salida": 0}
-    respuestas_recibir, texto_final = [], []
+                 "herramientas": [], "llamadas_al_modelo": 0, "tokens_entrada": 0, "tokens_salida": 0,
+                 "espera_decision_ms": 0, "aprobacion_pedida_por": None, "decision_aplicada_por": None}
+    respuestas_recibir, texto_final, avisos = [], [], []
+    restante = float(tiempo_limite)
+    configuracion = RunConfig(max_llm_calls=max_llm_calls)
 
-    async def correr():
-        sesion = await runner.session_service.create_session(
-            app_name=APP, user_id=USUARIO, state={LLAVE_CASO_PROPUESTO: datos, LLAVE_RUTA_DB: str(base_ejecucion)})
-        mensaje = types.Content(role="user", parts=[types.Part(text=MENSAJE)])
-        configuracion = RunConfig(max_llm_calls=max_llm_calls)
-        for _ in range(3):  # la vuelta inicial y, a lo más, las de cada confirmación
-            pedidos = []
-            async for evento in runner.run_async(user_id=USUARIO, session_id=sesion.id,
-                                                 new_message=mensaje, run_config=configuracion):
-                uso = getattr(evento, "usage_metadata", None)
-                if uso:
-                    auditoria["llamadas_al_modelo"] += 1
-                    auditoria["tokens_entrada"] += uso.prompt_token_count or 0
-                    auditoria["tokens_salida"] += ((uso.candidates_token_count or 0)
-                                                   + (getattr(uso, "thoughts_token_count", 0) or 0))
-                for fc in evento.get_function_calls():
-                    if fc.name == CONFIRMACION:
-                        pedidos.append(fc)
-                    else:
-                        auditoria["herramientas"].append(fc.name)
-                for fr in evento.get_function_responses():
-                    if fr.name == "recibir_caso":
-                        respuestas_recibir.append(fr.response)
-                if evento.author != "user" and evento.content and evento.content.parts:
-                    texto_final.extend(p.text for p in evento.content.parts if p.text)
-            if not pedidos or decidir is None:
-                return
-            pedido = pedidos[0]
-            pista = ((pedido.args or {}).get("toolConfirmation") or {}).get("hint", "")
-            decision = decidir({"id_caso": id_caso, "texto": pista})
+    async def vuelta(sesion, mensaje) -> list:
+        """Una pasada del agente. Regresa las confirmaciones que pidió."""
+        pedidos = []
+        async for evento in runner.run_async(user_id=USUARIO, session_id=sesion.id,
+                                             new_message=mensaje, run_config=configuracion):
+            uso = getattr(evento, "usage_metadata", None)
+            if uso:
+                auditoria["llamadas_al_modelo"] += 1
+                auditoria["tokens_entrada"] += uso.prompt_token_count or 0
+                auditoria["tokens_salida"] += ((uso.candidates_token_count or 0)
+                                               + (getattr(uso, "thoughts_token_count", 0) or 0))
+            for fc in evento.get_function_calls():
+                if fc.name == CONFIRMACION:
+                    pedidos.append(fc)
+                else:
+                    auditoria["herramientas"].append(fc.name)
+            for fr in evento.get_function_responses():
+                if fr.name == "recibir_caso":
+                    respuestas_recibir.append(fr.response)
+            if evento.author != "user" and evento.content and evento.content.parts:
+                texto_final.extend(p.text for p in evento.content.parts if p.text)
+        return pedidos
+
+    async def trabajar(sesion, mensaje) -> list:
+        """Una pasada con el tiempo que queda. Solo aquí corre el reloj del tiempo límite."""
+        nonlocal restante
+        t0 = time.perf_counter()
+        try:
+            return await asyncio.wait_for(vuelta(sesion, mensaje), timeout=max(restante, 0.001))
+        finally:
+            restante -= time.perf_counter() - t0
+
+    async def preguntar(texto) -> dict:
+        """La decisión de la persona. Su espera no cuenta en el tiempo límite ni en la latencia."""
+        t0 = time.perf_counter()
+        try:
+            decision = decidir({"id_caso": id_caso, "texto": texto})
             if inspect.isawaitable(decision):
                 decision = await decision
-            if not isinstance(decision, dict) or type(decision.get("aprobar")) is not bool:
-                raise ValueError("La aprobación requiere un booleano explícito")
-            mensaje = types.Content(role="user", parts=[types.Part(function_response=types.FunctionResponse(
-                id=pedido.id, name=CONFIRMACION,
-                response={"confirmed": decision["aprobar"],
-                          "payload": {"aprobada_por": str(decision.get("persona") or ""),
-                                      "comentario": str(decision.get("comentario") or "")}}))])
+        finally:
+            auditoria["espera_decision_ms"] += round((time.perf_counter() - t0) * 1000)
+        if not isinstance(decision, dict) or type(decision.get("aprobar")) is not bool:
+            raise DecisionInvalida("La aprobación requiere un booleano explícito")
+        return {"aprobar": decision["aprobar"], "persona": str(decision.get("persona") or ""),
+                "comentario": str(decision.get("comentario") or "")}
 
+    def error(mensaje):
+        return _resultado(id_caso, "error_ejecucion", inicio, auditoria=auditoria, errores=[mensaje])
+
+    decision = None
     try:
-        await asyncio.wait_for(correr(), timeout=tiempo_limite)
-    except asyncio.TimeoutError:
-        return _resultado(id_caso, "error_ejecucion", inicio, auditoria=auditoria,
-                          errores=[f"La revisión pasó de {tiempo_limite} s. No se registró ninguna tarea "
-                                   "que no estuviera aprobada."])
-    except Exception as e:  # el mensaje crudo del proveedor puede traer datos de la cuenta
-        return _resultado(id_caso, "error_ejecucion", inicio, auditoria=auditoria,
-                          errores=[f"Falló la ejecución ({type(e).__name__}). Revisa la conexión, la llave "
-                                   "y el límite de llamadas."])
+        sesion = await runner.session_service.create_session(
+            app_name=APP, user_id=USUARIO, state={LLAVE_CASO_PROPUESTO: datos, LLAVE_RUTA_DB: str(base_ejecucion)})
+        try:
+            pedidos = await trabajar(sesion, types.Content(role="user", parts=[types.Part(text=MENSAJE)]))
+        except asyncio.TimeoutError:
+            return error(f"La revisión pasó de {tiempo_limite} s. No se registró ninguna tarea "
+                         "que no estuviera aprobada.")
+        except Exception as e:  # el mensaje crudo del proveedor puede traer datos de la cuenta
+            return error(f"Falló la ejecución ({type(e).__name__}). Revisa la conexión, la llave "
+                         "y el límite de llamadas.")
+
+        if decidir is not None:
+            try:
+                if pedidos:
+                    # Camino normal: el agente llamó a registrar_tarea y ADK pidió la confirmación.
+                    pedido = pedidos[0]
+                    auditoria["aprobacion_pedida_por"] = "agente"
+                    decision = await preguntar(((pedido.args or {}).get("toolConfirmation") or {}).get("hint", ""))
+                    respuesta = types.Content(role="user", parts=[types.Part(function_response=types.FunctionResponse(
+                        id=pedido.id, name=CONFIRMACION,
+                        response={"confirmed": decision["aprobar"],
+                                  "payload": {"aprobada_por": decision["persona"],
+                                              "comentario": decision["comentario"]}}))])
+                    try:
+                        await trabajar(sesion, respuesta)
+                    except Exception as e:  # incluye el tiempo límite: la decisión ya está tomada
+                        avisos.append(f"El modelo no terminó después de la decisión ({type(e).__name__}).")
+                else:
+                    # El agente guardó su revisión pero no pidió la aprobación: la pide el código,
+                    # con el mismo texto y las mismas reglas que la herramienta.
+                    conn = db.conectar(base_ejecucion)
+                    try:
+                        texto, _ = solicitud_de_aprobacion(conn, id_caso) if isinstance(id_caso, str) else (None, [])
+                    finally:
+                        conn.close()
+                    if texto is not None:
+                        auditoria["aprobacion_pedida_por"] = "codigo"
+                        avisos.append("El agente guardó su revisión y no pidió la aprobación. La pidió el código.")
+                        decision = await preguntar(texto)
+            except DecisionInvalida:
+                return error("La decisión no es válida: `decidir` debe regresar {\"aprobar\": true o false, ...}. "
+                             "No se registró nada y el caso sigue en pendiente_aprobacion.")
+            except Exception as e:
+                return error(f"Falló la función que pide la decisión ({type(e).__name__}). "
+                             "No se registró nada y el caso sigue en pendiente_aprobacion.")
+
+        if decision is not None:
+            # Lo que la persona decidió se aplica una sola vez. Si la confirmación de ADK ya lo
+            # aplicó, el caso ya no está pendiente y aquí no pasa nada.
+            conn = db.conectar(base_ejecucion)
+            try:
+                pendiente = flujo.detalle(conn, id_caso)
+                if pendiente and pendiente["estado"] == "pendiente_aprobacion":
+                    aplicar_decision(conn, id_caso, decision["aprobar"], decision["persona"], decision["comentario"])
+                    auditoria["decision_aplicada_por"] = "codigo"
+                    avisos.append("La decisión de la persona se aplicó por código, con la misma función "
+                                  "que usa la confirmación.")
+                elif auditoria["aprobacion_pedida_por"] == "agente":
+                    auditoria["decision_aplicada_por"] = "confirmacion_adk"
+            finally:
+                conn.close()
     finally:
         await runner.close()
 
@@ -158,8 +237,13 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
     if respuestas_recibir and respuestas_recibir[-1].get("resultado") == "conflicto":
         return _resultado(id_caso, "conflicto", inicio, auditoria=auditoria, respuesta_agente=respuesta,
                           errores=respuestas_recibir[-1].get("errores", []))
+    if d["estado"] == "en_revision":
+        # El modelo se detuvo antes de guardar su revisión. No hay nada que aprobar todavía.
+        return _resultado(id_caso, "error_ejecucion", inicio, auditoria=auditoria, respuesta_agente=respuesta,
+                          errores=["El agente no terminó la revisión de coherencia: el caso quedó en "
+                                   "en_revision, sin aprobación pedida y sin tarea. Se puede enviar de nuevo."])
     return _resultado(id_caso, d["estado"], inicio, auditoria=auditoria, revision=d["revision"],
-                      tarea=d["tarea"], errores=errores, observaciones=d["observaciones"],
+                      tarea=d["tarea"], errores=errores, observaciones=list(d["observaciones"]) + avisos,
                       respuesta_agente=respuesta)
 
 

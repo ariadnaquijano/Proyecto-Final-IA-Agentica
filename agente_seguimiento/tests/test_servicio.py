@@ -73,7 +73,7 @@ class ConfiguracionModeloTests(unittest.TestCase):
                     "parche = patch(\"dotenv.load_dotenv\", side_effect=lambda *a, **k: cargar(stream=StringIO(\"MODELO_GEMINI=modelo-prueba-configuracion\"), override=False)); "
                     "parche.start(); import ejecutar_agente1; parche.stop(); "
                     "from agente_seguimiento.agent import root_agent; "
-                    "print(root_agent.model)"
+                    "print(root_agent.model.model)"
                 ),
             ],
             cwd=raiz,

@@ -1,0 +1,5 @@
+# Un solo entorno para los tres agentes, la cadena (flujo_equipo.py) y el agente raíz (apps/equipo).
+# Reúne los requisitos de cada carpeta, para no repetir las versiones aquí. Los del agente 3
+# (google-adk==1.39.1 y python-dotenv) ya están incluidos en estos dos archivos.
+-r agente_seguimiento/requirements.txt
+-r bernardo/requirements-test.txt

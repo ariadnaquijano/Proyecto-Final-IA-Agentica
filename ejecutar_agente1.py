@@ -57,7 +57,7 @@ def main() -> int:
     parser.add_argument("caso", help="Archivo JSON o - para stdin")
     parser.add_argument("--salida", help="Guarda el sobre JSON en un archivo nuevo")
     parser.add_argument("--db", help="Ruta opcional a seguimiento.db")
-    parser.add_argument("--modelo", help="Modelo Gemini; por defecto MODELO_GEMINI o gemini-3.8-flash")
+    parser.add_argument("--modelo", help="Modelo Gemini; por defecto MODELO_GEMINI o gemini-3.5-flash-lite")
     parser.add_argument("--timeout", type=float, default=60)
     parser.add_argument("--max-llamadas", type=int, default=8)
     parser.add_argument("--bernardo", action="store_true", help="Entrega el reporte valido a procesar_reporte")

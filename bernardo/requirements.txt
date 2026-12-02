@@ -1,2 +1,4 @@
 google-adk==1.39.1
 python-dotenv>=1,<2
+chromadb>=1.0,<2            # índice vectorial del manual (RAG)
+sentence-transformers        # embeddings locales (EMBEDDINGS=local, el valor por defecto)

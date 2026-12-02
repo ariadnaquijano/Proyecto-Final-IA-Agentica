@@ -6,6 +6,7 @@ import subprocess
 import sys
 import unittest
 
+from google.adk.models.google_llm import Gemini
 from google.adk.models.base_llm import BaseLlm
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
@@ -149,7 +150,8 @@ class ServicioTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(resultado["estado"], "ok")
             self.assertEqual(resultado["propuesta"], caso["respuesta_referencia"])
         self.assertNotEqual(resultados[0]["auditoria"]["consultas"], resultados[1]["auditoria"]["consultas"])
-        self.assertIsInstance(root_agent.model, str)
+        # El agente global no se contamina con los modelos simulados de cada ejecución.
+        self.assertIsInstance(root_agent.model, Gemini)
 
     async def test_evaluacion_completa_contratos(self):
         informe = await evaluar(cargar_casos())

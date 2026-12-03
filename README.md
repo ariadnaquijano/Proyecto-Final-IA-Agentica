@@ -212,9 +212,11 @@ Antes de comparar formalmente las dos corridas, revisar
 [`evaluacion_equipo/AUDITORIA_LINEA_BASE.md`](evaluacion_equipo/AUDITORIA_LINEA_BASE.md):
 las huellas de código del informe de la primera corrida no coinciden con el commit declarado.
 Además, esa corrida usó búsqueda híbrida y la prueba local reciente usó búsqueda por términos.
-El único cambio candidato preparado hasta ahora es una regla en el contrato v2 de Bernardo para
-elegir la cita no asistida más reciente como objetivo de `canalizar_personal`. El equipo debe
-acordarlo antes de declararlo como cambio de la segunda corrida.
+El único cambio elegido para la segunda corrida es una regla en el contrato v2 de Bernardo para
+elegir la cita no asistida más reciente como objetivo de `canalizar_personal`. Su motivo, diff y
+prueba exploratoria están en
+[`evaluacion_equipo/CAMBIO_CONTROLADO_OBJETIVO.md`](evaluacion_equipo/CAMBIO_CONTROLADO_OBJETIVO.md).
+La segunda corrida de 15 casos todavía no se ha ejecutado.
 
 La documentación individual de Bernardo está en
 [`bernardo/DOCUMENTACION_INDIVIDUAL.md`](bernardo/DOCUMENTACION_INDIVIDUAL.md).

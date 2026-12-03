@@ -107,7 +107,7 @@ diez apartados, probar con Gemini las dos acciones nuevas y hacer las dos corrid
 - Se documentó la prueba exploratoria C05–C09 con Gemini: 2 de 5 casos cumplieron.
 - Se detectó y documentó que las 15 huellas de código de la primera corrida no coinciden con el
   commit que declara el informe; la reconstrucción de la línea base sigue abierta.
-- Se preparó una sola modificación candidata en la instrucción v2 de Bernardo: para
+- Se eligió una sola modificación en la instrucción v2 de Bernardo: para
   `canalizar_personal` basado en citas no asistidas, elegir la cita más reciente por fecha como
-  registro objetivo. Falta acuerdo del equipo antes de usarla como cambio oficial.
+  registro objetivo. La segunda corrida de 15 casos está pendiente.
 - Se añadió la documentación individual de Bernardo y se revisó el reporte local de red teaming.

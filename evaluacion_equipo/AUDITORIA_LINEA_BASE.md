@@ -22,8 +22,8 @@ Por ello, el diagnóstico de cinco casos es evidencia del estado actual, **no un
 
 1. Recuperar el checkout o archivo de código usado realmente en la primera corrida, o documentar por qué el informe compartido contiene huellas distintas del commit declarado.
 2. Conservar la versión exacta del catálogo, el índice y la configuración de embeddings de ambas corridas; comprobar que el modo de búsqueda sea el previsto.
-3. Acordar en equipo el único cambio y registrar su diff antes de ejecutar nuevamente los mismos 15 casos.
-4. Si no se puede reconstruir la primera corrida, ejecutar una nueva línea base completa y después una segunda corrida con un solo cambio. Etiquetar claramente la corrida anterior como antecedente exploratorio.
+3. Registrar el diff del único cambio elegido y ejecutar nuevamente los mismos 15 casos con la configuración disponible.
+4. Si no se recupera la versión exacta de la primera corrida, conservar la discrepancia como límite de atribución causal en el reporte final; no presentar la diferencia de puntuación como efecto aislado del cambio.
 
 Comprobación reproducible de una huella:
 

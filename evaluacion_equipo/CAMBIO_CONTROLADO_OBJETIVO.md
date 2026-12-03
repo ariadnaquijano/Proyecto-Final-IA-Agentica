@@ -1,12 +1,12 @@
-# Cambio candidato: objetivo de `canalizar_personal`
+# Cambio elegido para la segunda corrida: objetivo de `canalizar_personal`
 
-Fecha: 2026-12-02. Estado: **propuesta para acuerdo del equipo**, no cambio oficial de la segunda corrida.
+Fecha: 2026-12-02. Estado: **cambio elegido por Bernardo para la segunda corrida**. La segunda corrida de 15 casos todavía no se ha ejecutado.
 
 ## Motivo
 
 En la prueba exploratoria anterior, C07 y C08 recibieron la acción administrativa correcta, pero Bernardo puso como `registro_objetivo` el seguimiento. La evidencia de Ariadna contenía las citas no asistidas concretas. El resultado y las auditorías están en `diagnostico_bernardo_c05_c09_2026-12-02.md`.
 
-## Modificación preparada
+## Única modificación al código de los agentes
 
 Se añadió una sola regla a la instrucción de integración v2 de `bernardo/gestion_pendientes/agent.py`: si `canalizar_personal` se debe a citas no asistidas del mismo seguimiento, el objetivo debe ser la cita no asistida más reciente según la fecha explícita. La cita debe aparecer en la evidencia. El seguimiento queda como objetivo solo cuando no hay un registro concreto; ante ambigüedad, se escala a revisión humana.
 
@@ -20,6 +20,6 @@ También pasaron las pruebas locales de los tres agentes y del flujo integrado: 
 
 ## Límite de la conclusión
 
-Es una prueba de dos casos, no la segunda corrida de 15. El entorno local usó búsqueda por términos porque faltan las dependencias del índice semántico; la primera corrida registró búsqueda híbrida. Además, las huellas de código de la primera corrida no coinciden con el commit que declara. Ver `AUDITORIA_LINEA_BASE.md`. Por eso el 2/2 demuestra que el candidato funcionó en esta ejecución, pero no permite atribuir una mejora oficial antes/después.
+Es una prueba de dos casos, no la segunda corrida de 15. El entorno local usó búsqueda por términos porque faltan las dependencias del índice semántico; la primera corrida registró búsqueda híbrida. Además, las huellas de código de la primera corrida no coinciden con el commit que declara. Ver `AUDITORIA_LINEA_BASE.md`. Por eso el 2/2 demuestra que la regla funcionó en esta ejecución, pero no permite atribuir una mejora oficial antes/después.
 
-Para la segunda corrida, el equipo debe primero resolver la línea base, acordar este único cambio (o escoger otro), fijar el entorno y ejecutar los mismos 15 casos.
+La segunda corrida debe repetir los mismos 15 casos y la selección guardada. Se conservarán los resultados aunque empeoren; el informe final debe explicar cualquier diferencia de código o entorno que limite la comparación. No se introducirán otros cambios de agente antes de esa corrida.

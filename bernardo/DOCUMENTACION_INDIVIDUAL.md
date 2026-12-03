@@ -6,7 +6,7 @@ El Agente 2 recibe el reporte estructurado de Ariadna, consulta el catálogo loc
 
 ## Instrucciones, herramientas y límites
 
-- `gestion_pendientes/agent.py` define el rol, el orden de consulta, la lectura de evidencia, las tres acciones permitidas y el formato JSON. La instrucción de integración v2 obliga a nombrar acción, registro objetivo y área destino. El cambio candidato posterior al diagnóstico de C07–C08 precisa que, si `canalizar_personal` se origina en citas no asistidas, el objetivo es la cita más reciente por fecha explícita.
+- `gestion_pendientes/agent.py` define el rol, el orden de consulta, la lectura de evidencia, las tres acciones permitidas y el formato JSON. La instrucción de integración v2 obliga a nombrar acción, registro objetivo y área destino. El único cambio elegido para la segunda corrida precisa que, si `canalizar_personal` se origina en citas no asistidas, el objetivo es la cita más reciente por fecha explícita.
 - `buscar_procedimiento` consulta fragmentos de `gestion_pendientes/manual.json`; las referencias citadas deben haberse recuperado en ese turno. El catálogo tiene diez apartados de los procedimientos 3, 4 y 5 del manual, con ubicación, acciones admitidas y notas de alcance. `manual.py` combina términos y embeddings cuando el índice local está disponible; si falla, declara el modo `terminos`.
 - `controles.py` valida entrada, registra consultas y controla la salida del modelo. `validacion.py` exige identificadores consistentes, evidencia del reporte, referencias del catálogo y respaldo de la acción. Una salida que incumple el contrato se rechaza y la cadena no avanza como una propuesta válida.
 - La integración limita a Bernardo a seis llamadas al modelo por caso. Las auditorías registran consultas, referencias recuperadas, validación de salida, llamadas, tokens y latencia cuando ADK los reporta.
@@ -34,6 +34,6 @@ Bernardo no crea tareas. El Agente 3 exige revisión antes de registrar y una co
 ## Pendientes para la entrega
 
 1. Resolver la procedencia del código de la primera corrida y fijar el entorno de embeddings.
-2. Acordar con el equipo el único cambio controlado. La regla nueva de objetivo es una **propuesta**, pendiente de ese acuerdo.
-3. Ejecutar los mismos 15 casos dos veces sobre versiones identificables, comparar resultados y revisar semánticamente los fallos.
+2. Compartir con el equipo el único cambio elegido y conservar su diff antes de la segunda corrida.
+3. Ejecutar de nuevo los mismos 15 casos, comparar resultados y revisar semánticamente los fallos. Declarar las limitaciones de procedencia y entorno de la primera corrida.
 4. Incorporar resultados, costos, latencia, red teaming y limitaciones al documento final del equipo.

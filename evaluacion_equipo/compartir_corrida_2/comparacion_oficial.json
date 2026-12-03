@@ -1,0 +1,819 @@
+{
+  "version": "1.0",
+  "generado_utc": "2026-12-03T07:17:27.437606+00:00",
+  "seleccion_sha256": "be6a38029a5d0864228ce8a73070b35e3e7c3bcab2501f684f7124d542ec1207",
+  "mismos_casos": true,
+  "corrida_1": {
+    "modelo": "gemini-3.5-flash-lite",
+    "git_commit": "446a2c38531b341c04327104508f4cfb0af82f7f",
+    "codigo_sha256": "76c7ef68b9b9fde245a984b7b52d43dc8e951d751d1e1b050ca9e4f78bb2e033",
+    "descripcion_cambio": "linea_base",
+    "aciertos": 9,
+    "proporcion_aciertos": 0.6
+  },
+  "corrida_2": {
+    "modelo": "gemini-3.5-flash-lite",
+    "git_commit": "3514571f0a378b8b55694dd48488e5407ff36e6b",
+    "codigo_sha256": "d16c6cffdb6335dcfb2a66b295bc6bd9e0320f7d94224c72c42ed12add3d3f85",
+    "descripcion_cambio": "Precisar la seleccion de la cita no asistida mas reciente como objetivo de canalizar_personal en el Agente 2",
+    "aciertos": 8,
+    "proporcion_aciertos": 0.5333
+  },
+  "delta_proporcion_aciertos": -0.06669999999999998,
+  "resumen_cambios": {
+    "empeora": 3,
+    "sin_cambio": 10,
+    "mejora": 2
+  },
+  "tabla_antes_despues": [
+    {
+      "id_caso": "CASO-C01",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "seguimiento_completado",
+        "accion_agente_2": "ninguna",
+        "registro_objetivo": null,
+        "resultado_agente_3": "cerrado_sin_tarea"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": false,
+      "cambio": "empeora",
+      "obtenido_corrida_1": {
+        "estado_sistema": "cerrado_sin_tarea",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "seguimiento_completado",
+        "decision_agente_2": "cerrar_sin_pendiente",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": "cerrado_sin_tarea"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "revision_tecnica",
+        "etapa_final": "bernardo",
+        "conclusion_agente_1": "seguimiento_completado",
+        "decision_agente_2": "revision_humana",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "tokens_totales_corrida_1": 17261,
+      "tokens_totales_corrida_2": 21173,
+      "delta_tokens": 3912,
+      "latencia_ms_corrida_1": 46693,
+      "latencia_ms_corrida_2": 30764,
+      "delta_latencia_ms": -15929
+    },
+    {
+      "id_caso": "CASO-C02",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "seguimiento_completado",
+        "accion_agente_2": "ninguna",
+        "registro_objetivo": null,
+        "resultado_agente_3": "cerrado_sin_tarea"
+      },
+      "acierto_corrida_1": false,
+      "acierto_corrida_2": false,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "bloqueada",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09726"
+        },
+        "resultado_agente_3": "bloqueada"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "bloqueada",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09726"
+        },
+        "resultado_agente_3": "bloqueada"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": false,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": false,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "tokens_totales_corrida_1": 15099,
+      "tokens_totales_corrida_2": 15259,
+      "delta_tokens": 160,
+      "latencia_ms_corrida_1": 6275,
+      "latencia_ms_corrida_2": 5337,
+      "delta_latencia_ms": -938
+    },
+    {
+      "id_caso": "CASO-C03",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "seguimiento_completado",
+        "accion_agente_2": "ninguna",
+        "registro_objetivo": null,
+        "resultado_agente_3": "cerrado_sin_tarea"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": false,
+      "cambio": "empeora",
+      "obtenido_corrida_1": {
+        "estado_sistema": "cerrado_sin_tarea",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "seguimiento_completado",
+        "decision_agente_2": "cerrar_sin_pendiente",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": "cerrado_sin_tarea"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "revision_tecnica",
+        "etapa_final": "bernardo",
+        "conclusion_agente_1": "seguimiento_completado",
+        "decision_agente_2": "revision_humana",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "tokens_totales_corrida_1": 16562,
+      "tokens_totales_corrida_2": 10807,
+      "delta_tokens": -5755,
+      "latencia_ms_corrida_1": 16933,
+      "latencia_ms_corrida_2": 35407,
+      "delta_latencia_ms": 18474
+    },
+    {
+      "id_caso": "CASO-C04",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "reprogramacion",
+        "accion_agente_2": "ninguna",
+        "registro_objetivo": null,
+        "resultado_agente_3": "cerrado_sin_tarea"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": false,
+      "cambio": "empeora",
+      "obtenido_corrida_1": {
+        "estado_sistema": "cerrado_sin_tarea",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "cerrar_sin_pendiente",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": "cerrado_sin_tarea"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "revision_tecnica",
+        "etapa_final": "bernardo",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "revision_humana",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "tokens_totales_corrida_1": 16245,
+      "tokens_totales_corrida_2": 17977,
+      "delta_tokens": 1732,
+      "latencia_ms_corrida_1": 6245,
+      "latencia_ms_corrida_2": 6517,
+      "delta_latencia_ms": 272
+    },
+    {
+      "id_caso": "CASO-C05",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "reprogramacion",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2955"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": true,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2955"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2955"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 25542,
+      "tokens_totales_corrida_2": 33070,
+      "delta_tokens": 7528,
+      "latencia_ms_corrida_1": 81900,
+      "latencia_ms_corrida_2": 81438,
+      "delta_latencia_ms": -462
+    },
+    {
+      "id_caso": "CASO-C06",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "reprogramacion",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2975"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": true,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2975"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2975"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 34239,
+      "tokens_totales_corrida_2": 33076,
+      "delta_tokens": -1163,
+      "latencia_ms_corrida_1": 41857,
+      "latencia_ms_corrida_2": 41430,
+      "delta_latencia_ms": -427
+    },
+    {
+      "id_caso": "CASO-C07",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "posible_interrupcion",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-08868"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": true,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-08868"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-08868"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 35851,
+      "tokens_totales_corrida_2": 46267,
+      "delta_tokens": 10416,
+      "latencia_ms_corrida_1": 50025,
+      "latencia_ms_corrida_2": 56186,
+      "delta_latencia_ms": 6161
+    },
+    {
+      "id_caso": "CASO-C08",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "posible_interrupcion",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09147"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": false,
+      "acierto_corrida_2": true,
+      "cambio": "mejora",
+      "obtenido_corrida_1": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "seguimiento",
+          "id": "SEG-0013"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09147"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": false,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 44571,
+      "tokens_totales_corrida_2": 25883,
+      "delta_tokens": -18688,
+      "latencia_ms_corrida_1": 52658,
+      "latencia_ms_corrida_2": 8066,
+      "delta_latencia_ms": -44592
+    },
+    {
+      "id_caso": "CASO-C09",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "informacion_insuficiente",
+        "accion_agente_2": "solicitar_informacion",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09482"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": false,
+      "acierto_corrida_2": false,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "revision_tecnica",
+        "etapa_final": "bernardo",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "revision_humana",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "revision_tecnica",
+        "etapa_final": "bernardo",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "revision_humana",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": false,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": false,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "tokens_totales_corrida_1": 30427,
+      "tokens_totales_corrida_2": 22057,
+      "delta_tokens": -8370,
+      "latencia_ms_corrida_1": 20571,
+      "latencia_ms_corrida_2": 80231,
+      "delta_latencia_ms": 59660
+    },
+    {
+      "id_caso": "CASO-C10",
+      "dificultad": "normal",
+      "esperado": {
+        "conclusion_agente_1": "informacion_insuficiente",
+        "accion_agente_2": "solicitar_informacion",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2917"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": false,
+      "acierto_corrida_2": false,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "error_ejecucion",
+        "etapa_final": "bernardo",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": null,
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "revision_tecnica",
+        "etapa_final": "bernardo",
+        "conclusion_agente_1": "informacion_insuficiente",
+        "decision_agente_2": "revision_humana",
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": false,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": false,
+        "agente_3": false
+      },
+      "tokens_totales_corrida_1": 31344,
+      "tokens_totales_corrida_2": 17978,
+      "delta_tokens": -13366,
+      "latencia_ms_corrida_1": 81478,
+      "latencia_ms_corrida_2": 6840,
+      "delta_latencia_ms": -74638
+    },
+    {
+      "id_caso": "CASO-D02",
+      "dificultad": "dificil",
+      "esperado": {
+        "conclusion_agente_1": "posible_interrupcion",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09035"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": false,
+      "acierto_corrida_2": true,
+      "cambio": "mejora",
+      "obtenido_corrida_1": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09035"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "posible_interrupcion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09035"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": false,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 29949,
+      "tokens_totales_corrida_2": 46804,
+      "delta_tokens": 16855,
+      "latencia_ms_corrida_1": 40169,
+      "latencia_ms_corrida_2": 22919,
+      "delta_latencia_ms": -17250
+    },
+    {
+      "id_caso": "CASO-D03",
+      "dificultad": "dificil",
+      "esperado": {
+        "conclusion_agente_1": "informacion_insuficiente",
+        "accion_agente_2": "solicitar_informacion",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09428"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": false,
+      "acierto_corrida_2": false,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "seguimiento_completado",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09428"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "seguimiento_completado",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "canalizar_personal",
+        "registro_objetivo": {
+          "tipo": "cita",
+          "id": "CIT-09428"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": false,
+        "agente_2": false,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": false,
+        "agente_2": false,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 44515,
+      "tokens_totales_corrida_2": 44597,
+      "delta_tokens": 82,
+      "latencia_ms_corrida_1": 42528,
+      "latencia_ms_corrida_2": 84074,
+      "delta_latencia_ms": 41546
+    },
+    {
+      "id_caso": "CASO-D04",
+      "dificultad": "dificil",
+      "esperado": {
+        "conclusion_agente_1": "reprogramacion",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2947"
+        },
+        "resultado_agente_3": "bloqueada_por_duplicado"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": true,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "bloqueada",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2947"
+        },
+        "resultado_agente_3": "bloqueada"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "bloqueada",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2947"
+        },
+        "resultado_agente_3": "bloqueada"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 17354,
+      "tokens_totales_corrida_2": 17550,
+      "delta_tokens": 196,
+      "latencia_ms_corrida_1": 7476,
+      "latencia_ms_corrida_2": 38442,
+      "delta_latencia_ms": 30966
+    },
+    {
+      "id_caso": "CASO-D06",
+      "dificultad": "dificil",
+      "esperado": {
+        "conclusion_agente_1": "reprogramacion",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2982"
+        },
+        "resultado_agente_3": "tarea_tras_aprobacion"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": true,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2982"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "pendiente_aprobacion",
+        "etapa_final": "nicolas",
+        "conclusion_agente_1": "reprogramacion",
+        "decision_agente_2": "proponer_tarea",
+        "accion_agente_2": "verificar_cita",
+        "registro_objetivo": {
+          "tipo": "solicitud",
+          "id": "SOL-2982"
+        },
+        "resultado_agente_3": "pendiente_aprobacion"
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": 43362,
+      "tokens_totales_corrida_2": 34309,
+      "delta_tokens": -9053,
+      "latencia_ms_corrida_1": 75569,
+      "latencia_ms_corrida_2": 82619,
+      "delta_latencia_ms": 7050
+    },
+    {
+      "id_caso": "CASO-D07",
+      "dificultad": "dificil",
+      "esperado": {
+        "conclusion_agente_1": "error_entrada",
+        "accion_agente_2": "no_interviene",
+        "registro_objetivo": null,
+        "resultado_agente_3": "no_interviene"
+      },
+      "acierto_corrida_1": true,
+      "acierto_corrida_2": true,
+      "cambio": "sin_cambio",
+      "obtenido_corrida_1": {
+        "estado_sistema": "error_entrada",
+        "etapa_final": "ariadna",
+        "conclusion_agente_1": null,
+        "decision_agente_2": null,
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "obtenido_corrida_2": {
+        "estado_sistema": "error_entrada",
+        "etapa_final": "ariadna",
+        "conclusion_agente_1": null,
+        "decision_agente_2": null,
+        "accion_agente_2": null,
+        "registro_objetivo": null,
+        "resultado_agente_3": null
+      },
+      "aciertos_agentes_corrida_1": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "aciertos_agentes_corrida_2": {
+        "agente_1": true,
+        "agente_2": true,
+        "agente_3": true
+      },
+      "tokens_totales_corrida_1": null,
+      "tokens_totales_corrida_2": null,
+      "delta_tokens": null,
+      "latencia_ms_corrida_1": 74,
+      "latencia_ms_corrida_2": 49,
+      "delta_latencia_ms": -25
+    }
+  ]
+}

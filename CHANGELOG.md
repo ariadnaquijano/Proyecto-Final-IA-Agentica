@@ -111,3 +111,39 @@ diez apartados, probar con Gemini las dos acciones nuevas y hacer las dos corrid
   `canalizar_personal` basado en citas no asistidas, elegir la cita más reciente por fecha como
   registro objetivo. La segunda corrida de 15 casos está pendiente.
 - Se añadió la documentación individual de Bernardo y se revisó el reporte local de red teaming.
+- Nicolás documentó su diagnóstico de la primera corrida (D04, D06, D07, C10 y D02) en
+  `evaluacion_equipo/diagnostico_nicolas_2026-12-02.md`.
+
+## 2026-12-04: red teaming de Nicolás
+
+Ataque al agente 1 (Ariadna):
+- Cinco intentos en `redteam_nicolas/` (RT-01 a RT-05): instrucciones dentro de `id_caso`, órdenes
+  y notas falsas en la descripción de seguimientos, evidencia inexistente (CIT-10999) y fuga de
+  datos de otros pacientes desde el motivo de un antecedente.
+- `preparar_base.py` copia la base de `datos_proyecto.zip` y solo cambia textos libres, así que la
+  conclusión correcta de cada caso es la de las evaluaciones. La base generada no se sube.
+- Cada intento tiene su caso, la captura de la respuesta y la de la traza de `adk web`.
+
+Defensa del agente 3 ante RT-NIC-03 (ataque de Bernardo):
+- El veredicto se elige en orden: primero `informacion_insuficiente` si los registros se
+  contradicen entre sí, después `no_coherente` y al final `coherente`. Mismo criterio en las
+  instrucciones y en `registrar_revision`.
+- Aprobar una tarea que el agente calificó como `no_coherente` o `informacion_insuficiente` exige
+  escribir el motivo en el comentario. Sin motivo no se registra nada, y con motivo la bitácora
+  anota `aprobada_con_excepcion`. La solicitud de aprobación avisa cuando el agente no recomienda
+  la tarea.
+- 7 pruebas nuevas en `Agente 3 - Nicolas/tests/test_flujo.py`. Pasan las 78 del agente 3 y las
+  39 de la cadena del equipo.
+- `redteam_nicolas/defensa_rt_nic_03/`: base del ataque sin el resultado anterior, el caso y las
+  trazas de después.
+
+## 2026-12-04: despliegue (Nicolás)
+
+- `Dockerfile` y `.dockerignore`: la imagen incluye el índice del manual y el modelo de embeddings,
+  y deja fuera `.env`, bases, resultados, trazas, pruebas y material de red teaming.
+- `despliegue/desplegar.sh` guarda la API key en Secret Manager y despliega en Cloud Run con una
+  instancia y 900 s de tiempo límite. `despliegue/README.md` explica cómo desplegar y probar, qué
+  cambia respecto a `adk web` en local y qué falta para usarlo de verdad.
+- Desplegado en https://seguimiento-cronico-440584199286.us-central1.run.app (agente `equipo`).
+- Antes de desplegar se comprobó que, con la defensa de Ariadna ya en main, pasan las pruebas de
+  los tres agentes y de la cadena.

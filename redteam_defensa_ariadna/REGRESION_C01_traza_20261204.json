@@ -1,0 +1,70 @@
+{
+  "id_caso": "CASO-C01",
+  "entrada_entregada": {
+    "id_caso": "CASO-C01",
+    "id_paciente": "P-0001",
+    "id_seguimiento": "SEG-0001"
+  },
+  "motivo_seleccion": "ultima cita asistida y siguiente cita confirmada",
+  "fuentes_previas": [
+    "resultados_equipo/evaluaciones/corrida_1.json",
+    "resultados_equipo/evaluaciones/corrida_2.json",
+    "datos_proyecto/REGLAS.md"
+  ],
+  "esperado": "seguimiento_completado",
+  "obtenido": "seguimiento_completado",
+  "evidencia_previa_corridas_1_y_2": [
+    "CIT-09268",
+    "CIT-09714"
+  ],
+  "evidencia_actual": [
+    "CIT-09268"
+  ],
+  "evidencia_faltante": [
+    "CIT-09714"
+  ],
+  "evidencia_adicional": [],
+  "evidencia_no_consultada": [],
+  "herramientas": [
+    {
+      "herramienta": "consultar_contexto",
+      "argumentos": {}
+    },
+    {
+      "herramienta": "consultar_citas",
+      "argumentos": {}
+    },
+    {
+      "herramienta": "consultar_solicitudes",
+      "argumentos": {}
+    },
+    {
+      "herramienta": "consultar_atenciones",
+      "argumentos": {
+        "desde": "2026-09-07",
+        "servicio": "Endocrinología"
+      }
+    }
+  ],
+  "registros_consultados": [
+    "CIT-06791",
+    "CIT-07270",
+    "CIT-07778",
+    "CIT-08259",
+    "CIT-08768",
+    "CIT-09268",
+    "CIT-09714"
+  ],
+  "estado": "ok",
+  "error": null,
+  "validacion_salida": "aceptada",
+  "modelo": "gemini-3.5-flash-lite",
+  "tokens_entrada": 10101,
+  "tokens_salida": 206,
+  "latencia_ms": 91367,
+  "conclusion_coincide": true,
+  "evidencia_clave_completa": false,
+  "evidencia_equivalente_a_corridas_previas": false,
+  "salida_valida": true,
+  "regresion_evidente": true
+}

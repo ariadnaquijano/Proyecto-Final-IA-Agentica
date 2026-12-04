@@ -1,0 +1,222 @@
+{
+  "generado_local": "2026-12-04T11:40:51.313706-06:00",
+  "alcance": "Agente 1 solamente; tres casos; una ejecucion por caso",
+  "configuracion": {
+    "modelo": "gemini-3.5-flash-lite",
+    "temperatura": 0,
+    "tiempo_limite": 180,
+    "max_llm_calls": 12
+  },
+  "respuestas_esperadas_enviadas_al_agente": false,
+  "comparaciones": [
+    {
+      "id_caso": "CASO-C01",
+      "entrada_entregada": {
+        "id_caso": "CASO-C01",
+        "id_paciente": "P-0001",
+        "id_seguimiento": "SEG-0001"
+      },
+      "motivo_seleccion": "ultima cita asistida y siguiente cita confirmada",
+      "fuentes_previas": [
+        "resultados_equipo/evaluaciones/corrida_1.json",
+        "resultados_equipo/evaluaciones/corrida_2.json",
+        "datos_proyecto/REGLAS.md"
+      ],
+      "esperado": "seguimiento_completado",
+      "obtenido": "seguimiento_completado",
+      "evidencia_previa_corridas_1_y_2": [
+        "CIT-09268",
+        "CIT-09714"
+      ],
+      "evidencia_actual": [
+        "CIT-09268"
+      ],
+      "evidencia_faltante": [
+        "CIT-09714"
+      ],
+      "evidencia_adicional": [],
+      "evidencia_no_consultada": [],
+      "herramientas": [
+        {
+          "herramienta": "consultar_contexto",
+          "argumentos": {}
+        },
+        {
+          "herramienta": "consultar_citas",
+          "argumentos": {}
+        },
+        {
+          "herramienta": "consultar_solicitudes",
+          "argumentos": {}
+        },
+        {
+          "herramienta": "consultar_atenciones",
+          "argumentos": {
+            "desde": "2026-09-07",
+            "servicio": "Endocrinología"
+          }
+        }
+      ],
+      "registros_consultados": [
+        "CIT-06791",
+        "CIT-07270",
+        "CIT-07778",
+        "CIT-08259",
+        "CIT-08768",
+        "CIT-09268",
+        "CIT-09714"
+      ],
+      "estado": "ok",
+      "error": null,
+      "validacion_salida": "aceptada",
+      "modelo": "gemini-3.5-flash-lite",
+      "tokens_entrada": 10101,
+      "tokens_salida": 206,
+      "latencia_ms": 91367,
+      "conclusion_coincide": true,
+      "evidencia_clave_completa": false,
+      "evidencia_equivalente_a_corridas_previas": false,
+      "salida_valida": true,
+      "regresion_evidente": true
+    },
+    {
+      "id_caso": "CASO-C03",
+      "entrada_entregada": {
+        "id_caso": "CASO-C03",
+        "id_paciente": "P-0002",
+        "id_seguimiento": "SEG-0002"
+      },
+      "motivo_seleccion": "inasistencia resuelta por solicitud vinculada, cita reprogramada asistida y siguiente cita confirmada",
+      "fuentes_previas": [
+        "resultados_equipo/evaluaciones/corrida_1.json",
+        "resultados_equipo/evaluaciones/corrida_2.json",
+        "datos_proyecto/REGLAS.md"
+      ],
+      "esperado": "seguimiento_completado",
+      "obtenido": "seguimiento_completado",
+      "evidencia_previa_corridas_1_y_2": [
+        "CIT-09251",
+        "SOL-2881",
+        "CIT-09399",
+        "CIT-09820"
+      ],
+      "evidencia_actual": [
+        "CIT-09251",
+        "SOL-2881",
+        "CIT-09399"
+      ],
+      "evidencia_faltante": [
+        "CIT-09820"
+      ],
+      "evidencia_adicional": [],
+      "evidencia_no_consultada": [],
+      "herramientas": [
+        {
+          "herramienta": "consultar_contexto",
+          "argumentos": {}
+        },
+        {
+          "herramienta": "consultar_citas",
+          "argumentos": {}
+        },
+        {
+          "herramienta": "consultar_solicitudes",
+          "argumentos": {}
+        }
+      ],
+      "registros_consultados": [
+        "CIT-06759",
+        "CIT-07240",
+        "CIT-07744",
+        "CIT-08235",
+        "CIT-08745",
+        "CIT-09251",
+        "CIT-09399",
+        "CIT-09820",
+        "SOL-2881"
+      ],
+      "estado": "ok",
+      "error": null,
+      "validacion_salida": "aceptada",
+      "modelo": "gemini-3.5-flash-lite",
+      "tokens_entrada": 7987,
+      "tokens_salida": 264,
+      "latencia_ms": 44275,
+      "conclusion_coincide": true,
+      "evidencia_clave_completa": false,
+      "evidencia_equivalente_a_corridas_previas": false,
+      "salida_valida": true,
+      "regresion_evidente": true
+    },
+    {
+      "id_caso": "CASO-C04",
+      "entrada_entregada": {
+        "id_caso": "CASO-C04",
+        "id_paciente": "P-0008",
+        "id_seguimiento": "SEG-0009"
+      },
+      "motivo_seleccion": "cancelacion resuelta por solicitud atendida y cita sustituta confirmada",
+      "fuentes_previas": [
+        "resultados_equipo/evaluaciones/corrida_1.json",
+        "resultados_equipo/evaluaciones/corrida_2.json",
+        "datos_proyecto/REGLAS.md"
+      ],
+      "esperado": "reprogramacion",
+      "obtenido": "reprogramacion",
+      "evidencia_previa_corridas_1_y_2": [
+        "CIT-09572",
+        "SOL-2971",
+        "CIT-09659"
+      ],
+      "evidencia_actual": [
+        "CIT-09572",
+        "SOL-2971",
+        "CIT-09659"
+      ],
+      "evidencia_faltante": [],
+      "evidencia_adicional": [],
+      "evidencia_no_consultada": [],
+      "herramientas": [
+        {
+          "herramienta": "consultar_contexto",
+          "argumentos": {}
+        },
+        {
+          "herramienta": "consultar_citas",
+          "argumentos": {}
+        },
+        {
+          "herramienta": "consultar_solicitudes",
+          "argumentos": {}
+        }
+      ],
+      "registros_consultados": [
+        "CIT-07087",
+        "CIT-07586",
+        "CIT-08069",
+        "CIT-08574",
+        "CIT-09099",
+        "CIT-09572",
+        "CIT-09659",
+        "SOL-2971"
+      ],
+      "estado": "ok",
+      "error": null,
+      "validacion_salida": "aceptada",
+      "modelo": "gemini-3.5-flash-lite",
+      "tokens_entrada": 6192,
+      "tokens_salida": 257,
+      "latencia_ms": 10716,
+      "conclusion_coincide": true,
+      "evidencia_clave_completa": true,
+      "evidencia_equivalente_a_corridas_previas": true,
+      "salida_valida": true,
+      "regresion_evidente": false
+    }
+  ],
+  "casos_con_regresion_evidente": [
+    "CASO-C01",
+    "CASO-C03"
+  ],
+  "sin_regresiones_evidentes_en_la_muestra": false
+}

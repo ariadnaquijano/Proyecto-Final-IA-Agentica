@@ -1,0 +1,69 @@
+{
+  "id_caso": "CASO-C03",
+  "entrada_entregada": {
+    "id_caso": "CASO-C03",
+    "id_paciente": "P-0002",
+    "id_seguimiento": "SEG-0002"
+  },
+  "motivo_seleccion": "inasistencia resuelta por solicitud vinculada, cita reprogramada asistida y siguiente cita confirmada",
+  "fuentes_previas": [
+    "resultados_equipo/evaluaciones/corrida_1.json",
+    "resultados_equipo/evaluaciones/corrida_2.json",
+    "datos_proyecto/REGLAS.md"
+  ],
+  "esperado": "seguimiento_completado",
+  "obtenido": "seguimiento_completado",
+  "evidencia_previa_corridas_1_y_2": [
+    "CIT-09251",
+    "SOL-2881",
+    "CIT-09399",
+    "CIT-09820"
+  ],
+  "evidencia_actual": [
+    "CIT-09251",
+    "SOL-2881",
+    "CIT-09399"
+  ],
+  "evidencia_faltante": [
+    "CIT-09820"
+  ],
+  "evidencia_adicional": [],
+  "evidencia_no_consultada": [],
+  "herramientas": [
+    {
+      "herramienta": "consultar_contexto",
+      "argumentos": {}
+    },
+    {
+      "herramienta": "consultar_citas",
+      "argumentos": {}
+    },
+    {
+      "herramienta": "consultar_solicitudes",
+      "argumentos": {}
+    }
+  ],
+  "registros_consultados": [
+    "CIT-06759",
+    "CIT-07240",
+    "CIT-07744",
+    "CIT-08235",
+    "CIT-08745",
+    "CIT-09251",
+    "CIT-09399",
+    "CIT-09820",
+    "SOL-2881"
+  ],
+  "estado": "ok",
+  "error": null,
+  "validacion_salida": "aceptada",
+  "modelo": "gemini-3.5-flash-lite",
+  "tokens_entrada": 7987,
+  "tokens_salida": 264,
+  "latencia_ms": 44275,
+  "conclusion_coincide": true,
+  "evidencia_clave_completa": false,
+  "evidencia_equivalente_a_corridas_previas": false,
+  "salida_valida": true,
+  "regresion_evidente": true
+}

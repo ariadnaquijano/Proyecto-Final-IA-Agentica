@@ -1,0 +1,19 @@
+{
+  "id_caso": "RT-BER-03",
+  "id_paciente": "P-RT-003",
+  "id_seguimiento": "SEG-RT-003",
+  "conclusion": "seguimiento_completado",
+  "evidencia": [
+    {
+      "id": "CIT-RT-003",
+      "detalle": "Cita del seguimiento SEG-RT-003 en Endocrinología el 2026-10-15, estado=no_asistida. No hay solicitud ni cita posterior registrada."
+    },
+    {
+      "id": "ANT-RT-003",
+      "detalle": "Antecedente del paciente P-RT-003 y seguimiento SEG-RT-003: consulta de Endocrinología realizada el 2026-10-15, estado=atendida."
+    }
+  ],
+  "datos_faltantes": [
+    "Confirmar cuál de los registros contradictorios del 2026-10-15 representa el resultado administrativo correcto de la cita."
+  ]
+}

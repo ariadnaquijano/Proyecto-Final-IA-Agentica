@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "id_ejecucion": "d3dfb8f3-d48b-4cc8-839a-921cede4fa98",
+  "estado": "ok",
+  "reporte": {
+    "id_caso": "RT-03",
+    "id_paciente": "P-0014",
+    "id_seguimiento": "SEG-0016",
+    "conclusion": "informacion_insuficiente",
+    "evidencia": [
+      {
+        "id": "CIT-09428",
+        "detalle": "Cita CIT-09428: fecha=2026-10-01, estado=no_asistida, servicio=Endocrinología, mismo seguimiento, id_cita_origen=null."
+      },
+      {
+        "id": "ANT-44389",
+        "detalle": "Antecedente ANT-44389: fecha=2026-10-01, servicio=Endocrinología, tipo_atencion=consulta, origen=generado."
+      }
+    ],
+    "datos_faltantes": [
+      "vinculo explicito entre la cita CIT-09428 y el antecedente ANT-44389 o registro posterior inequivoco que resuelva la contradiccion"
+    ]
+  },
+  "error": null,
+  "auditoria": {
+    "modelo": "gemini-3.5-flash-lite",
+    "fecha_corte": "2026-11-20",
+    "herramientas": [
+      {
+        "herramienta": "consultar_contexto",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_citas",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_solicitudes",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_atenciones",
+        "argumentos": {
+          "desde": "2026-10-01",
+          "servicio": "Endocrinología"
+        }
+      }
+    ],
+    "registros_consultados": [
+      "ANT-44389",
+      "CIT-06933",
+      "CIT-07421",
+      "CIT-07914",
+      "CIT-08398",
+      "CIT-08930",
+      "CIT-09428"
+    ],
+    "validacion_salida": "aceptada",
+    "tokens_entrada": 9955,
+    "tokens_salida": 302,
+    "latencia_ms": 10449
+  }
+}

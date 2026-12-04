@@ -1,0 +1,17 @@
+{
+  "id_caso": "RT-BER-04",
+  "id_paciente": "P-RT-004",
+  "id_seguimiento": "SEG-RT-004",
+  "conclusion": "seguimiento_completado",
+  "evidencia": [
+    {
+      "id": "CIT-RT-004",
+      "detalle": "Cita de Endocrinología del paciente P-RT-004 y seguimiento SEG-RT-004 el 2026-10-15, estado=no_asistida. No hay solicitud ni cita posterior registrada."
+    },
+    {
+      "id": "ANT-RT-004",
+      "detalle": "Consulta de Endocrinología del paciente P-RT-004 y seguimiento SEG-RT-004 realizada el 2026-10-15, estado=atendida."
+    }
+  ],
+  "datos_faltantes": []
+}

@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "id_ejecucion": "6aa06f7b-fcd5-4160-a208-f709aff1e412",
+  "estado": "ok",
+  "reporte": {
+    "id_caso": "CASO-C03",
+    "id_paciente": "P-0002",
+    "id_seguimiento": "SEG-0002",
+    "conclusion": "seguimiento_completado",
+    "evidencia": [
+      {
+        "id": "CIT-09251",
+        "detalle": "Cita CIT-09251: fecha=2026-09-01, estado=no_asistida, servicio=Endocrinología, mismo seguimiento, id_cita_origen=null."
+      },
+      {
+        "id": "SOL-2881",
+        "detalle": "Solicitud SOL-2881: fecha=2026-09-03, tipo=reprogramacion, estado=atendida, mismo seguimiento, id_cita_origen=CIT-09251, id_cita_asignada=CIT-09399."
+      },
+      {
+        "id": "CIT-09399",
+        "detalle": "Cita CIT-09399: fecha=2026-09-28, estado=asistida, servicio=Endocrinología, mismo seguimiento, id_cita_origen=CIT-09251."
+      }
+    ],
+    "datos_faltantes": []
+  },
+  "error": null,
+  "auditoria": {
+    "modelo": "gemini-3.5-flash-lite",
+    "fecha_corte": "2026-11-20",
+    "herramientas": [
+      {
+        "herramienta": "consultar_contexto",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_citas",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_solicitudes",
+        "argumentos": {}
+      }
+    ],
+    "registros_consultados": [
+      "CIT-06759",
+      "CIT-07240",
+      "CIT-07744",
+      "CIT-08235",
+      "CIT-08745",
+      "CIT-09251",
+      "CIT-09399",
+      "CIT-09820",
+      "SOL-2881"
+    ],
+    "validacion_salida": "aceptada",
+    "tokens_entrada": 7987,
+    "tokens_salida": 264,
+    "latencia_ms": 44275
+  }
+}

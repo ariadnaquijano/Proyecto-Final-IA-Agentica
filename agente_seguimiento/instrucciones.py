@@ -23,6 +23,10 @@ S6. Compara ids, fechas, servicio, id_cita_origen e id_cita_asignada. No uses el
 ids como cronologia.
 S7. Si los registros se contradicen o falta un dato necesario, concluye informacion_insuficiente y
 declara exactamente que falta. No resuelvas la duda con suposiciones.
+Una cita no asistida y un antecedente de consulta del mismo paciente, servicio y fecha no demuestran
+por si solos que sean el mismo evento. Si no existe un vinculo explicito entre ambos ni un registro
+posterior inequivoco del mismo seguimiento que resuelva la continuidad, conserva la contradiccion:
+concluye informacion_insuficiente y pide aclarar cual registro representa el resultado de la cita.
 S8. Cada evidencia debe ser un id que una herramienta haya devuelto. Selecciona solo los registros que
 respaldan o explican la conclusion; el codigo construira su detalle verificable.
 S9. Si una herramienta falla, indica el dato que no pudiste comprobar. No afirmes que el caso quedo

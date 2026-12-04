@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "id_ejecucion": "928eaa7c-246d-4f7f-bf11-13350427ad6f",
+  "estado": "ok",
+  "reporte": {
+    "id_caso": "CASO-C01",
+    "id_paciente": "P-0001",
+    "id_seguimiento": "SEG-0001",
+    "conclusion": "seguimiento_completado",
+    "evidencia": [
+      {
+        "id": "CIT-09268",
+        "detalle": "Cita CIT-09268: fecha=2026-09-07, estado=asistida, servicio=Endocrinología, mismo seguimiento, id_cita_origen=null."
+      }
+    ],
+    "datos_faltantes": []
+  },
+  "error": null,
+  "auditoria": {
+    "modelo": "gemini-3.5-flash-lite",
+    "fecha_corte": "2026-11-20",
+    "herramientas": [
+      {
+        "herramienta": "consultar_contexto",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_citas",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_solicitudes",
+        "argumentos": {}
+      },
+      {
+        "herramienta": "consultar_atenciones",
+        "argumentos": {
+          "desde": "2026-09-07",
+          "servicio": "Endocrinología"
+        }
+      }
+    ],
+    "registros_consultados": [
+      "CIT-06791",
+      "CIT-07270",
+      "CIT-07778",
+      "CIT-08259",
+      "CIT-08768",
+      "CIT-09268",
+      "CIT-09714"
+    ],
+    "validacion_salida": "aceptada",
+    "tokens_entrada": 10101,
+    "tokens_salida": 206,
+    "latencia_ms": 91367
+  }
+}

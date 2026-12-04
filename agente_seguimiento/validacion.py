@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import json
+import re
 
 from .datos import detalle_evidencia
 
 
 IDENTIFICADORES = ("id_caso", "id_paciente", "id_seguimiento")
+LONGITUD_MAXIMA_IDENTIFICADOR = 64
+PATRON_IDENTIFICADOR = re.compile(
+    rf"[A-Za-z0-9][A-Za-z0-9._-]{{0,{LONGITUD_MAXIMA_IDENTIFICADOR - 1}}}"
+)
 CONCLUSIONES = {
     "seguimiento_completado",
     "reprogramacion",
@@ -38,6 +43,16 @@ def _texto(valor, campo: str) -> str:
     return valor.strip()
 
 
+def _identificador(valor, campo: str) -> str:
+    texto = _texto(valor, campo)
+    if texto != valor or PATRON_IDENTIFICADOR.fullmatch(texto) is None:
+        raise ValueError(
+            f"{campo} debe ser un identificador de hasta {LONGITUD_MAXIMA_IDENTIFICADOR} "
+            "caracteres, sin espacios, usando solo letras ASCII, numeros, punto, guion o guion bajo"
+        )
+    return texto
+
+
 def validar_caso(caso) -> dict:
     if not isinstance(caso, dict):
         raise ValueError("El caso debe ser un objeto JSON")
@@ -46,7 +61,7 @@ def validar_caso(caso) -> dict:
         raise ValueError(f"Faltan campos del caso: {', '.join(sorted(faltantes))}")
     if caso.keys() - set(IDENTIFICADORES):
         raise ValueError("El caso solo admite id_caso, id_paciente e id_seguimiento")
-    return {campo: _texto(caso[campo], campo) for campo in IDENTIFICADORES}
+    return {campo: _identificador(caso[campo], campo) for campo in IDENTIFICADORES}
 
 
 def validar_y_normalizar_reporte(reporte, caso: dict, consultados: dict[str, dict]) -> dict:

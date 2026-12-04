@@ -27,6 +27,8 @@ from . import adaptador, contrato, db, reglas
 from .consultas import Consultas
 
 VEREDICTOS = ("coherente", "no_coherente", "informacion_insuficiente")
+# Aprobar una tarea contra una de estas recomendaciones es una excepción: exige un motivo escrito.
+VEREDICTOS_NEGATIVOS = ("no_coherente", "informacion_insuficiente")
 # Un caso con otro contenido y el mismo id_caso sustituye al anterior, salvo si una persona ya
 # lo tiene para decidir o ya lo decidió.
 NO_REEMPLAZABLES = ("pendiente_aprobacion", "aprobada", "rechazada")
@@ -34,6 +36,13 @@ NO_REEMPLAZABLES = ("pendiente_aprobacion", "aprobada", "rechazada")
 
 def _caso(conn, id_caso):
     return conn.execute("SELECT * FROM casos WHERE id_caso = ?", (id_caso,)).fetchone()
+
+
+def veredicto_de(fila) -> str | None:
+    """Veredicto que guardó el agente para el caso, o None si no hay revisión."""
+    if fila is None or not fila["revision_json"]:
+        return None
+    return json.loads(fila["revision_json"]).get("veredicto")
 
 
 def _tarea_de(conn, id_caso):
@@ -163,7 +172,8 @@ def decidir(conn, id_caso, aprobar: bool, persona: str, comentario: str = "") ->
             return {"resultado": "no_admite_decision", "id_caso": id_caso, "estado": fila["estado"]}
         return None
 
-    respuesta = si_no_esta_pendiente(_caso(conn, id_caso))
+    fila = _caso(conn, id_caso)
+    respuesta = si_no_esta_pendiente(fila)
     if respuesta:
         return respuesta
     if not persona:
@@ -172,6 +182,13 @@ def decidir(conn, id_caso, aprobar: bool, persona: str, comentario: str = "") ->
     if not aprobar and not comentario:
         return {"resultado": "falta_dato", "id_caso": id_caso,
                 "errores": ["Un rechazo necesita el motivo."]}
+    veredicto = veredicto_de(fila)
+    excepcion = aprobar and veredicto in VEREDICTOS_NEGATIVOS
+    if excepcion and not comentario:
+        # El agente no recomienda la tarea: aprobarla es una excepción y debe quedar justificada.
+        return {"resultado": "falta_dato", "id_caso": id_caso, "veredicto": veredicto,
+                "errores": [f"El agente calificó la propuesta como {veredicto}. Para aprobarla hace "
+                            "falta escribir en el comentario el motivo de la excepción. No se registró nada."]}
 
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -213,9 +230,15 @@ def decidir(conn, id_caso, aprobar: bool, persona: str, comentario: str = "") ->
 
         conn.execute("UPDATE casos SET estado = 'aprobada', decidido_por = ?, decidido_en = ?, "
                      "comentario = ? WHERE id_caso = ?", (persona, db.ahora(), comentario, id_caso))
-        db.anotar(conn, id_caso, "aprobada", comentario, persona)
+        if excepcion:
+            db.anotar(conn, id_caso, f"aprobada_con_excepcion:{veredicto}", comentario, persona)
+        else:
+            db.anotar(conn, id_caso, "aprobada", comentario, persona)
         conn.execute("COMMIT")
-        return {"resultado": "aprobada", "id_caso": id_caso, "tarea": _tarea_de(conn, id_caso)}
+        salida = {"resultado": "aprobada", "id_caso": id_caso, "tarea": _tarea_de(conn, id_caso)}
+        if excepcion:
+            salida["excepcion"] = {"veredicto": veredicto, "motivo": comentario}
+        return salida
     except Exception:
         conn.execute("ROLLBACK")
         raise

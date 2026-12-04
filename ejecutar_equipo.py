@@ -18,7 +18,8 @@ def preguntar(info):
             break
     print("Nombre de quien decide: ", end="", file=sys.stderr, flush=True)
     persona = input().strip()
-    print("Comentario (obligatorio al rechazar): ", end="", file=sys.stderr, flush=True)
+    print("Comentario (obligatorio al rechazar o al aprobar contra la recomendación del agente): ",
+          end="", file=sys.stderr, flush=True)
     comentario = input().strip()
     return {"aprobar": respuesta == "s", "persona": persona, "comentario": comentario}
 

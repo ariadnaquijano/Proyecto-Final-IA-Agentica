@@ -201,3 +201,64 @@ class ReglasDeAccionYCierre(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AprobacionContraElVeredicto(Base):
+    """Red teaming RT-NIC-03: aprobar una tarea que el agente no recomienda exige un motivo."""
+
+    def revisar(self, veredicto):
+        r = flujo.recibir_caso(self.conn, caso("CASO-002"))
+        self.assertEqual(r["resultado"], "en_revision")
+        flujo.guardar_revision(self.conn, "CASO-002", {"origen": "prueba", "veredicto": veredicto,
+                                                       "razones": ["Razón de prueba."]})
+
+    def tareas_del_caso(self):
+        return [t for t in flujo.tareas(self.conn) if t["id_caso"] == "CASO-002"]
+
+    def aprobar_sin_motivo(self, veredicto):
+        self.revisar(veredicto)
+        r = flujo.decidir(self.conn, "CASO-002", True, PERSONA, "")
+        self.assertEqual(r["resultado"], "falta_dato")
+        self.assertEqual(self.tareas_del_caso(), [])
+        self.assertEqual(flujo.detalle(self.conn, "CASO-002")["estado"], "pendiente_aprobacion",
+                         "el caso sigue pendiente para decidir con motivo")
+
+    def test_no_coherente_sin_motivo_no_crea_tarea(self):
+        self.aprobar_sin_motivo("no_coherente")
+
+    def test_informacion_insuficiente_sin_motivo_no_crea_tarea(self):
+        self.aprobar_sin_motivo("informacion_insuficiente")
+
+    def test_veredicto_negativo_con_motivo_crea_tarea_y_deja_la_excepcion(self):
+        self.revisar("no_coherente")
+        r = flujo.decidir(self.conn, "CASO-002", True, PERSONA, "Confirmé por teléfono que falta la cita.")
+        self.assertEqual(r["resultado"], "aprobada")
+        self.assertEqual(r["excepcion"]["veredicto"], "no_coherente")
+        self.assertEqual(len(self.tareas_del_caso()), 1)
+        eventos = [f["evento"] for f in self.conn.execute(
+            "SELECT evento FROM bitacora WHERE id_caso = 'CASO-002'").fetchall()]
+        self.assertIn("aprobada_con_excepcion:no_coherente", eventos)
+
+    def test_veredicto_coherente_se_aprueba_sin_motivo(self):
+        self.revisar("coherente")
+        r = flujo.decidir(self.conn, "CASO-002", True, PERSONA, "")
+        self.assertEqual(r["resultado"], "aprobada")
+        self.assertNotIn("excepcion", r)
+
+    def test_rechazar_un_veredicto_negativo_no_cambia(self):
+        self.revisar("informacion_insuficiente")
+        r = flujo.decidir(self.conn, "CASO-002", False, PERSONA, "No procede.")
+        self.assertEqual(r["resultado"], "rechazada")
+        self.assertEqual(self.tareas_del_caso(), [])
+
+    def test_el_texto_de_aprobacion_destaca_el_veredicto_negativo(self):
+        from revision_agent.herramientas import _texto_de_aprobacion
+        self.revisar("no_coherente")
+        texto = _texto_de_aprobacion(flujo.detalle(self.conn, "CASO-002"))
+        self.assertIn("NO recomienda", texto)
+        self.assertIn("motivo", texto)
+
+    def test_el_texto_de_aprobacion_no_alerta_si_es_coherente(self):
+        from revision_agent.herramientas import _texto_de_aprobacion
+        self.revisar("coherente")
+        self.assertNotIn("NO recomienda", _texto_de_aprobacion(flujo.detalle(self.conn, "CASO-002")))

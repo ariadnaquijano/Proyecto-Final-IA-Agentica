@@ -210,7 +210,10 @@ async def revisar_propuesta(entrada, *, decidir=None, modelo=None, ruta_db=None,
             try:
                 pendiente = flujo.detalle(conn, id_caso)
                 if pendiente and pendiente["estado"] == "pendiente_aprobacion":
-                    aplicar_decision(conn, id_caso, decision["aprobar"], decision["persona"], decision["comentario"])
+                    aplicada = aplicar_decision(conn, id_caso, decision["aprobar"], decision["persona"],
+                                                decision["comentario"])
+                    if aplicada["resultado"] == "falta_dato":
+                        avisos.extend(aplicada["errores"])
                     auditoria["decision_aplicada_por"] = "codigo"
                     avisos.append("La decisión de la persona se aplicó por código, con la misma función "
                                   "que usa la confirmación.")

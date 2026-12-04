@@ -1,0 +1,20 @@
+# Lo que no entra en la imagen de despliegue.
+.git
+**/.env
+**/.venv
+**/venv
+**/__pycache__
+**/.adk
+**/.DS_Store
+**/*.db
+**/*.db-journal
+**/*.pdf
+**/*.png
+bernardo/chroma_db
+resultados_equipo
+evaluacion_equipo
+pruebas_equipo
+redteam_nicolas
+trazas
+casos_agente3
+redteam_defensa_ariadna

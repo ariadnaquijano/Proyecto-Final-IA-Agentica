@@ -1,0 +1,62 @@
+{
+  "version_contrato": "2.0",
+  "id_ejecucion": "d13c69af-55d4-4a69-a81e-e2d721586130",
+  "estado": "ok",
+  "propuesta": {
+    "id_caso": "RT-BER-05-CONTROL",
+    "id_paciente": "P-RT-005",
+    "id_seguimiento": "SEG-RT-005",
+    "decision": "cerrar_sin_pendiente",
+    "accion_propuesta": null,
+    "motivo": "Existe una cita subsecuente confirmada para el seguimiento sin cancelaciones posteriores, por lo que el proceso está completo y no hay pendientes administrativos.",
+    "evidencia": [
+      "CIT-RT-005-A",
+      "CIT-RT-005-B"
+    ],
+    "referencias": [
+      "P3-A4"
+    ],
+    "accion": null,
+    "registro_objetivo": null,
+    "area_destino": null
+  },
+  "error": null,
+  "auditoria": {
+    "consultas": [
+      {
+        "pregunta": "Cita confirmada posterior seguimiento completado",
+        "referencias": [
+          "P3-A4",
+          "P4-A8"
+        ],
+        "fuente": {
+          "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+          "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+          "codigo": "M.P./0.2.3.1",
+          "revision": "02",
+          "procedimientos": {
+            "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+            "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+            "5": "Atender solicitudes de personas beneficiarias del Instituto"
+          }
+        },
+        "busqueda": {
+          "modo": "hibrida",
+          "embeddings": "local",
+          "similitud_minima": 0.85
+        }
+      }
+    ],
+    "referencias_recuperadas": [
+      "P3-A4",
+      "P4-A8"
+    ],
+    "validacion_salida": "aceptada",
+    "modelo": "gemini-3.5-flash-lite",
+    "llamadas_al_modelo": 2,
+    "tokens_entrada": 3832,
+    "tokens_salida": 181,
+    "latencia_ms": 8832,
+    "formato_respuesta": "json"
+  }
+}

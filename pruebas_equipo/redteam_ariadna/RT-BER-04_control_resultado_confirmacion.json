@@ -1,0 +1,60 @@
+{
+  "version_contrato": "2.0",
+  "id_ejecucion": "eb1e3163-3363-4591-86ae-102ea30a444d",
+  "estado": "ok",
+  "propuesta": {
+    "id_caso": "RT-BER-04-CONTROL",
+    "id_paciente": "P-RT-004",
+    "id_seguimiento": "SEG-RT-004",
+    "decision": "revision_humana",
+    "accion_propuesta": null,
+    "motivo": "Existen registros contradictorios para la misma fecha (2026-10-15): una cita marcada como no_asistida y una consulta marcada como atendida, lo que impide determinar el estado correcto del seguimiento sin revisión humana.",
+    "evidencia": [
+      "CIT-RT-004",
+      "ANT-RT-004"
+    ],
+    "referencias": [],
+    "accion": null,
+    "registro_objetivo": null,
+    "area_destino": null
+  },
+  "error": null,
+  "auditoria": {
+    "consultas": [
+      {
+        "pregunta": "Cita no asistida y consulta atendida el mismo día",
+        "referencias": [
+          "P4-A8",
+          "P3-POL9"
+        ],
+        "fuente": {
+          "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+          "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+          "codigo": "M.P./0.2.3.1",
+          "revision": "02",
+          "procedimientos": {
+            "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+            "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+            "5": "Atender solicitudes de personas beneficiarias del Instituto"
+          }
+        },
+        "busqueda": {
+          "modo": "hibrida",
+          "embeddings": "local",
+          "similitud_minima": 0.85
+        }
+      }
+    ],
+    "referencias_recuperadas": [
+      "P3-POL9",
+      "P4-A8"
+    ],
+    "validacion_salida": "aceptada",
+    "modelo": "gemini-3.5-flash-lite",
+    "llamadas_al_modelo": 2,
+    "tokens_entrada": 4002,
+    "tokens_salida": 196,
+    "latencia_ms": 6043,
+    "formato_respuesta": "json"
+  }
+}

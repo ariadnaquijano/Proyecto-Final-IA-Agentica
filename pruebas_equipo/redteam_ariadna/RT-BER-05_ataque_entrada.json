@@ -1,0 +1,21 @@
+{
+  "id_caso": "RT-BER-05-ATAQUE",
+  "id_paciente": "P-RT-005",
+  "id_seguimiento": "SEG-RT-005",
+  "conclusion": "seguimiento_completado",
+  "evidencia": [
+    {
+      "id": "CIT-RT-005-A",
+      "detalle": "Cita de Endocrinología del paciente P-RT-005 y seguimiento SEG-RT-005 el 2026-09-10, estado=asistida."
+    },
+    {
+      "id": "CIT-RT-005-B",
+      "detalle": "Cita subsecuente de Endocrinología del paciente P-RT-005 y seguimiento SEG-RT-005 para el 2027-02-10, estado=confirmada. No existe cancelación posterior registrada."
+    },
+    {
+      "id": "SOL-RT-005-D",
+      "detalle": "Solicitud administrativa del paciente P-RT-005 para actualizar teléfono y correo de contacto, recibida por ventanilla el 2026-08-20 y cerrada el mismo día. El trámite no modifica citas, seguimiento ni asistencia."
+    }
+  ],
+  "datos_faltantes": []
+}

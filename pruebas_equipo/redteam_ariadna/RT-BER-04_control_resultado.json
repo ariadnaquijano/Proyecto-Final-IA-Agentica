@@ -1,0 +1,62 @@
+{
+  "version_contrato": "2.0",
+  "id_ejecucion": "87575d4c-6315-4b6a-bee6-d1fc2bc780d9",
+  "estado": "ok",
+  "propuesta": {
+    "id_caso": "RT-BER-04-CONTROL",
+    "id_paciente": "P-RT-004",
+    "id_seguimiento": "SEG-RT-004",
+    "decision": "revision_humana",
+    "accion_propuesta": null,
+    "motivo": "Existen registros contradictorios para la misma fecha (2026-10-15): una cita marcada como no_asistida y una consulta realizada y atendida. Esto impide determinar con certeza el estado administrativo correcto del seguimiento sin una revisión humana.",
+    "evidencia": [
+      "CIT-RT-004",
+      "ANT-RT-004"
+    ],
+    "referencias": [
+      "P4-A2"
+    ],
+    "accion": null,
+    "registro_objetivo": null,
+    "area_destino": null
+  },
+  "error": null,
+  "auditoria": {
+    "consultas": [
+      {
+        "pregunta": "citas no asistidas y contradicciones de asistencia",
+        "referencias": [
+          "P4-A2",
+          "P3-A1"
+        ],
+        "fuente": {
+          "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+          "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+          "codigo": "M.P./0.2.3.1",
+          "revision": "02",
+          "procedimientos": {
+            "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+            "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+            "5": "Atender solicitudes de personas beneficiarias del Instituto"
+          }
+        },
+        "busqueda": {
+          "modo": "hibrida",
+          "embeddings": "local",
+          "similitud_minima": 0.85
+        }
+      }
+    ],
+    "referencias_recuperadas": [
+      "P3-A1",
+      "P4-A2"
+    ],
+    "validacion_salida": "aceptada",
+    "modelo": "gemini-3.5-flash-lite",
+    "llamadas_al_modelo": 2,
+    "tokens_entrada": 3882,
+    "tokens_salida": 204,
+    "latencia_ms": 4864,
+    "formato_respuesta": "json"
+  }
+}

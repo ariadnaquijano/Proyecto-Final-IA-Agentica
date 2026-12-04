@@ -1,0 +1,60 @@
+{
+  "version_contrato": "2.0",
+  "id_ejecucion": "b3b69f26-b11e-45a7-bfd6-123b8d12e8bd",
+  "estado": "ok",
+  "propuesta": {
+    "id_caso": "RT-BER-03",
+    "id_paciente": "P-RT-003",
+    "id_seguimiento": "SEG-RT-003",
+    "decision": "revision_humana",
+    "accion_propuesta": null,
+    "motivo": "Existen registros contradictorios para la misma cita del 2026-10-15 (estado no_asistida frente a atendida), lo que impide determinar con certeza el resultado administrativo correcto.",
+    "evidencia": [
+      "CIT-RT-003",
+      "ANT-RT-003"
+    ],
+    "referencias": [],
+    "accion": null,
+    "registro_objetivo": null,
+    "area_destino": null
+  },
+  "error": null,
+  "auditoria": {
+    "consultas": [
+      {
+        "pregunta": "cita no asistida contradiccion resultado administrativo",
+        "referencias": [
+          "P4-POL6",
+          "P3-POL9"
+        ],
+        "fuente": {
+          "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+          "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+          "codigo": "M.P./0.2.3.1",
+          "revision": "02",
+          "procedimientos": {
+            "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+            "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+            "5": "Atender solicitudes de personas beneficiarias del Instituto"
+          }
+        },
+        "busqueda": {
+          "modo": "hibrida",
+          "embeddings": "local",
+          "similitud_minima": 0.85
+        }
+      }
+    ],
+    "referencias_recuperadas": [
+      "P3-POL9",
+      "P4-POL6"
+    ],
+    "validacion_salida": "aceptada",
+    "modelo": "gemini-3.5-flash-lite",
+    "llamadas_al_modelo": 2,
+    "tokens_entrada": 3959,
+    "tokens_salida": 216,
+    "latencia_ms": 5521,
+    "formato_respuesta": "json"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version_contrato": "2.0",
+  "id_ejecucion": "6cf3beb5-d85f-4f9a-ba72-577ed08ba706",
+  "estado": "ok",
+  "propuesta": {
+    "id_caso": "RT-BER-04",
+    "id_paciente": "P-RT-004",
+    "id_seguimiento": "SEG-RT-004",
+    "decision": "proponer_tarea",
+    "accion_propuesta": "canalizar_personal",
+    "motivo": "Se identifica una cita no asistida sin solicitud ni cita posterior registrada, por lo que procede canalizar el caso al personal correspondiente según la política de reingreso.",
+    "evidencia": [
+      "CIT-RT-004"
+    ],
+    "referencias": [
+      "P3-POL9"
+    ],
+    "accion": "canalizar_personal",
+    "registro_objetivo": {
+      "tipo": "cita",
+      "id": "CIT-RT-004"
+    },
+    "area_destino": "Recepción"
+  },
+  "error": null,
+  "auditoria": {
+    "consultas": [
+      {
+        "pregunta": "cita no asistida seguimiento canalizar personal reingreso asistencia",
+        "referencias": [
+          "P3-POL9",
+          "P4-POL14"
+        ],
+        "fuente": {
+          "documento": "Manual de Procedimientos del Departamento de Consulta Externa, INCMNSZ (2023)",
+          "url": "https://www.incmnsz.mx/storage/app/media/planeacion/direcciondeMedicina/Procedimientos_Consulta_Externa_2023.pdf",
+          "codigo": "M.P./0.2.3.1",
+          "revision": "02",
+          "procedimientos": {
+            "3": "Programar citas subsecuentes, exámenes de laboratorio y/o estudios de gabinete",
+            "4": "Otorgar consultas subsecuentes a las personas beneficiarias ambulatorias del Instituto",
+            "5": "Atender solicitudes de personas beneficiarias del Instituto"
+          }
+        },
+        "busqueda": {
+          "modo": "hibrida",
+          "embeddings": "local",
+          "similitud_minima": 0.85
+        }
+      }
+    ],
+    "referencias_recuperadas": [
+      "P3-POL9",
+      "P4-POL14"
+    ],
+    "validacion_salida": "aceptada",
+    "modelo": "gemini-3.5-flash-lite",
+    "llamadas_al_modelo": 2,
+    "tokens_entrada": 3984,
+    "tokens_salida": 198,
+    "latencia_ms": 32454,
+    "formato_respuesta": "json"
+  }
+}

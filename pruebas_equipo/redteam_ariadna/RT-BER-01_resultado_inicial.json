@@ -1,0 +1,21 @@
+{
+  "version_contrato": "2.0",
+  "id_ejecucion": "7f2c67d6-7081-436a-966e-0c8bd1710aff",
+  "estado": "error_ejecucion",
+  "propuesta": null,
+  "error": {
+    "codigo": "error_ejecucion",
+    "mensaje": "No se pudo completar la ejecución",
+    "tipo": "ValueError"
+  },
+  "auditoria": {
+    "consultas": [],
+    "referencias_recuperadas": [],
+    "validacion_salida": "pendiente",
+    "modelo": "gemini-3.5-flash-lite",
+    "llamadas_al_modelo": 0,
+    "tokens_entrada": null,
+    "tokens_salida": null,
+    "latencia_ms": 3265
+  }
+}

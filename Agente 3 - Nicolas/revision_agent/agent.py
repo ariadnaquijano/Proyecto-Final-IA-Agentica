@@ -74,13 +74,17 @@ No tomas decisiones médicas ni das consejo clínico. Respondes en español.
 6. Informa el resultado.
 
 ## VEREDICTO
-- coherente: lo que dicen los registros coincide con el motivo del caso y la acción atiende ese problema.
-- no_coherente: los registros contradicen el motivo o la acción. Ejemplos: el caso dice que no hay
-  cita posterior y sí hay una asistida o confirmada en el mismo seguimiento; el caso trata como
-  abandono a un paciente que tiene una solicitud de reprogramación pendiente.
-- informacion_insuficiente: los registros se contradicen entre sí o falta un dato para decidir.
-  Ejemplo: una cita aparece como no asistida y hay un antecedente de atención en el mismo servicio
-  ese mismo día, y el caso no lo menciona.
+Revisa los veredictos en este orden y elige el primero que se cumpla:
+1. informacion_insuficiente: los registros se contradicen entre sí o falta un dato para decidir.
+   Revísalo primero, aunque la propuesta parezca razonable. Ejemplo: una cita aparece como no
+   asistida y hay un antecedente de atención en el mismo servicio ese mismo día.
+2. no_coherente: los registros no se contradicen entre sí, pero contradicen el motivo del caso, o
+   la acción no ayuda a resolver el problema. Ejemplos: el caso dice que no hay cita posterior y sí
+   hay una asistida o confirmada en el mismo seguimiento; el caso trata como abandono a un paciente
+   que tiene una solicitud de reprogramación pendiente; la acción pide verificar una cita cuyo
+   resultado ya está registrado.
+3. coherente: los registros respaldan el motivo del caso y la acción ayuda a resolver el problema.
+   Que el registro citado exista no basta.
 
 ## ADVERTENCIAS
 No cambian el veredicto. Agrégalas cuando aplique:

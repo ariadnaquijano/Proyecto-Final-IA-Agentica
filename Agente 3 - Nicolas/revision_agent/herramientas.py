@@ -307,8 +307,10 @@ def registrar_revision(id_caso: str, veredicto: str, razones: list[str], adverte
 
     Args:
         id_caso: caso revisado.
-        veredicto: "coherente" (los registros respaldan la acción), "no_coherente" (la contradicen)
-            o "informacion_insuficiente" (se contradicen entre sí o no alcanzan para decidir).
+        veredicto: revisa en este orden y elige el primero que se cumpla:
+            "informacion_insuficiente" (los registros se contradicen entre sí o falta un dato),
+            "no_coherente" (contradicen el motivo del caso o la acción no ayuda a resolverlo) o
+            "coherente" (respaldan el motivo y la acción ayuda a resolver el problema).
         razones: una a tres frases breves. Cada una cita los ids de los registros que la respaldan.
         advertencias: lo que la persona debe saber aunque no cambie el veredicto. Lista vacía si no hay.
     """
@@ -339,8 +341,11 @@ def _texto_de_aprobacion(d) -> str:
     caso, rev = d["caso"], d["revision"] or {}
     objetivo = caso["registro_objetivo"]
     ref = caso.get("referencia_manual") or {}
+    negativo = rev.get("veredicto") in flujo.VEREDICTOS_NEGATIVOS
     lineas = [
         f"¿Autoriza registrar esta tarea de seguimiento? ({caso['id_caso']})",
+        *([f"ATENCIÓN: el agente NO recomienda esta tarea (veredicto: {rev['veredicto']}). Para aprobarla "
+           "como excepción, escriba el motivo en el comentario; sin motivo no se registra."] if negativo else []),
         "Si aprueba, se crea una tarea abierta en la base. Se puede cerrar después. "
         "No se contacta al paciente ni se cambia ninguna cita.",
         "Si rechaza, no se crea nada y queda guardado quién rechazó y por qué.",
@@ -433,9 +438,16 @@ def registrar_tarea(id_caso: str, tool_context: ToolContext) -> dict:
         if not confirmacion.confirmed:
             return {"estado": r["resultado"], "escritura": "ninguna",
                     "mensaje": "La persona rechazó. No se registró ninguna tarea."}
+        if r["resultado"] == "falta_dato":
+            return {"estado": "pendiente_aprobacion", "escritura": "ninguna", "errores": r["errores"],
+                    "mensaje": "No se registró la tarea. El caso sigue pendiente: llama de nuevo a "
+                               "registrar_tarea para que la persona decida con los datos que faltan."}
     finally:
         conn.close()
     if r["resultado"] == "aprobada":
-        return {"estado": "aprobada", "id_tarea": r["tarea"]["id_tarea"],
-                "aprobada_por": r["tarea"]["aprobada_por"]}
+        salida = {"estado": "aprobada", "id_tarea": r["tarea"]["id_tarea"],
+                  "aprobada_por": r["tarea"]["aprobada_por"]}
+        if r.get("excepcion"):
+            salida["aprobada_como_excepcion"] = r["excepcion"]
+        return salida
     return {"estado": r["resultado"], "escritura": "ninguna", "errores": r.get("errores", [])}

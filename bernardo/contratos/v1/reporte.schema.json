@@ -51,7 +51,7 @@
             "pattern": "\\S"
           }
         },
-        "additionalProperties": true
+        "additionalProperties": false
       }
     },
     "datos_faltantes": {
@@ -63,5 +63,5 @@
       }
     }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

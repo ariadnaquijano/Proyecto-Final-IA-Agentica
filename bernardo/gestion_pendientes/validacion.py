@@ -1,6 +1,7 @@
 """Contrato JSON compartido por el agente y la comprobación local, sin ADK."""
 
 import json
+import re
 
 from .manual import MANUAL
 
@@ -43,14 +44,15 @@ def _campos(objeto, requeridos, nombre, exactos=False):
 
 def validar_reporte(reporte):
     """Valida el reporte de Ariadna antes de consultar al modelo."""
-    _campos(reporte, (*IDENTIFICADORES, "conclusion", "evidencia", "datos_faltantes"), "reporte")
+    _campos(reporte, (*IDENTIFICADORES, "conclusion", "evidencia", "datos_faltantes"),
+            "reporte", exactos=True)
     for campo in (*IDENTIFICADORES, "conclusion"):
         _texto(reporte[campo], campo)
     if not isinstance(reporte["evidencia"], list):
         raise ValueError("evidencia debe ser una lista")
     vistos = set()
     for evidencia in reporte["evidencia"]:
-        _campos(evidencia, ("id", "detalle"), "evidencia")
+        _campos(evidencia, ("id", "detalle"), "evidencia", exactos=True)
         _texto(evidencia["id"], "evidencia.id")
         _texto(evidencia["detalle"], "evidencia.detalle")
         if evidencia["id"] in vistos:
@@ -60,6 +62,41 @@ def validar_reporte(reporte):
         raise ValueError("datos_faltantes debe ser una lista")
     for dato in reporte["datos_faltantes"]:
         _texto(dato, "datos_faltantes")
+
+
+def contradiccion_asistencia(reporte):
+    """Detecta cita no asistida y consulta del mismo servicio y día en la evidencia.
+
+    Solo usa identificadores, fechas, estados y servicio explícitos. Si faltan esos
+    campos, no infiere una contradicción a partir de texto ambiguo.
+    """
+    def campos(item):
+        detalle = item["detalle"]
+        fecha = re.search(r"(?:fecha=|\bel\s+)(\d{4}-\d{2}-\d{2})\b", detalle, re.I)
+        servicio = re.search(r"servicio=([^,.;]+)", detalle, re.I)
+        if servicio is None:
+            servicio = re.search(r"^(?:Cita|Consulta) de (.+?) del paciente\b", detalle, re.I)
+        return (fecha.group(1), servicio.group(1).strip().casefold()) if fecha and servicio else None
+
+    citas = {}
+    consultas = {}
+    for item in reporte["evidencia"]:
+        identificador = item["id"]
+        detalle = item["detalle"]
+        clave = campos(item)
+        if clave is None:
+            continue
+        if identificador.startswith("CIT-") and re.search(r"\bestado=no_asistida\b", detalle, re.I):
+            citas.setdefault(clave, identificador)
+        elif identificador.startswith("ANT-") and (
+            re.search(r"\btipo_atencion=consulta\b", detalle, re.I)
+            or re.search(r"\bestado=atendida\b", detalle, re.I)
+        ):
+            consultas.setdefault(clave, identificador)
+    for clave, cita in citas.items():
+        if clave in consultas:
+            return cita, consultas[clave]
+    return None
 
 
 def validar(reporte, propuesta):

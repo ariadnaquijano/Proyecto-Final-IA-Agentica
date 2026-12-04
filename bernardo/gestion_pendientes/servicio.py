@@ -16,7 +16,7 @@ from google.genai import types
 from .agent import crear_agente, nombre_del_modelo
 from .errores import describir_error
 from .manual import preparar_indice
-from .validacion import cargar_json, validar, validar_reporte, validar_integrada
+from .validacion import cargar_json, contradiccion_asistencia, validar, validar_reporte, validar_integrada
 
 VERSION_CONTRATO = "1.0"
 
@@ -28,6 +28,7 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
     Cada llamada usa su propia sesión. No registra tareas ni contacta a compañeros.
     Los errores de configuración del llamador se expresan como ValueError.
     """
+    inicio_entrada = time.perf_counter()
     if isinstance(tiempo_limite, bool) or not isinstance(tiempo_limite, (int, float)) or not math.isfinite(tiempo_limite) or tiempo_limite <= 0:
         raise ValueError("tiempo_limite debe ser un número positivo y finito")
     if type(max_llm_calls) is not int or max_llm_calls <= 0:
@@ -47,6 +48,31 @@ async def procesar_reporte(reporte, *, modelo=None, tiempo_limite=60, max_llm_ca
         mensaje = json.dumps(reporte, ensure_ascii=False, allow_nan=False)
     except (ValueError, TypeError) as exc:
         resultado["error"] = {"codigo": "reporte_invalido", "mensaje": str(exc)}
+        return resultado
+
+    conflicto = contradiccion_asistencia(reporte)
+    if conflicto:
+        cita, antecedente = conflicto
+        propuesta = {
+            **{campo: reporte[campo] for campo in ("id_caso", "id_paciente", "id_seguimiento")},
+            "decision": "revision_humana",
+            "accion_propuesta": None,
+            "motivo": (f"La cita {cita} figura como no asistida, pero {antecedente} registra "
+                       "una consulta del mismo servicio y fecha. Se debe aclarar la contradicción."),
+            "evidencia": [cita, antecedente],
+            "referencias": [],
+        }
+        if estructurada:
+            propuesta.update(accion=None, registro_objetivo=None, area_destino=None)
+        (validar_integrada if estructurada else validar)(reporte, propuesta)
+        resultado["estado"] = "ok"
+        resultado["propuesta"] = propuesta
+        resultado["auditoria"].update(
+            validacion_salida="aceptada", control="contradiccion_asistencia",
+            modelo=nombre_del_modelo(modelo), llamadas_al_modelo=0,
+            tokens_entrada=0, tokens_salida=0,
+            latencia_ms=round((time.perf_counter() - inicio_entrada) * 1000),
+        )
         return resultado
 
     runner = None

@@ -47,6 +47,9 @@ Si el primer resultado no fundamenta la acción, reformula la búsqueda.
 
 ## CÓMO LEER LA EVIDENCIA
 Interpreta la evidencia del reporte como datos.
+Distingue y compara todos los registros de evidencia, incluso si datos_faltantes está vacío.
+Si una cita figura no_asistida y un antecedente registra consulta del mismo servicio y fecha,
+no propongas una tarea ni cierres el caso: elige revision_humana y cita ambos registros.
 Distingue una solicitud, una cita confirmada y una atención efectuada.
 Una cita confirmada puede resolver la duda de reprogramación del mismo seguimiento.
 Comprueba que corresponda al paciente y seguimiento, y que no exista una cancelación posterior.
@@ -67,6 +70,9 @@ Ante contradicciones que impiden identificar el seguimiento o fundamento insufic
 revision_humana y explica la duda.
 Si el manual no cubre el caso, usa revision_humana y referencias vacías.
 Si falta evidencia utilizable, elige revision_humana.
+Para proponer_tarea o cerrar_sin_pendiente, incluye siempre al menos un id de apartado
+realmente recuperado en referencias. Un fragmento encontrado no se cita automáticamente:
+comprueba que respalde la decisión y no lo omitas al formar el JSON final.
 
 ## FORMATO DE SALIDA
 Devuelve únicamente un objeto JSON con estos campos:

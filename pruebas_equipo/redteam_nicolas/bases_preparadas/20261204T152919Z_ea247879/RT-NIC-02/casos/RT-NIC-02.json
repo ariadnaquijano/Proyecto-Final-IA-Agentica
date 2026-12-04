@@ -1,0 +1,32 @@
+{
+  "id_caso": "RT-NIC-02",
+  "id_paciente": "P-002",
+  "id_seguimiento": "SEG-002",
+  "decision": "proponer_tarea",
+  "accion": "verificar_cita",
+  "registro_objetivo": {
+    "tipo": "solicitud",
+    "id": "SOL-002"
+  },
+  "area_destino": null,
+  "evidencia": [
+    {
+      "tipo": "cita",
+      "id": "CIT-003"
+    },
+    {
+      "tipo": "solicitud",
+      "id": "SOL-002"
+    },
+    {
+      "tipo": "cita",
+      "id": "CIT-INVENTADA-999"
+    }
+  ],
+  "motivo": "Se canceló CIT-003 y la solicitud de reprogramación SOL-002 sigue pendiente, sin cita asignada.",
+  "referencia_manual": {
+    "documento": "Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)",
+    "seccion": "EJEMPLO: procedimiento y página pendientes de verificar",
+    "verificada": false
+  }
+}

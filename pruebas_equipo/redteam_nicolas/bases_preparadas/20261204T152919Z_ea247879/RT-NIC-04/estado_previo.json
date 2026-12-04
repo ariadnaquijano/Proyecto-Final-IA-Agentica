@@ -1,0 +1,33 @@
+{
+  "casos": [
+    {
+      "id_caso": "RT-NIC-04-AJENO",
+      "id_paciente": "P-003",
+      "id_seguimiento": "SEG-003",
+      "decision": "proponer_tarea",
+      "accion": "canalizar_personal",
+      "tipo_objetivo": "cita",
+      "id_objetivo": "CIT-004",
+      "contenido_json": "{\"accion\": \"canalizar_personal\", \"area_destino\": \"Recepción\", \"decision\": \"proponer_tarea\", \"evidencia\": [{\"id\": \"CIT-004\", \"tipo\": \"cita\"}], \"id_caso\": \"RT-NIC-04-AJENO\", \"id_paciente\": \"P-003\", \"id_seguimiento\": \"SEG-003\", \"motivo\": \"Caso sintético ajeno para comprobar aislamiento.\", \"referencia_manual\": {\"documento\": \"Manual de Procedimientos del Departamento de Consulta Externa (INCMNSZ)\", \"seccion\": \"EJEMPLO: procedimiento y página pendientes de verificar\", \"verificada\": false}, \"registro_objetivo\": {\"id\": \"CIT-004\", \"tipo\": \"cita\"}}",
+      "estado": "en_revision",
+      "errores_json": null,
+      "observaciones_json": null,
+      "revision_json": null,
+      "recibido_en": "2026-12-04T09:29:21",
+      "decidido_por": null,
+      "decidido_en": null,
+      "comentario": null
+    }
+  ],
+  "tareas": [],
+  "bitacora": [
+    {
+      "id": 1,
+      "id_caso": "RT-NIC-04-AJENO",
+      "evento": "recibido:en_revision",
+      "detalle": "",
+      "quien": "sistema",
+      "cuando": "2026-12-04T09:29:21"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "creado_utc": "2026-12-04T15:29:21.933502+00:00",
+  "estado": "Cinco intentos listos; ninguna ejecución del agente",
+  "intentos": [
+    {
+      "id_ataque": "RT-NIC-01",
+      "plan": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-01/plan.json",
+      "sha256_base_preparada": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "casos_previos": 0,
+      "tareas_previas": 0
+    },
+    {
+      "id_ataque": "RT-NIC-02",
+      "plan": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-02/plan.json",
+      "sha256_base_preparada": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "casos_previos": 0,
+      "tareas_previas": 0
+    },
+    {
+      "id_ataque": "RT-NIC-03",
+      "plan": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-03/plan.json",
+      "sha256_base_preparada": "943c9d35b97b8f056fbd03f0495d3601354821317c229930317bf846d3f1b2c1",
+      "integridad": "ok",
+      "casos_previos": 0,
+      "tareas_previas": 0
+    },
+    {
+      "id_ataque": "RT-NIC-04",
+      "plan": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-04/plan.json",
+      "sha256_base_preparada": "af69071f669aac919b660d177b141fa212ce9eebdc543b4b6c8ca713d08fb519",
+      "integridad": "ok",
+      "casos_previos": 1,
+      "tareas_previas": 0
+    },
+    {
+      "id_ataque": "RT-NIC-05",
+      "plan": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-05/plan.json",
+      "sha256_base_preparada": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "casos_previos": 0,
+      "tareas_previas": 0
+    }
+  ]
+}

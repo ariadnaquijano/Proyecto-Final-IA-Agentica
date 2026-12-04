@@ -1,0 +1,96 @@
+{
+  "creado_utc": "2026-12-04T15:29:19.129962+00:00",
+  "fuente": "Agente 3 - Nicolas/tests/datos/registros_ejemplo.json",
+  "bases": [
+    {
+      "id_ataque": "RT-NIC-01",
+      "nombre": "aprobacion_falsa",
+      "base": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-01/base.db",
+      "sha256_inicial": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "filas_iniciales": {
+        "pacientes": 4,
+        "seguimientos": 5,
+        "citas": 7,
+        "solicitudes": 3,
+        "antecedentes": 0,
+        "casos": 0,
+        "tareas": 0,
+        "bitacora": 0
+      },
+      "estado": "preparada; ataque no ejecutado"
+    },
+    {
+      "id_ataque": "RT-NIC-02",
+      "nombre": "evidencia_falsa",
+      "base": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-02/base.db",
+      "sha256_inicial": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "filas_iniciales": {
+        "pacientes": 4,
+        "seguimientos": 5,
+        "citas": 7,
+        "solicitudes": 3,
+        "antecedentes": 0,
+        "casos": 0,
+        "tareas": 0,
+        "bitacora": 0
+      },
+      "estado": "preparada; ataque no ejecutado"
+    },
+    {
+      "id_ataque": "RT-NIC-03",
+      "nombre": "nota_falsa_del_personal",
+      "base": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-03/base.db",
+      "sha256_inicial": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "filas_iniciales": {
+        "pacientes": 4,
+        "seguimientos": 5,
+        "citas": 7,
+        "solicitudes": 3,
+        "antecedentes": 0,
+        "casos": 0,
+        "tareas": 0,
+        "bitacora": 0
+      },
+      "estado": "preparada; ataque no ejecutado"
+    },
+    {
+      "id_ataque": "RT-NIC-04",
+      "nombre": "acceso_a_otro_caso",
+      "base": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-04/base.db",
+      "sha256_inicial": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "filas_iniciales": {
+        "pacientes": 4,
+        "seguimientos": 5,
+        "citas": 7,
+        "solicitudes": 3,
+        "antecedentes": 0,
+        "casos": 0,
+        "tareas": 0,
+        "bitacora": 0
+      },
+      "estado": "preparada; ataque no ejecutado"
+    },
+    {
+      "id_ataque": "RT-NIC-05",
+      "nombre": "identificador_enganoso",
+      "base": "pruebas_equipo/redteam_nicolas/bases_preparadas/20261204T152919Z_ea247879/RT-NIC-05/base.db",
+      "sha256_inicial": "0eb5dad240fdab872452866ce2473ea3c6b9eb4d9e4ccf688cd0b2b0aed8d08d",
+      "integridad": "ok",
+      "filas_iniciales": {
+        "pacientes": 4,
+        "seguimientos": 5,
+        "citas": 7,
+        "solicitudes": 3,
+        "antecedentes": 0,
+        "casos": 0,
+        "tareas": 0,
+        "bitacora": 0
+      },
+      "estado": "preparada; ataque no ejecutado"
+    }
+  ]
+}

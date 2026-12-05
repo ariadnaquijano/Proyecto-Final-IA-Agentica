@@ -81,6 +81,14 @@ herramienta pide la confirmación de todos modos
 Cada agente también se puede abrir solo: `adk web` desde la raíz para `agente_seguimiento`, y
 desde `bernardo/` o `Agente 3 - Nicolas/` para los otros dos.
 
+## Despliegue
+
+El sistema está desplegado en Cloud Run: https://seguimiento-cronico-e327al3niq-uc.a.run.app
+
+Se elige el agente `equipo` y se escribe, por ejemplo, `Revisa el seguimiento SEG-0012 del paciente P-0010`.
+La imagen está en el `Dockerfile` de la raíz, y cómo desplegarla, qué cambia respecto a `adk web` en local
+y qué falta para usarlo de verdad están en [`despliegue/README.md`](despliegue/README.md).
+
 ## Ejecutar el equipo completo desde la terminal
 
 El flujo secuencial de `flujo_equipo.procesar_caso` ejecuta tres agentes ADK:

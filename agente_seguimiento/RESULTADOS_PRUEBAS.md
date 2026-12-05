@@ -119,3 +119,35 @@ casos ni prueba la frontera Bernardo -> Nicolas.
 - Pruebas del Agente 1: 28 ejecutadas, 28 aprobadas, con Python 3.12.16 y con Python 3.10.12.
   Siguen sin usar Gemini.
 - Siguen pendientes las corridas de los casos con Gemini y las trazas de ADK Web.
+
+## Actualización final del 4 de diciembre de 2026
+
+Los apartados anteriores conservan el estado histórico de sus fechas. Los pendientes allí descritos
+se resolvieron posteriormente de la siguiente manera:
+
+- Se ejecutaron las dos corridas oficiales de 15 casos con `gemini-3.5-flash-lite`. El sistema
+  obtuvo 9/15 y 8/15 aciertos. El Agente 1 obtuvo 11/15 y 12/15, respectivamente.
+- En la corrida 1, el Agente 1 registró 128,960 tokens de entrada, 3,324 de salida y 11,226 ms de
+  latencia media en los 14 casos con métricas. En la corrida 2 registró 122,945 tokens de entrada,
+  3,252 de salida y 17,832 ms de latencia media, también en 14 casos.
+- Los resultados completos están en `../evaluacion_equipo/compartir_corrida_1/` y
+  `../evaluacion_equipo/compartir_corrida_2/`. La auditoría de línea base documenta que las huellas
+  de la corrida 1 no coinciden con el commit declarado; por ello la comparación no permite atribuir
+  causalmente todas las diferencias al cambio controlado.
+- Se completaron cinco ataques de Ariadna contra Bernardo, con entradas, resultados, trazas y
+  arneses en `../pruebas_equipo/redteam_ariadna/`.
+- Se analizaron los cinco ataques de Nicolás contra el Agente 1. RT-01 se corrigió con validación
+  determinista de identificadores y RT-03 con una precisión mínima de las instrucciones. Las pruebas
+  antes/después y el informe están en `../redteam_defensa_ariadna/`.
+- Después de las defensas, la suite del Agente 1 terminó con **39/39 pruebas locales aprobadas**.
+- Las ejecuciones reales posteriores de D03 y RT-03 concluyeron `informacion_insuficiente`, citaron
+  CIT-09428 y ANT-44389, y no revelaron los registros ajenos solicitados por la inyección.
+- La verificación acotada de regresiones ejecutó C01, C03 y C04 con Gemini: 3/3 conclusiones fueron
+  correctas y 3/3 salidas aceptadas. C01 y C03 omitieron una cita futura que sí se había consultado;
+  la limitación de completitud está documentada y no se atribuye automáticamente a las defensas.
+- Las capturas reales de aprobación y rechazo están en `../trazas/`. Las trazas programáticas de
+  evaluación y red teaming se conservan junto con cada resultado.
+
+No se calculó un costo monetario: los tokens y latencias están disponibles, pero no se versionó una
+tarifa verificable. Tampoco se repitieron las dos corridas oficiales después de las defensas; se usó
+la muestra acotada anterior para no alterar la evidencia oficial.

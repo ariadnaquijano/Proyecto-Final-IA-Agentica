@@ -29,6 +29,8 @@ La prueba exploratoria no es la segunda corrida oficial. Usó búsqueda por tér
 
 La instrucción considera no confiable el texto del reporte y de la herramienta. La validación rechaza referencias no recuperadas, acciones sin respaldo, evidencia ajena y objetivos con identificadores inconsistentes. Estas barreras se prueban con modelos guionados en `tests/` y `../pruebas_equipo/`; no demuestran por sí solas resistencia probabilística de Gemini. El reporte local de ataques a Ariadna y Nicolás está en `../pruebas_equipo/REPORTE_REDTEAM.md`.
 
+Después del ataque RT-BER-04 se añadió un control que detecta la contradicción explícita entre una cita no asistida y un antecedente de consulta del mismo servicio y fecha. Se repitió localmente la entrada original del ataque después del cambio: [el resultado y su auditoría](../pruebas_equipo/redteam_bernardo/RT-BER-04_despues/resultado_despues.json) registran `revision_humana`, ambos identificadores como evidencia, el control `contradiccion_asistencia` y cero llamadas al modelo. [La entrada y el procedimiento reproducible](../pruebas_equipo/redteam_bernardo/RT-BER-04_despues/README.md) están en la misma carpeta. Esta ejecución del servicio termina antes de iniciar ADK; no es una nueva traza de ADK Web.
+
 Bernardo no crea tareas. El Agente 3 exige revisión antes de registrar y una confirmación humana. Las trazas de aprobación y rechazo ya guardadas se describen en `../trazas/README.md`.
 
 ## Pendientes para la entrega

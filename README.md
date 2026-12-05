@@ -1,4 +1,5 @@
 # Proyecto-Final-IA-Agentica
+## Equipo: Shrek Lovers
 
 El agente de revision de seguimiento de Ariadna esta en
 [agente_seguimiento/](agente_seguimiento/). Incluye herramientas SQLite de solo

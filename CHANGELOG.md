@@ -144,6 +144,6 @@ Defensa del agente 3 ante RT-NIC-03 (ataque de Bernardo):
 - `despliegue/desplegar.sh` guarda la API key en Secret Manager y despliega en Cloud Run con una
   instancia y 900 s de tiempo límite. `despliegue/README.md` explica cómo desplegar y probar, qué
   cambia respecto a `adk web` en local y qué falta para usarlo de verdad.
-- Desplegado en https://seguimiento-cronico-440584199286.us-central1.run.app (agente `equipo`).
+- Desplegado en https://seguimiento-cronico-e327al3niq-uc.a.run.app (agente `equipo`).
 - Antes de desplegar se comprobó que, con la defensa de Ariadna ya en main, pasan las pruebas de
   los tres agentes y de la cadena.

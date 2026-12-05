@@ -4,6 +4,11 @@
 de `datos_proyecto.zip`, pero exige guardar una seleccion inmutable de exactamente 15 antes de
 ejecutar Gemini. La seleccion contiene ids y dificultad, no respuestas esperadas.
 
+**Estado al 4 de diciembre de 2026:** las dos corridas oficiales ya se completaron sobre la misma
+seleccion. La corrida 1 obtuvo 9/15 aciertos y la corrida 2, 8/15. Los comandos siguientes se
+conservan para reproducibilidad; no deben reutilizar los mismos nombres de salida porque el
+evaluador impide sobrescribir resultados.
+
 ## 1. Acordar y guardar los 15 casos
 
 Lista el catalogo sin mostrar las respuestas:
@@ -122,17 +127,38 @@ no deben intervenir.
 - estado de aprobacion y verificacion de que no aparecieron tareas nuevas;
 - checkpoints y resumen acumulado de aciertos y fallos.
 
-## Decisiones pendientes antes de la corrida real
+## Resultados oficiales y decisiones cerradas
 
-1. Elegir en equipo los dos casos que se excluyen y guardar la seleccion definitiva.
-2. Acordar que significa un acierto de equipo. El evaluador actual exige que los tres roles
-   aplicables acierten y que no haya escritura de tareas.
-3. Definir por adelantado el unico cambio permitido entre corridas.
-4. Confirmar que el arbol de Git este limpio y guardar el commit de la linea base.
-5. Verificar localmente el indice del manual y la configuracion de Gemini sin exponer la llave.
-6. Reservar tiempo y cuota para 15 cadenas de tres agentes por corrida, incluidos reintentos del SDK.
+- La selección definitiva está en
+  [`evaluacion_equipo/seleccion_15.json`](evaluacion_equipo/seleccion_15.json) y fue la misma en ambas
+  corridas.
+- La corrida 1 obtuvo **9/15** y registró 2 casos con error técnico. La corrida 2 obtuvo **8/15** y
+  registró 5 casos con error técnico. Un error individual no detuvo los casos restantes.
+- El único cambio deliberado en código ejecutable de los agentes fue la regla del Agente 2 que, al
+  proponer `canalizar_personal` por inasistencias, selecciona la cita no asistida más reciente como
+  `registro_objetivo`. Está documentado en
+  [`evaluacion_equipo/CAMBIO_CONTROLADO_OBJETIVO.md`](evaluacion_equipo/CAMBIO_CONTROLADO_OBJETIVO.md).
+- En las dos corridas se usó `decidir=None`: no se aprobó, rechazó ni creó ninguna tarea
+  automáticamente. Los JSON registran cero casos que crearan o modificaran tareas.
+- Los resultados compartibles están en
+  [`evaluacion_equipo/compartir_corrida_1/`](evaluacion_equipo/compartir_corrida_1/) y
+  [`evaluacion_equipo/compartir_corrida_2/`](evaluacion_equipo/compartir_corrida_2/). La comparación
+  oficial está en
+  [`comparacion_oficial.md`](evaluacion_equipo/compartir_corrida_2/comparacion_oficial.md).
 
-Los 17 datos actuales no tienen un caso cuyo resultado esperado sea `revision_humana`; el evaluador
-si reconoce y registra ese estado, pero el equipo debe decidir si la negativa de `CASO-D07` satisface
-el caso de escalamiento o rechazo de la rubrica, o si necesita documentar una prueba adicional fuera
-de las 15 corridas.
+## Limitación de comparabilidad
+
+La selección, el modelo solicitado (`gemini-3.5-flash-lite`), los límites y el protocolo fueron
+comparables. Sin embargo,
+[`evaluacion_equipo/AUDITORIA_LINEA_BASE.md`](evaluacion_equipo/AUDITORIA_LINEA_BASE.md) comprobó
+que ninguna de las 15 huellas de archivos de la corrida 1 coincide con el commit declarado por ese
+informe. La corrida 1 registró búsqueda híbrida y algunas verificaciones exploratorias posteriores
+usaron búsqueda por términos.
+
+Por tanto, la tabla antes/después es evidencia válida de las salidas observadas, pero no permite
+afirmar que todas las mejoras o regresiones fueron causadas exclusivamente por la instrucción del
+Agente 2. Esta limitación debe acompañar cualquier interpretación causal de 9/15 frente a 8/15.
+
+Los 17 datos no incluyen un caso cuya verdad esperada se llame literalmente `revision_humana`. La
+selección sí incluye rechazo de entrada, contradicciones, errores y casos que llegan a
+`pendiente_aprobacion`; además, el red teaming conserva pruebas explícitas de `revision_humana`.

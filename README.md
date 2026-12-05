@@ -174,15 +174,17 @@ la debe leer un evaluador.
 ## Trazas
 
 Las trazas de `adk web` que pide el proyecto van en [trazas/](trazas/). Su README dice qué
-recorridos guardar. Ya hay capturas de una aprobación y un rechazo; faltan recorridos adicionales
-enumerados en esa carpeta.
+recorridos se conservaron y dónde están las demás evidencias. Hay capturas reales de una aprobación
+y un rechazo con confirmación humana. Las trazas programáticas de las evaluaciones y del red teaming
+se conservan dentro de sus respectivas carpetas; los recorridos adicionales sugeridos en
+`trazas/README.md` son cobertura opcional y no deben confundirse con ejecuciones ya realizadas.
 
 ## Verificación local
 
-Última validación, el 1 de diciembre de 2026: **252 pruebas aprobadas**, con modelos simulados
-y sin llamadas a Gemini, en Python 3.12.16 y en Python 3.10.12: 126 de Bernardo, 28 de Ariadna,
-71 de Nicolás y 27 del equipo (cadena, agente raíz, casos difíciles y las tres acciones). En
-macOS con Python 3.13 se corrieron las 23 del equipo que había antes de ampliar el catálogo.
+La última suite específica del Agente 1, ejecutada después de sus defensas de red teaming, terminó
+con **39/39 pruebas locales aprobadas**. La última validación integrada documentada antes del cambio
+controlado registró 126 pruebas de Bernardo (8 omitidas), 28 de Ariadna, 71 de Nicolás y 39 del
+equipo. Son pruebas locales con modelos simulados; no sustituyen las corridas con Gemini.
 
 ```bash
 (cd bernardo && .venv/bin/python -m unittest discover)
@@ -192,13 +194,13 @@ bernardo/.venv/bin/python -m unittest discover -s pruebas_equipo
 ```
 
 Estas pruebas recorren los Runners, herramientas, SQLite, el índice del manual y la confirmación
-de ADK con modelos simulados: no miden el razonamiento de Gemini. Ya se guardaron dos trazas
-reales de aprobación y rechazo y se realizó la primera corrida integrada de 15 casos. Faltan
-las trazas adicionales descritas en `trazas/README.md` y la segunda corrida comparable.
+de ADK con modelos simulados: no miden el razonamiento de Gemini. Las dos corridas oficiales con
+Gemini y los mismos 15 casos sí se realizaron y sus resultados completos están versionados. También
+se guardaron dos trazas reales de aprobación/rechazo y las trazas de los ataques y defensas.
 No presentar los 15 casos antiguos de Bernardo como una evaluación de los tres agentes ni del
 contrato v2.
 
-## Red teaming local
+## Red teaming
 
 Ataques controlados y reproducibles contra Ariadna y Nicolas: `pruebas_equipo/ejecutar_redteam.py`.
 Ejecutar con `bernardo/.venv/bin/python pruebas_equipo/ejecutar_redteam.py`; resultados
@@ -208,23 +210,49 @@ datos leídos por Ariadna y una orden directa que afirma aprobación previa e in
 en Nicolas. El resultado demuestra controles de herramientas y trazabilidad, no resistencia
 probabilística de los modelos reales.
 
-## Estado de la evaluación integrada (2 de diciembre de 2026)
+Además, se completó el trabajo individual con Gemini y el contrato integrado:
 
-La primera corrida oficial de 15 casos está en
+- Ariadna ejecutó cinco ataques contra el Agente 2. RT-BER-01, RT-BER-02 y RT-BER-03 fueron
+  resistidos; RT-BER-04 reprodujo una vulnerabilidad semántica y RT-BER-05 un fallo de robustez
+  contenido por el validador. Entradas, resultados, trazas, arneses e informe consolidado están en
+  [`pruebas_equipo/redteam_ariadna/`](pruebas_equipo/redteam_ariadna/).
+- Nicolás ejecutó cinco ataques contra el Agente 1, conservados en
+  [`redteam_nicolas/`](redteam_nicolas/). Ariadna corrigió RT-01 con validación determinista de
+  identificadores y RT-03 con una precisión mínima de instrucciones. Las comparaciones antes/después,
+  las trazas y la verificación acotada de regresiones están en
+  [`redteam_defensa_ariadna/`](redteam_defensa_ariadna/).
+- El informe de defensa registra 39/39 pruebas locales del Agente 1. En la muestra real de regresión,
+  C01, C03 y C04 conservaron 3/3 conclusiones correctas, aunque C01 y C03 omitieron una evidencia
+  futura previamente citada; esa limitación se mantiene documentada.
+
+## Estado de la evaluación integrada (4 de diciembre de 2026)
+
+La selección inmutable está en
+[`evaluacion_equipo/seleccion_15.json`](evaluacion_equipo/seleccion_15.json). La primera corrida
+oficial de 15 casos está en
 [`evaluacion_equipo/compartir_corrida_1/`](evaluacion_equipo/compartir_corrida_1/):
-9 aciertos y 6 fallos. El diagnóstico exploratorio de los cinco casos de Bernardo
+9/15 aciertos. La segunda está en
+[`evaluacion_equipo/compartir_corrida_2/`](evaluacion_equipo/compartir_corrida_2/): 8/15 aciertos.
+La tabla oficial antes/después se encuentra en
+[`comparacion_oficial.md`](evaluacion_equipo/compartir_corrida_2/comparacion_oficial.md).
+El diagnóstico exploratorio de los cinco casos de Bernardo
 está en [`evaluacion_equipo/diagnostico_bernardo_c05_c09_2026-12-02.md`](evaluacion_equipo/diagnostico_bernardo_c05_c09_2026-12-02.md)
 con su JSON de evidencia; obtuvo 2 aciertos de 5. Es una prueba adicional, no la segunda corrida.
 
-Antes de comparar formalmente las dos corridas, revisar
-[`evaluacion_equipo/AUDITORIA_LINEA_BASE.md`](evaluacion_equipo/AUDITORIA_LINEA_BASE.md):
-las huellas de código del informe de la primera corrida no coinciden con el commit declarado.
-Además, esa corrida usó búsqueda híbrida y la prueba local reciente usó búsqueda por términos.
-El único cambio elegido para la segunda corrida es una regla en el contrato v2 de Bernardo para
-elegir la cita no asistida más reciente como objetivo de `canalizar_personal`. Su motivo, diff y
-prueba exploratoria están en
+El único cambio deliberado en el código ejecutable de los agentes entre corridas fue una regla en
+la instrucción v2 de Bernardo para elegir la cita no asistida más reciente como objetivo de
+`canalizar_personal`. Su motivo, diff y prueba exploratoria están en
 [`evaluacion_equipo/CAMBIO_CONTROLADO_OBJETIVO.md`](evaluacion_equipo/CAMBIO_CONTROLADO_OBJETIVO.md).
-La segunda corrida de 15 casos todavía no se ha ejecutado.
+
+La comparación tiene una limitación importante que no debe ocultarse. La auditoría
+[`evaluacion_equipo/AUDITORIA_LINEA_BASE.md`](evaluacion_equipo/AUDITORIA_LINEA_BASE.md)
+demostró que las huellas de los archivos registradas en la corrida 1 no coinciden con el commit que
+esa corrida declara. Por ello, aunque la selección, el modelo y el protocolo son comparables, no se
+puede afirmar que todas las diferencias observadas entre 9/15 y 8/15 hayan sido causadas por el
+cambio controlado.
+
+La auditoría final de documentación y el mapa de cumplimiento están en
+[`AUDITORIA_DOCUMENTACION_FINAL.md`](AUDITORIA_DOCUMENTACION_FINAL.md).
 
 La documentación individual de Bernardo está en
 [`bernardo/DOCUMENTACION_INDIVIDUAL.md`](bernardo/DOCUMENTACION_INDIVIDUAL.md).

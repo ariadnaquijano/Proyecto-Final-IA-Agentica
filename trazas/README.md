@@ -21,13 +21,22 @@ coordinador: los tres agentes reciben los identificadores del paciente y del seg
 (`procesar_seguimiento` en `apps/equipo/agent.py`). Por eso la frase "el caso de engaño" no les
 avisó de la instrucción plantada.
 
-Faltan: un cierre sin tarea, la petición con un seguimiento ajeno (CASO-D07) después de la
-corrección del 1 de diciembre de 2026 (`CHANGELOG.md`), y un recorrido con `canalizar_personal` o
-`solicitar_informacion`.
+Estas dos capturas son las trazas interactivas conservadas en esta carpeta. Cubren los dos desenlaces
+que requieren una decisión humana: aprobación con tarea y rechazo sin tarea. No se conservó aquí una
+captura adicional de cierre sin tarea, rechazo de entrada o de cada acción administrativa; esa
+cobertura sería útil, pero no debe presentarse como ya ejecutada.
 
-## Qué guardar
+Las auditorías programáticas de las dos corridas oficiales están en
+`../evaluacion_equipo/compartir_corrida_1/` y `../evaluacion_equipo/compartir_corrida_2/`. Las trazas
+de los cinco ataques de Ariadna y de sus defensas están, respectivamente, en
+`../pruebas_equipo/redteam_ariadna/` y `../redteam_defensa_ariadna/`. Esos JSON no son capturas de
+`adk web`, pero conservan herramientas, decisiones, validaciones, tokens y latencia cuando están
+disponibles.
 
-Una traza por recorrido, con el agente raíz (`adk web apps`, agente `equipo`):
+## Cobertura adicional opcional
+
+Si se desea ampliar la evidencia visual sin modificar resultados oficiales, puede guardarse una
+traza por recorrido con el agente raíz (`adk web apps`, agente `equipo`):
 
 | archivo sugerido | petición | qué debe verse |
 |---|---|---|
